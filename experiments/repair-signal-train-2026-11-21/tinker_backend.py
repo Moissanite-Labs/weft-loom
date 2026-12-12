@@ -3,8 +3,9 @@
 Adapted from the earlier smoke and training scripts (create a LoRA training
 client, forward_backward then optim_step, sample for evaluation). Built and
 unit-tested against a fake client only, and its calls are compared with the
-installed client library by checks/tinker_api_check.py. Nothing here has been
-run against the real service.
+installed client library by checks/tinker_api_check.py. Only the exploratory
+pilot (pilot-2026-11-22-a) has run against the real service; no registered full
+run has been started.
 
 It refuses to start unless
   (a) an approvals file names this exact run id with a spend ceiling in dollars,
@@ -85,7 +86,6 @@ import sys
 from collections import namedtuple
 from fractions import Fraction
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import codec as codec_mod  # noqa: E402
 
@@ -177,27 +177,33 @@ def load_approval(approvals_path, run_id):
     name and plan fingerprint, or ApprovalError."""
     try:
         with open(approvals_path, "r", encoding="utf-8") as fh:
-            data = json.load(fh, parse_float=_refuse_float)
+            data = json.load(fh, parse_float=_refuse_float, parse_constant=_refuse_float)
     except (OSError, ValueError):
         raise ApprovalError("the approvals file cannot be read")
     rows = data.get("approvals") if isinstance(data, dict) else None
     if not isinstance(rows, list):
         raise ApprovalError("the approvals file has no approvals list")
+    matches = []
     for row in rows:
         if isinstance(row, dict) and row.get("run_id") == run_id:
-            raw = row.get("ceiling_usd")
-            if not isinstance(raw, str):
-                raise ApprovalError("ceiling_usd must be a string such as \"5.00\"")
-            try:
-                ceiling = Fraction(raw)
-            except (ValueError, ZeroDivisionError):
-                raise ApprovalError("ceiling_usd is not a number")
-            if ceiling <= 0:
-                raise ApprovalError("ceiling_usd must be above zero")
-            plan, plan_id = row.get("plan"), row.get("plan_id")
-            if not isinstance(plan, str) or not plan or not isinstance(plan_id, str) or not plan_id:
-                raise ApprovalError("the approval must name its plan and plan_id as non-empty strings")
-            return Approval(ceiling, plan, plan_id)
+            matches.append(row)
+    if len(matches) > 1:
+        raise ApprovalError("duplicate approval rows for run id %r" % (run_id,))
+    if matches:
+        row = matches[0]
+        raw = row.get("ceiling_usd")
+        if not isinstance(raw, str):
+            raise ApprovalError("ceiling_usd must be a string such as \"5.00\"")
+        try:
+            ceiling = Fraction(raw)
+        except (ValueError, ZeroDivisionError):
+            raise ApprovalError("ceiling_usd is not a number")
+        if ceiling <= 0:
+            raise ApprovalError("ceiling_usd must be above zero")
+        plan, plan_id = row.get("plan"), row.get("plan_id")
+        if not isinstance(plan, str) or not plan or not isinstance(plan_id, str) or not plan_id:
+            raise ApprovalError("the approval must name its plan and plan_id as non-empty strings")
+        return Approval(ceiling, plan, plan_id)
     raise ApprovalError("run id %r is not approved" % (run_id,))
 
 
@@ -246,7 +252,7 @@ class Ledger:
             raise BudgetError("the spend ledger ends in a partial line: the owner must inspect it")
         for ln in raw.split(b"\n")[:-1]:
             try:
-                row = json.loads(ln.decode("utf-8"), parse_float=_refuse_float)
+                row = json.loads(ln.decode("utf-8"), parse_float=_refuse_float, parse_constant=_refuse_float)
             except (ValueError, ApprovalError):
                 raise BudgetError("the spend ledger holds a line that is not valid JSON without floats")
             if not isinstance(row, dict) or not isinstance(row.get("run_id"), str) or not isinstance(row.get("ev"), str):
@@ -353,6 +359,7 @@ class TinkerRun:
             raise ApprovalError("run id %r is approved for another plan than the one given" % (run_id,))
         require_plan(plan_tokens)                                   # (b)
         budget = planned_cost(plan_tokens)
+        approvals_path = os.path.realpath(approvals_path)
         ledger_path = approvals_path + ".spend.jsonl"
         self.lock_fd = acquire_lock(ledger_path + ".lock")
         try:
@@ -391,7 +398,12 @@ class TinkerRun:
     def __exit__(self, *exc):
         self.close()
 
+    def _require_open(self):
+        if self.lock_fd is None:
+            raise BackendError("run is closed")
+
     def start_arm(self, label, rank=8, seed=0, train_mlp=True, train_attn=True, train_unembed=True):
+        self._require_open()
         if label in self.clients:
             raise BackendError("arm %r already has a training client" % (label,))
         # the library returns a future of the client, and the client is its result
@@ -400,6 +412,7 @@ class TinkerRun:
             train_unembed=train_unembed).result())
 
     def train_step(self, label, datums, learning_rate):
+        self._require_open()
         # a datum drops the last token of the sequence from its input, but the
         # service bills the whole sequence
         tokens = sum(d.model_input.length + 1 for d in datums)
@@ -413,6 +426,7 @@ class TinkerRun:
 
     def checkpoint_sampler(self, label):
         """The one saved checkpoint of this arm, as a sampling client."""
+        self._require_open()
         if self.checkpoints.get(label, 0) >= 1:
             raise BackendError("arm %r already saved its one checkpoint" % (label,))
         self.checkpoints[label] = self.checkpoints.get(label, 0) + 1
@@ -424,6 +438,7 @@ class TinkerRun:
         return sampler
 
     def base_sampler(self):
+        self._require_open()
         sampler = _guard(lambda: self.service.create_sampling_client(base_model=MODEL_ID).result())
         for e in self.issued:
             if e["sampler"] is sampler and e["model"] == "untrained":
@@ -486,9 +501,11 @@ class TinkerResponder:
 
     def __call__(self, view):
         self.last_returned, self.reached = None, False
+        self.run._require_open()
         ids = self.codec.prompt_ids(view.messages)
         limit = self.cap + codec_mod.REPLY_OVERHEAD    # the reply and the end marker
         meter = self.run.meter
+        meter.require_room({"train": 0, "prefill": len(ids), "sample": limit})
         meter.reserve("prefill", len(ids))
         meter.reserve("sample", limit)                 # upper bound, settled below
         types = self.run.types
@@ -500,6 +517,7 @@ class TinkerResponder:
         seqs = resp.sequences
         self.last_returned = [list(sq.tokens) for sq in seqs]
         if len(seqs) != 1:
+            meter.settle("sample", limit, sum(len(q) for q in self.last_returned))
             raise BackendError("the service returned %d sequences for one sample" % len(seqs))
         out = self.last_returned[0]
         meter.settle("sample", limit, len(out))        # counted as returned, even over the limit

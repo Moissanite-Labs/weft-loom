@@ -184,7 +184,7 @@ def true_false(b):
 
 def spend_from_ledger(approvals_path, run_id):
     """Tokens and exact dollars by kind, replayed from the spend ledger."""
-    spent, tokens, _starts, _plan = tinker_backend.Ledger(approvals_path + ".spend.jsonl", run_id).replay()
+    spent, tokens, _starts, _plan = tinker_backend.Ledger(os.path.realpath(approvals_path) + ".spend.jsonl", run_id).replay()
     by_kind = {k: {"tokens": tokens[k], "usd": str(tinker_backend.cost_usd(k, tokens[k]))} for k in sorted(tokens)}
     return {"by_kind": by_kind, "total_usd": str(spent)}
 

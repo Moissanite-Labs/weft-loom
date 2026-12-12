@@ -486,6 +486,31 @@ class OtherChecksTests(unittest.TestCase):
         self.assertEqual(got.returncode, 2, got.stdout + got.stderr)
         self.assertIn("refused", got.stderr)
 
+    def test_dummy_receipt_chain_and_tampered_stored_digest_or_cuts_are_caught(self):
+        # 1. Valid 1-line dummy receipt chain with wrong body is caught.
+        import receipts as R
+        with Copy() as d:
+            rp = os.path.join(d, "receipts.jsonl")
+            os.remove(rp)
+            R.append(rp, {"kind": "dummy_not_pilot", "x": 1})
+            rehash(d)
+            got = run_script(d)
+        self.assertEqual(got.returncode, 1, got.stdout + got.stderr)
+        self.assertIn("PROBLEM: receipt chain holds 0 pilot receipts", got.stdout)
+        self.assertIn("PROBLEM: receipt chain is missing eval receipt", got.stdout)
+        # 2. Zeroed sha256 or flipped cuts in receipts.jsonl.replies.jsonl are caught.
+        def edit_digest_and_cuts(text):
+            lines = text.split("\n")
+            obj = json.loads(lines[0])
+            obj["sha256"] = "0" * 64
+            obj["entry"]["cuts"] = "1" * len(obj["entry"]["cuts"])
+            lines[0] = json.dumps(obj, sort_keys=True, separators=(",", ":"))
+            return "\n".join(lines)
+        got = self.edited("receipts.jsonl.replies.jsonl", edit_digest_and_cuts)
+        self.assertEqual(got.returncode, 1, got.stdout + got.stderr)
+        self.assertIn("stored reply entry sha256 mismatch", got.stdout)
+        self.assertIn("stored cut flag of base", got.stdout)
+
 
 class NumbersTests(unittest.TestCase):
     def test_the_ranges_are_the_pilot_evaluation_ranges(self):

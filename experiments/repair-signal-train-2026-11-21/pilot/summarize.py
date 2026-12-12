@@ -422,6 +422,33 @@ def run_section(rep, folder, res):
         rep.problem("the harness lock of the run differs from the record's harness files")
     count, head = receipts.verify(os.path.join(folder, "receipts.jsonl"))
     rep.add("receipt chain verifies: %d receipts, head %s" % (count, head))
+    bodies = receipts.bodies(os.path.join(folder, "receipts.jsonl"))
+    stored_hashes = {e.get("sha256") for e in read_json_lines(folder, "receipts.jsonl.replies.jsonl")}
+    evals = {b.get("descriptor"): b for b in bodies if b.get("kind") == "eval"}
+    pilots = [b for b in bodies if b.get("kind") == "pilot"]
+    if len(pilots) != 1:
+        rep.problem("receipt chain holds %d pilot receipts, expected 1" % len(pilots))
+    else:
+        p = pilots[0]
+        want_go = 1 if res.get("go") == "true" else 0
+        if p.get("run_id") != res["run_id"] or p.get("go") != want_go:
+            rep.problem("pilot receipt run_id or go differs from pilot-result.json")
+        for key, val in res.get("measurements", {}).items():
+            if p.get(key) != val:
+                rep.problem("pilot receipt %s differs from pilot-result.json" % key)
+    for model, desc in (("base", "pilot:base-model"), ("adapter", "pilot:adapter:C")):
+        ev = evals.get(desc)
+        if ev is None:
+            rep.problem("receipt chain is missing eval receipt for %s" % desc)
+            continue
+        if ev.get("run_id") != res["run_id"] or ev.get("harness") != lock:
+            rep.problem("eval receipt for %s does not match run_id or harness lock" % desc)
+        want_o = res.get("outcomes", {}).get(model)
+        got_o = {"P": ev.get("passed"), "F": ev.get("failed"), "X": ev.get("format_broken")}
+        if got_o != want_o:
+            rep.problem("eval receipt outcomes for %s differ from pilot-result.json" % desc)
+        if ev.get("replies_entry_sha256") not in stored_hashes:
+            rep.problem("eval receipt for %s references unknown replies_entry_sha256" % desc)
     rep.add()
 
 
@@ -431,14 +458,31 @@ def store_check(folder, rep, seen):
     ok = 0
     for e in entries:
         entry = e.get("entry", e)
-        model = "base" if entry.get("descriptor") == "pilot:base-model" else "adapter"
+        if "sha256" not in e or e["sha256"] != evaluate.canonical_sha256(entry):
+            rep.problem("stored reply entry sha256 mismatch for %r" % (entry.get("descriptor"),))
+        desc = entry.get("descriptor")
+        if desc == "pilot:base-model":
+            model = "base"
+        elif desc == "pilot:adapter:C":
+            model = "adapter"
+        else:
+            rep.problem("stored reply entry has unexpected descriptor %r" % (desc,))
+            continue
         ids = entry.get("episode_ids", [])
-        for eid, text in zip(ids, entry.get("texts", [])):
+        texts = entry.get("texts", [])
+        cuts = entry.get("cuts", "")
+        if not isinstance(cuts, str) or len(cuts) != len(ids):
+            rep.problem("stored reply cuts length mismatch for %s" % desc)
+            cuts = "?" * len(ids)
+        for eid, text, cut_ch in zip(ids, texts, cuts):
             _kind, tier, seed = eid.split("-")
-            if seen[(model, tier, int(seed))]["reply"] == text:
+            row = seen[(model, tier, int(seed))]
+            if row["reply"] == text:
                 ok += 1
             else:
                 rep.problem("stored reply of %s %s differs from replies.jsonl" % (model, eid))
+            if cut_ch != ("1" if row["cut"] == 1 else "0"):
+                rep.problem("stored cut flag of %s %s differs from replies.jsonl" % (model, eid))
     rep.add("replies stored beside the receipts that equal the logged replies: %d" % ok)
     if ok != len(seen):
         rep.problem("the stored replies cover %d of %d logged replies" % (ok, len(seen)))

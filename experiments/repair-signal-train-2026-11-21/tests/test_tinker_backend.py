@@ -80,6 +80,21 @@ class ApprovalTests(Base):
             self.run_(service=svc)
         self.assertEqual(svc.created, [])
 
+    def test_duplicate_run_id_and_json_constants_are_refused(self):
+        row = {"run_id": "run-1", "ceiling_usd": "1.00", "plan": "test", "plan_id": PID}
+        self.approve(raw=json.dumps({"approvals": [row, row]}))
+        with self.assertRaises(T.ApprovalError):
+            T.load_approval(self.path, "run-1")
+        for const in ("NaN", "Infinity", "-Infinity"):
+            self.approve(raw='{"approvals": [{"run_id": "run-1", "ceiling_usd": "1.00", "plan": "test", "plan_id": "%s", "extra": %s}]}' % (PID, const))
+            with self.assertRaises(T.ApprovalError, msg=const):
+                T.load_approval(self.path, "run-1")
+            ledger_path = os.path.join(self.tmp.name, "bad_%s.jsonl" % const)
+            with open(ledger_path, "w", encoding="utf-8") as fh:
+                fh.write('{"run_id":"run-1","ev":"start","plan_id":"p","x":%s}\n' % const)
+            with self.assertRaises(T.BudgetError, msg=const):
+                T.Ledger(ledger_path, "run-1").replay()
+
 
 class BudgetTests(Base):
     def test_planned_cost_is_exact(self):
@@ -287,6 +302,47 @@ class RunTests(Base):
             resp(E.View(s.episodes[0], "C"))
         self.assertEqual((resp.reached, resp.last_returned), (True, None))
 
+    def test_prefill_is_not_reserved_when_prefill_plus_sample_exceeds_ceiling(self):
+        s = E.build_set("heldout1", {"S": 1})
+        view = E.View(s.episodes[0], "C")
+        c = self.codec()
+        prefill_cost = T.cost_usd("prefill", len(c.prompt_ids(view.messages)))
+        sample_cost = T.cost_usd("sample", 96 + C.REPLY_OVERHEAD)
+        self.run.meter.spent = self.run.meter.ceiling - prefill_cost - sample_cost / 2
+        before_tokens = dict(self.run.meter.tokens)
+        resp = T.TinkerResponder(self.run, fakes.FakeSampler(), c, 96)
+        with self.assertRaises(T.BudgetStop):
+            resp(view)
+        self.assertEqual((resp.reached, resp.last_returned), (False, None))
+        self.assertEqual(self.run.meter.tokens, before_tokens)
+
+    def test_multi_sequence_reply_settles_tokens_before_raising(self):
+        class MultiSeq:
+            def __init__(self, seqs):
+                self.seqs = seqs
+
+            def sample(self, *a, **kw):
+                class Seq:
+                    def __init__(self, tokens):
+                        self.tokens = tokens
+
+                class Resp:
+                    def __init__(self, seqs):
+                        self.sequences = [Seq(q) for q in seqs]
+                return fakes.FakeFuture(Resp(self.seqs))
+        s = E.build_set("heldout1", {"S": 1})
+        view = E.View(s.episodes[0], "C")
+        # Two short sequences (sum 4 <= limit 8): settled to 4, then BackendError
+        resp_short = T.TinkerResponder(self.run, MultiSeq([[1, 2], [3, 4]]), self.codec(), 7)
+        with self.assertRaises(T.BackendError):
+            resp_short(view)
+        self.assertEqual(self.run.meter.tokens["sample"], 4)
+        # Two oversize sequences (sum 160 > limit 8): settled to 160 and stops with BudgetStop
+        resp_over = T.TinkerResponder(self.run, MultiSeq([[1] * 80, [2] * 80]), self.codec(), 7)
+        with self.assertRaises(T.BudgetStop):
+            resp_over(view)
+        self.assertEqual(self.run.meter.tokens["sample"], 164)
+
     def test_the_prompt_carries_special_ids_and_sampling_stops_on_the_end_marker(self):
         sampler = fakes.FakeSampler(reply_tokens=self.encode("x0 = 1"))
         s = E.build_set("heldout1", {"S": 1})
@@ -421,7 +477,7 @@ class LedgerTests(Base):
                 return super().forward_backward(data, loss_fn)
         svc = fakes.FakeService()
         svc.create_lora_training_client = lambda **kw: svc.clients.append(Spy()) or fakes.FakeFuture(svc.clients[-1])
-        run = self.start(service=svc)
+        run = self.start(hold=True, service=svc)
         run.start_arm("C")
         run.train_step("C", [T.make_datum(fakes.FakeTypes, [1, 2, 3], [4])], 1e-3)
         self.assertEqual(seen, [["start", "reserve"]])
@@ -651,6 +707,39 @@ class LockTests(Base):
     def test_load_approval_returns_ceiling_plan_and_fingerprint(self):
         got = T.load_approval(self.path, "run-1")
         self.assertEqual((got.ceiling, got.plan, got.plan_id), (Fraction(1), "test", PID))
+
+    def test_symlinks_to_same_approvals_file_share_canonical_ledger_and_lock(self):
+        link1 = os.path.join(self.tmp.name, "link1.json")
+        link2 = os.path.join(self.tmp.name, "link2.json")
+        os.symlink(self.path, link1)
+        os.symlink(self.path, link2)
+        first = T.TinkerRun("run-1", link1, self.plan, "test", PID, fakes.FakeService(), fakes.FakeTypes)
+        self.addCleanup(first.close)
+        with self.assertRaises(T.ApprovalError) as cm:
+            T.TinkerRun("run-1", link2, self.plan, "test", PID, fakes.FakeService(), fakes.FakeTypes, resume=True)
+        self.assertIn("another process", str(cm.exception))
+        self.assertTrue(os.path.exists(os.path.realpath(self.path) + ".spend.jsonl"))
+        self.assertFalse(os.path.exists(link1 + ".spend.jsonl"))
+        self.assertFalse(os.path.exists(link2 + ".spend.jsonl"))
+
+    def test_closed_run_cannot_be_used_again(self):
+        run = self.start()
+        run.start_arm("C")
+        sampler = run.base_sampler()
+        d = T.make_datum(fakes.FakeTypes, [1, 2], [3])
+        run.close()
+        with self.assertRaises(T.BackendError):
+            run.start_arm("B")
+        with self.assertRaises(T.BackendError):
+            run.train_step("C", [d], 1e-3)
+        with self.assertRaises(T.BackendError):
+            run.checkpoint_sampler("C")
+        with self.assertRaises(T.BackendError):
+            run.base_sampler()
+        s = E.build_set("heldout1", {"S": 1})
+        resp = T.TinkerResponder(run, sampler, C.Codec(fakes.FakeTokenizer()), 7)
+        with self.assertRaises(T.BackendError):
+            resp(E.View(s.episodes[0], "C"))
 
 
 class SecretTests(Base):

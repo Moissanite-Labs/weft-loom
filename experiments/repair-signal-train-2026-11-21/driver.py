@@ -213,12 +213,15 @@ def compare_all(ratchet, tag, c_own, b_own, controls):
 
 def testable(cmp_, gates=None):
     """Whether a pass or stratum comparison can test the claim: enough
-    discordant episodes, and neither adapter at the floor or the ceiling."""
+    discordant episodes, and neither adapter at the floor or the ceiling on the
+    registered full held-out set (full held-out denominator, never only the
+    non-broken stratum)."""
     g = GATES if gates is None else gates
     if cmp_["first_only"] + cmp_["second_only"] < g.min_discordant:
         return False
+    denom = cmp_.get("full_n", cmp_["n"])
     for passed in (cmp_["first_passed"], cmp_["second_passed"]):
-        rate = Fraction(passed, cmp_["n"])
+        rate = Fraction(passed, denom)
         if rate <= g.rate_low or rate >= g.rate_high:
             return False
     return True
@@ -229,6 +232,8 @@ def judge(cmp_, gates=None):
     "cannot_test", reason). Item 3 first: it has no testability condition, so
     a format harm is "not_supported" even when items 1 or 2 cannot be tested.
     Then items 1 and 2 (each must be testable, then win)."""
+    if cmp_["stratum"].get("full_n", cmp_["stratum"]["n"]) != cmp_["pass"]["n"]:
+        raise DriverError("stratum comparison must use the full held-out denominator")
     if cmp_["format_harm"]["first_better"]:
         return "not_supported", "C breaks the format more often than B"
     for name, label in (("pass", "all episodes"), ("stratum", "the format stratum")):

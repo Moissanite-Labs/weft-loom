@@ -187,7 +187,7 @@ The second held-out set is touched only if items 1 to 3 hold for both seeds on t
 Items 1 and 2 count only if the comparison can test the claim (choice, as in the earlier plan). It can when both of these hold:
 
 - there are at least 10 discordant episodes (episodes where exactly one of the two adapters passes), and
-- neither adapter passes 5 percent or fewer, or 95 percent or more, of the episodes of the set.
+- neither adapter passes 5 percent or fewer, or 95 percent or more, of all episodes of the held-out set (the full held-out denominator governs both item 1 and item 2; only the discordant count in item 2 is restricted to the non-broken stratum).
 
 Otherwise the verdict for that seed and set is `cannot_test`, which is not `not_supported`: the set could not show a difference whatever the truth is. Item 3 is a no-harm gate and has no such condition. In the code these are `GATES` in driver.py, and `judge` gives one verdict per seed and set:
 
