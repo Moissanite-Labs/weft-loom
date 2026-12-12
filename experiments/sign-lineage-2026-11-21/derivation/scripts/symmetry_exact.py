@@ -11,7 +11,10 @@ import sys
 from fractions import Fraction
 from math import comb
 
-import sympy
+try:
+    import sympy
+except ImportError:
+    sympy = None
 
 
 class CheckFailure(Exception):
@@ -131,7 +134,11 @@ def s1_identity():
     return out
 
 
-def s1_symbolic():
+def s1_symbolic(require_sympy=False):
+    if sympy is None:
+        if require_sympy:
+            raise CheckFailure("sympy is required for S1_symbolic (--require-sympy)")
+        return {"status": "skipped (sympy not installed)"}
     act = sympy.Function("act")
     x = sympy.symbols("x0:2")
     G = sympy.Matrix(2, 2, sympy.symbols("g0:4"))
@@ -289,8 +296,9 @@ def s3b_joint_flip_binomial():
 
 
 def main():
-    res = {"S1": s1_identity(), "S1_symbolic": s1_symbolic(), "S2": s2_equivariance(),
-           "S3b": s3b_joint_flip_binomial()}
+    require_sympy = "--require-sympy" in sys.argv[1:]
+    res = {"S1": s1_identity(), "S1_symbolic": s1_symbolic(require_sympy=require_sympy),
+           "S2": s2_equivariance(), "S3b": s3b_joint_flip_binomial()}
     print(json.dumps(res, sort_keys=True, indent=1))
 
 

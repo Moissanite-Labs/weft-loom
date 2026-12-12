@@ -318,11 +318,12 @@ Local paths in scripts became command-line options, local paths inside output fi
 
 Hardware and software of the original run: one Apple M1 Max laptop on macOS 27. Python 3.14.6 with numpy 2.5.4, scipy 1.18.1 and sympy 1.14.0 for the exact checks and the prior-work toy. Python 3.12.15 with torch 2.15.0 on the Apple MPS device, transformers 5.22.2, numpy 2.5.4, safetensors 0.8.0 and huggingface_hub 2.4.0 for models. Run from this folder in a weft-loom checkout.
 
-Exact checks, standard library only. Each runs under `python3 -I -B`, `-I -O -B` and `-I -B -W error` and compares outputs byte for byte:
+Exact checks (standard library only; the optional generic-activation symbolic check in `derivation/scripts/symmetry_exact.py` runs when `sympy` is installed and can be enforced with `--require-sympy`). Each wrapper runs under `python3 -I -B`, `-I -O -B` and `-I -B -W error` in a scratch directory without modifying committed receipts, compares outputs byte for byte, and exits non-zero on any failure or mismatch:
 
 ```
 sh derivation/scripts/run_exact_parity.sh
 bash derivation/refute/scripts/run_parity.sh
+bash derivation/refute/scripts/run_parity.sh --self-test
 bash real-models/scripts/run_exact_parity.sh
 bash real-models-check/scripts/run_exact_parity.sh
 python3 -I -B real-models/scripts/plain_binomial_contrast.py

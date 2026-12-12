@@ -77,7 +77,7 @@ def main():
         if sha(raw) != EXPECTED[key]:
             raise SystemExit("SHA-256 of %s is %s, expected %s" % (key, sha(raw), EXPECTED[key]))
         text = raw.decode("utf-8")
-        if text.startswith("﻿"):
+        if text.startswith("\ufeff"):
             text = text[1:]
         start = 0
         if marker is not None:
