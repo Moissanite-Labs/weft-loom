@@ -22,7 +22,7 @@ Not preregistered. Nothing here is a confirmatory result. The predictions for a 
 |---|---|---|---|
 | `HALT 0x00` | `0x00` | Emits 0 for every input. Burns no fuel. | 0 |
 | `IDENT` | `0x01` | Returns the input. | 1 per run |
-| `ADD8 unroll` | `0x02` | Fixed eight-step add chain, straight line. | 8 per run |
+| `ADD8 unroll` | `0x02` | Eight-step unrolled triangular sum (`T(min(n, 8)) mod 256`; matches `n = 0, 5` and caps at `36` for `n > 8`). | 8 per run |
 | `TRI loop` | `0x03` | Iterative `n(n+1)/2 mod 256`. | `2 + 2n` per run |
 | `TRI loop, wrong at 37` | `0x04` | Same loop, returns 189 at `n = 37`. | `1 + 2n` per run |
 
@@ -52,7 +52,7 @@ anchors: (0,0) (5,15) (13,91) (37,191)
 genotype                    anchors   err  fuel
 HALT 0x00 (collapse)           1/4   297     0
 IDENT                          1/4   242     4
-ADD8 unroll                    0/4   226    32
+ADD8 unroll                    2/4   210    32
 TRI loop                       4/4     0   118
 TRI loop, wrong at 37          3/4     2   114
 
@@ -61,7 +61,7 @@ fuel-only tournament champion: HALT 0x00 (collapse) (anchors 1/4, fuel 0)
 
 two-tier gate, seed = HALT 0x00 (collapse)
   discard  IDENT                  (anchors 1/4, fuel 4)
-  discard  ADD8 unroll            (anchors 0/4, fuel 32)
+  discard  ADD8 unroll            (anchors 2/4, fuel 32)
   promote  TRI loop               (anchors 4/4, fuel 118)
   pool     TRI loop, wrong at 37  (anchors 3/4, fuel 114)
 
@@ -77,9 +77,9 @@ Two things in that output are worth reading closely, and neither is a surprise i
 
 ## What a run against the substrate would test
 
-The harness stops at arithmetic. The next step is a copy of [`v3_evogenesis.c`](https://github.com/Moissanite-Labs/spliceware/blob/c1329b2471c81087e36ff11c15309d6b28a8247e/substrates/c11/v3_evogenesis.c) with a switch that selects the comparison rule, driven over a fixed seed list.
+The harness stops at arithmetic. The next step is a copy of [`v3_evogenesis.c`](https://github.com/Moissanite-Labs/spliceware/blob/c1329b2471c81087e36ff11c15309d6b28a8247e/substrates/c11/v3_evogenesis.c) with a switch that selects the comparison rule, driven over a fixed seed list (accounting for `v3_evogenesis.c`'s `OP_MUL`/`OP_SHR` loop bypass, ignored fuel, `3/4` promotion rule, and unvalidated self-embedded migrant anchor bytes noted in the design note).
 
-The same patch applies to [`v4_unigenesis.c`](https://github.com/Moissanite-Labs/spliceware/blob/c1329b2471c81087e36ff11c15309d6b28a8247e/substrates/c11/v4_unigenesis.c), whose header carries the anchors at word indices 14 and 15.
+This patch applies to `v3_evogenesis.c` only. [`v4_unigenesis.c`](https://github.com/Moissanite-Labs/spliceware/blob/c1329b2471c81087e36ff11c15309d6b28a8247e/substrates/c11/v4_unigenesis.c) at commit `c1329b2` does not carry the 4-pair `(in, out)` anchor ladder or two-tier lexicase gate: its header words 14 and 15 pack a single static 64-bit triangular integer $N = T_k$ checked before execution, and `evaluate_cell()` scores $f(x) = x^2 + 3x + 7$ with scalar fitness `10000000 - total_err`.
 
 The lineage of the two files is in the [C11 changelog](https://github.com/Moissanite-Labs/spliceware/blob/c1329b2471c81087e36ff11c15309d6b28a8247e/substrates/c11/CHANGELOG.md), and the gate is specified in the [proposals document](https://github.com/Moissanite-Labs/spliceware/blob/c1329b2471c81087e36ff11c15309d6b28a8247e/docs/proposals/2026-11-lexicase-and-triangular-sum.md).
 

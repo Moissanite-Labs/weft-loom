@@ -69,7 +69,7 @@ static uint8_t eval(const Genotype *g, uint8_t in, int *fuel)
         return in;
     case OP_ADD8:
         *fuel += 8;
-        return (uint8_t)(in + 8u);
+        return (uint8_t)(tri(in <= 8u ? in : 8u) & 0xFFu);
     case OP_TRI_LOOP:
         *fuel += 2 + 2 * (int)in;
         return (uint8_t)(tri(in) & 0xFFu);
@@ -105,7 +105,7 @@ static Score score(const Genotype *g)
 
 /* Tier 1: strict 4/4, and better than the current champion. Anchor count
  * is compared first, so a cheaper near miss never displaces the champion.
- * Fuel breaks a tie between two cells that both pass 4/4. */
+ * When both pass 4/4 (hence err == 0 for both), lower fuel breaks the tie. */
 static bool tier1_admits(Score cand, Score champ)
 {
     if (cand.passed < NUM_ANCHORS) {
@@ -114,16 +114,25 @@ static bool tier1_admits(Score cand, Score champ)
     if (cand.passed != champ.passed) {
         return cand.passed > champ.passed;
     }
-    if (cand.fuel != champ.fuel) {
-        return cand.fuel < champ.fuel;
-    }
-    return cand.err < champ.err;
+    return cand.fuel < champ.fuel;
 }
 
-/* Tier 2: relaxed 3/4 pool, kept as a crossover donor. */
+/* Tier 2: relaxed 3/4 stepping-stone pool (non-4/4 near misses only),
+ * keeping the strongest donor by (passed, -err, -fuel). */
 static bool tier2_admits(Score cand)
 {
-    return cand.passed >= 3;
+    return cand.passed >= 3 && cand.passed < NUM_ANCHORS;
+}
+
+static bool tier2_better(Score cand, Score cur)
+{
+    if (cand.passed != cur.passed) {
+        return cand.passed > cur.passed;
+    }
+    if (cand.err != cur.err) {
+        return cand.err < cur.err;
+    }
+    return cand.fuel < cur.fuel;
 }
 
 /* The rule the corpus warns about: cheapest wins, nothing else counts. */
@@ -183,7 +192,7 @@ int main(void)
             printf("  promote  %-22s (anchors %d/4, fuel %d)\n",
                    gens[k].name, sc[k].passed, sc[k].fuel);
             champ = k;
-        } else if (tier2_admits(sc[k])) {
+        } else if (tier2_admits(sc[k]) && (pool < 0 || tier2_better(sc[k], sc[pool]))) {
             printf("  pool     %-22s (anchors %d/4, fuel %d)\n",
                    gens[k].name, sc[k].passed, sc[k].fuel);
             pool = (long)k;
