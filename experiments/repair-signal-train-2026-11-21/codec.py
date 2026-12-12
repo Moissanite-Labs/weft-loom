@@ -143,9 +143,9 @@ class Codec:
         out = out[:cap]
         parts, run = [], []
         for i in out:
-            if i in self._marker_names:
+            if self.is_marker(i):
                 parts.append(self.tok.decode(run) if run else "")
-                parts.append("<|%s|>" % self._marker_names[i])
+                parts.append("<|%s|>" % self._marker_names.get(i, "special_%d" % i))
                 run = []
             else:
                 run.append(i)

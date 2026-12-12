@@ -66,10 +66,9 @@ class Fixture(unittest.TestCase):
         return path
 
     def start_run(self, *args, **kw):
-        """D.start_run, then the run's lock is dropped at once, as if its process had ended: a
-        test may start the same run id again. The run's meter still works."""
+        """D.start_run with cleanup registration so the run holds its lock while used."""
         run = D.start_run(*args, **kw)
-        run.close()
+        self.addCleanup(run.close)
         return run
 
     def service(self, c_replies, b_replies=None, a_replies=None, base=None):
@@ -92,7 +91,10 @@ class Fixture(unittest.TestCase):
         counter = cost.Counter(rule_only=True)
         run = self.start_run(run_id, self.approvals(run_id), self.plan, counter, svc, fakes.FakeTypes)
         rt = ratchet or self.ratchet()
-        summary = D.run_registered(run, rt, self.codec, run_id, self.plan, {"cap": CAP}, DECISION)
+        try:
+            summary = D.run_registered(run, rt, self.codec, run_id, self.plan, {"cap": CAP}, DECISION)
+        finally:
+            run.close()
         return summary, run, rt
 
 
@@ -587,6 +589,46 @@ class GateTests(Fixture):
         self.assertEqual(D.judge(got)[0], "support")
         self.assertEqual(D.control_readings(got), {"E": False})
 
+    def test_stratum_floor_uses_full_held_out_denominator(self):
+        # 20 non-broken episodes: C passes 17/20 (85%) and B passes 5/20 (25%) inside the stratum
+        # with 12 discordant pairs (p = 1/4096 <= 1/40) and zero format harm (80 (X, X) pairs).
+        # The stratum clears the 5% floor, but on the registered full held-out set (n=100)
+        # B is at 5/100 = 5% <= 5%, so both item 1 and item 2 must be cannot_test.
+        c = "P" * 17 + "F" * 3 + "X" * 80
+        b = "F" * 12 + "P" * 5 + "F" * 3 + "X" * 80
+        got, _ = self.run_compare(c, b)
+        self.assertEqual(got["stratum"]["n"], 100)
+        self.assertEqual((got["stratum"]["first_only"], got["stratum"]["second_only"]), (12, 0))
+        self.assertTrue(got["stratum"]["first_better"])
+        self.assertFalse(D.testable(got["stratum"]))
+        self.assertEqual(D.judge(got)[0], "cannot_test")
+        # Adding one shared pass lifts B to 6/100 (6% > 5%) on the full held-out set -> support.
+        c_ok = "P" * 18 + "F" * 2 + "X" * 80
+        b_ok = "F" * 12 + "P" * 6 + "F" * 2 + "X" * 80
+        got_ok, _ = self.run_compare(c_ok, b_ok)
+        self.assertTrue(D.testable(got_ok["stratum"]))
+        self.assertEqual(D.judge(got_ok)[0], "support")
+
+    def test_stratum_rates_use_full_set_not_stratum_only(self):
+        # 15 non-broken episodes (15/15 = 100% vs 0/15 = 0% inside stratum), plus 10 (P, X) and
+        # 10 (X, P) and 65 (X, X) outside -> full held-out pass rates are 25/100 and 10/100,
+        # zero format harm, 15 discordant pairs in stratum -> testable and supported.
+        c = "P" * 15 + "P" * 10 + "X" * 10 + "X" * 65
+        b = "F" * 15 + "X" * 10 + "P" * 10 + "X" * 65
+        got, _ = self.run_compare(c, b)
+        self.assertEqual((got["stratum"]["first_passed"], got["stratum"]["second_passed"], got["stratum"]["n"]),
+                         (25, 10, 100))
+        self.assertTrue(D.testable(got["stratum"]))
+        self.assertEqual(D.judge(got)[0], "support")
+
+    def test_judge_refuses_stratum_with_non_full_denominator(self):
+        full = side(12, 0, 17, 6, n=100)
+        stratum_only = side(12, 0, 17, 5, n=20)
+        with self.assertRaises(D.DriverError):
+            D.judge(cmp_of(full, stratum_only))
+        with_full_n = dict(stratum_only, full_n=100)
+        self.assertFalse(D.testable(with_full_n))
+
 
 class PlanTests(Fixture):
     def test_the_fingerprint_is_stable_and_changes_with_every_field(self):
@@ -616,7 +658,8 @@ class PlanTests(Fixture):
     def test_start_run_restart_needs_resume_and_the_same_plan(self):
         counter = cost.Counter(rule_only=True)
         other = cost.full_plan(64, 2, CAP, heldout_per_tier=11)
-        self.start_run("run-d", self.approvals(), self.plan, counter, fakes.FakeService(), fakes.FakeTypes)
+        first = self.start_run("run-d", self.approvals(), self.plan, counter, fakes.FakeService(), fakes.FakeTypes)
+        first.close()
         with self.assertRaises(T.ApprovalError):
             self.start_run("run-d", self.approvals(), self.plan, counter, fakes.FakeService(), fakes.FakeTypes)
         with self.assertRaises(T.ApprovalError) as cm:           # approved for the other plan, but not the plan that started
@@ -752,6 +795,7 @@ class PlanTests(Fixture):
             summary, run, rt = self.run_registered(svc)
             self.assertEqual(summary["verdict"], "support")
             total = run.meter.spent
+            run.close()
             self.assertEqual(rt.latch.touched(), [DECISION])
             svc2, _ = self.service(c, b_replies=b)
             counter = cost.Counter(rule_only=True)
@@ -967,8 +1011,11 @@ class WindowedPilotTests(Fixture):
         rt = self.ratchet("pilot" if self.runs == 1 else "pilot%d" % self.runs)
         if reference is None and plan.window > 1:
             reference = self.reference()
-        out = D.run_pilot(run, rt, self.codec, rid, plan, {"cap": CAP}, cost.full_plan(2048, 2, CAP, window=8),
-                          clock=self.clock(), reference=reference)
+        try:
+            out = D.run_pilot(run, rt, self.codec, rid, plan, {"cap": CAP}, cost.full_plan(2048, 2, CAP, window=8),
+                              clock=self.clock(), reference=reference)
+        finally:
+            run.close()
         return out, run, rt, svc
 
     def test_the_window_check_samples_the_base_model_again_one_call_at_a_time_and_the_replies_agree(self):
@@ -1060,6 +1107,7 @@ class WindowedPilotTests(Fixture):
             self.assertIn(text, str(cm.exception))
             self.assertEqual(svc.clients, [])
             self.assertEqual(run.meter.tokens["prefill"], 0)
+            run.close()
         with self.assertRaises(D.DriverError):
             D.Reference(["a"], ["x", "y"], [0])
 
@@ -1168,6 +1216,7 @@ class WindowedPilotTests(Fixture):
                                  svc, fakes.FakeTypes)
             self.assertIs(run.sample_retries, retries, window)
             run.base_sampler()
+            run.close()
             self.assertEqual([c is None for c in svc.retry_configs], [retries], window)
 
     def test_the_pilot_plan_refuses_to_run_under_another_window(self):

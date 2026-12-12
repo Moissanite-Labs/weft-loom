@@ -141,6 +141,18 @@ class CodecTests(unittest.TestCase):
                          ("a<|content_thinking|>b", 3, False))
         self.assertEqual(self.c.reply([self.user], 96), ("<|message_user|>", 1, False))
 
+    def test_any_special_token_id_in_reply_is_written_into_text(self):
+        class ExtraSpecial(T):
+            def is_special_token(self, i):
+                return i == 999999 or super().is_special_token(i)
+
+            def decode(self, ids):
+                return super().decode([i for i in ids if i != 999999])
+        c = C.Codec(ExtraSpecial())
+        ids = [999999] + self.ords("x0 = 0") + [self.end]
+        self.assertTrue(c.opens_new_block(ids))
+        self.assertEqual(c.reply(ids, 96), ("<|special_999999|>x0 = 0", 7, False))
+
     def test_reply_is_cut_at_the_cap(self):
         self.assertEqual(self.c.reply(self.ords("abcdef") + [self.end], 4), ("abcd", 4, True))
         self.assertEqual(self.c.reply(self.ords("abcd") + [self.end], 4), ("abcd", 4, False))

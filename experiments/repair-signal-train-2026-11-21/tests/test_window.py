@@ -505,6 +505,92 @@ class WindowTests(unittest.TestCase):
             D.evaluate_recorded(rt, env.run, base, self.codec, self.epset, "C", "pilot:base-model", "run-w", {}, 6)
         self.assertEqual(sampler.outstanding, 0)
 
+    def test_interrupt_while_waiting_on_head_call_drains_settles_and_logs_it(self):
+        import pilot_cli as PC
+        for oversize_head in (False, True):
+            with self.subTest(oversize_head=oversize_head):
+                class HeadInterruptSampler(fakes.WindowSampler):
+                    def __init__(self, **kw):
+                        super().__init__(**kw)
+                        self.interrupted = False
+
+                    def sample(self, *a, **kw):
+                        fut = super().sample(*a, **kw)
+                        if fut.index == 0:
+                            orig = fut.result
+
+                            def result_once(timeout=None):
+                                if not self.interrupted:
+                                    self.interrupted = True
+                                    raise KeyboardInterrupt()
+                                return orig(timeout=timeout)
+                            fut.result = result_once
+                        return fut
+                sampler = HeadInterruptSampler(reply_for=self.reply_for,
+                                               oversize=[0] if oversize_head else [])
+                env = Env(self, sampler)
+                inner = self.responder(env, 4)
+                log_path = os.path.join(env.dir, "replies_%s.jsonl" % oversize_head)
+                log = PC.ReplyLog(log_path)
+                self.addCleanup(log.close)
+                rec = PC.Recording(inner, self.epset, "base", log)
+                want_exc = T.BudgetStop if oversize_head else KeyboardInterrupt
+                with self.assertRaises(want_exc):
+                    try:
+                        rec(self.views[0])
+                    finally:
+                        rec.finish()
+                self.assertEqual(sampler.outstanding, 0)
+                self.assertEqual(len(sampler.calls), 4)
+                self.assertEqual((env.count("reserve", "sample"), env.count("adjust", "sample")), (4, 4))
+                want_sample = sum(self.actual[:4]) + ((LIMIT + 1 - self.actual[0]) if oversize_head else 0)
+                self.assertEqual(env.tokens()["sample"], want_sample)
+                with open(log_path, "r", encoding="utf-8") as fh:
+                    rows = [json.loads(ln) for ln in fh]
+                self.assertEqual([r["episode_id"] for r in rows], [ep.id for ep in self.epset.episodes[:4]])
+                self.assertEqual([r["status"] for r in rows], ["drained"] * 4)
+                self.assertEqual(sum(r["returned_tokens"] for r in rows), want_sample)
+
+    def test_interrupt_after_head_settle_does_not_double_settle_and_logs_all_calls(self):
+        import pilot_cli as PC
+        sampler = self.sampler()
+        env = Env(self, sampler)
+        inner = self.responder(env, 4)
+        orig_reply = inner.codec.reply
+
+        def boom_reply(ids, cap):
+            raise KeyboardInterrupt()
+        inner.codec.reply = boom_reply
+        self.addCleanup(setattr, inner.codec, "reply", orig_reply)
+        log_path = os.path.join(env.dir, "replies_after_settle.jsonl")
+        log = PC.ReplyLog(log_path)
+        self.addCleanup(log.close)
+        rec = PC.Recording(inner, self.epset, "base", log)
+        with self.assertRaises(KeyboardInterrupt):
+            try:
+                rec(self.views[0])
+            finally:
+                rec.finish()
+        self.assertEqual(sampler.outstanding, 0)
+        self.assertEqual((env.count("reserve", "sample"), env.count("adjust", "sample")), (4, 4))
+        self.assertEqual(env.tokens()["sample"], sum(self.actual[:4]))
+        with open(log_path, "r", encoding="utf-8") as fh:
+            rows = [json.loads(ln) for ln in fh]
+        self.assertEqual([r["episode_id"] for r in rows], [ep.id for ep in self.epset.episodes[:4]])
+        self.assertEqual([r["status"] for r in rows], ["raised", "drained", "drained", "drained"])
+        self.assertEqual(sum(r["returned_tokens"] for r in rows), sum(self.actual[:4]))
+
+    def test_sample_retries_requires_strict_bool(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = os.path.join(tmp.name, "approvals.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"approvals": [{"run_id": "r1", "ceiling_usd": "1.00", "plan": "test", "plan_id": "p"}]}, fh)
+        plan = {"train": 10, "prefill": 10, "sample": 10}
+        for bad in ("false", 0, 1, None):
+            with self.assertRaises(T.BackendError, msg=repr(bad)):
+                T.TinkerRun("r1", path, plan, "test", "p", fakes.FakeService(), fakes.FakeTypes, sample_retries=bad)
+
     def test_a_second_interrupt_during_the_wait_leaves_the_calls_not_yet_settled_at_their_full_reservation(self):
         class Impatient(fakes.WindowSampler):
             def sample(self, *a, **kw):
