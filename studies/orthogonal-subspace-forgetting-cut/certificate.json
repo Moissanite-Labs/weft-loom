@@ -3,7 +3,7 @@
   "study": "orthogonal-subspace-forgetting-cut",
   "lean_certificate": {
     "module": "OrthogonalForgettingCert",
-    "toolchain": "leanprover/lean4:v4.29.0",
+    "toolchain": "leanprover/lean4:v4.36.0",
     "theorem_count": 72,
     "axiom_count": 0
   },

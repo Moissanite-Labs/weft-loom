@@ -2,7 +2,7 @@
 
 Restricting a linear weight update to the orthogonal complement of a prior task subspace preserves every activation on that subspace with zero drift, not merely small drift, because the update kernel annihilates $\operatorname{span}(U)$ identically; the same cleared-denominator projector algebra fixes the exact trade-off between two tasks, forces a strict overlap floor whenever task ranks outgrow the ambient dimension, and exposes where `binary64` orthogonalisation silently leaks forgetting on ill-conditioned bases.
 
-This study formalises and cross-checks that geometry across three independent implementations—a zero-axiom Lean 4 development built strictly on `Init`, an exact `int`/`Fraction` Python verifier with an 80-mutant adversarial rejection suite, and an overflow-checked 128-bit C11 certifier—bound together by byte-identical parity on [`certificate.json`](./certificate.json) (SHA-256 `3cec0df6756c6a400b34fde99cad2f23428b85a149826d6c2d98877f5b8ec19f`).
+This study formalises and cross-checks that geometry across three independent implementations—a zero-axiom Lean 4 development built strictly on `Init`, an exact `int`/`Fraction` Python verifier with an 80-mutant adversarial rejection suite, and an overflow-checked 128-bit C11 certifier—bound together by byte-identical parity on [`certificate.json`](./certificate.json) (SHA-256 `fdaea3bb1022d2adbd4493fdd7dd6c8b4cdf98c1d1913dc19bcb34d7eb973107`).
 
 ## Exact Algebraic Cut
 
@@ -38,7 +38,7 @@ The Modified Gram–Schmidt row is the subtle part of the control: its computed 
 ## Verification Stack
 
 1. **Lean 4 formal kernel ([`lean/OrthogonalForgettingCert.lean`](./lean/OrthogonalForgettingCert.lean)):**
-   - Pure `Init` (`prelude` plus six targeted `Init.*` modules; zero `Mathlib`, zero `sorry`/`admit`/`axiom`/`native_decide`, zero warnings) on `leanprover/lean4:v4.29.0`.
+   - Pure `Init` (`prelude` plus six targeted `Init.*` modules; zero `Mathlib`, zero `sorry`/`admit`/`axiom`/`native_decide`, zero warnings) on `leanprover/lean4:v4.36.0`.
    - **72 universally quantified public theorems** grouped across arbitrary-$d$ projector algebra (14), arbitrary-$(d, r)$ Gram-adjugate laws (10), two-subspace interference identities and sharpness bounds (15), dimension pigeonhole floors and impossibility certificates (11), and explicit $d = 2, 3$ duality plus all-$s$ Läuchli stability (22).
    - Verified with `lake build`, `leanchecker --fresh OrthogonalForgettingCert` (peak RSS `139.3 MiB`), and `#print axioms` confirming `0` axiom dependencies across all 72 theorems (`[]`).
 2. **Python exact verifier ([`python/verify_orthogonal_forgetting.py`](./python/verify_orthogonal_forgetting.py)):**

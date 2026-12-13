@@ -1516,7 +1516,7 @@ static bool render_certificate_json(const FullCertResult *res, StrBuf *sb) {
 
     sb_append(sb, "  \"lean_certificate\": {\n");
     sb_append_kv_str(sb, "    ", "module", "OrthogonalForgettingCert", true);
-    sb_append_kv_str(sb, "    ", "toolchain", "leanprover/lean4:v4.29.0", true);
+    sb_append_kv_str(sb, "    ", "toolchain", "leanprover/lean4:v4.36.0", true);
     sb_append_kv_int(sb, "    ", "theorem_count", LEAN_THEOREM_COUNT, true);
     sb_append_kv_int(sb, "    ", "axiom_count", LEAN_AXIOM_COUNT, false);
     sb_append(sb, "  },\n");
