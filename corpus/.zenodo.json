@@ -1,0 +1,24 @@
+{
+    "creators": [
+        {
+            "name": "Arifuddin, Ahraz"
+        }
+    ],
+    "title": "Weft corpus",
+    "description": "<p>This repository preserves, word for word, the original discovery sessions behind ML Weft: about sixty documents, the full browser-session transcripts, and five interactive widgets exported from the sessions.</p><p>It is source material, not instructions. The sessions often narrate commands running, contracts being deployed, and hardware being driven; none of that happened, and there is no Weft token and nothing is deployed on any chain.</p><p>Documentation and prose are licensed under Creative Commons Attribution 4.0 International (LICENSE). Tooling, scripts, and repository metadata are licensed under Apache License, Version 2.0 (LICENSE-code). Code listings inside those documents and the exported widgets under weft/browser-sources/widgets/ may also be used under Apache License, Version 2.0 at your option, as NOTICE states.</p><p>Tailwind CSS v4.1.11 is inlined in the five exported widget HTML files under weft/browser-sources/widgets/. Tailwind CSS is licensed under the MIT License; copyright Tailwind Labs, Inc. At runtime the widgets import JavaScript modules (React and UI libraries) from widgetlibs.static.usercontent.goog and load fonts, styles, and images from Google hosts (fonts.googleapis.com, fonts.gstatic.com, www.gstatic.com). Those resources are not part of this repository and remain under their owners' terms. Brief quotations and cited excerpts in the historical discovery transcripts remain the property of their respective authors and are retained as part of the archival record.</p><p>Attribution for CC BY 4.0 reuse: \"Weft corpus, Moissanite Labs, https://github.com/Moissanite-Labs/weft-corpus\".</p><p>Directed by Ahraz Arifuddin</p><p>Researched and verified by different model families across Gemini, Claude, Grok, OpenAI, and Muse</p>",
+    "upload_type": "dataset",
+    "license": "CC-BY-4.0",
+    "access_right": "open",
+    "keywords": [
+        "machine-learning",
+        "research"
+    ],
+    "related_identifiers": [
+        {
+            "identifier": "https://github.com/Moissanite-Labs/weft-corpus",
+            "relation": "isSupplementTo",
+            "scheme": "url",
+            "resource_type": "dataset"
+        }
+    ]
+}
