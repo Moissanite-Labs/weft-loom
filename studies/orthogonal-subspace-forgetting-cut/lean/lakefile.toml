@@ -1,0 +1,8 @@
+name = "orthogonal_forgetting_cert"
+version = "0.1.0"
+defaultTargets = ["OrthogonalForgettingCert"]
+
+[[lean_lib]]
+name = "OrthogonalForgettingCert"
+srcDir = "."
+globs = ["OrthogonalForgettingCert"]
