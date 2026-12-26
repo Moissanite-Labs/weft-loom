@@ -18,6 +18,8 @@ The verification mechanisms in `verifier.py` are clean-room Python ports of bare
 
 Forward inference (`mode_infer`) propagates closed exact rational intervals (`QInterval`) and exact IEEE-754 `binary16` and `binary32` directed rounding (`RNE`, `RU`, `RD`) using `int` and `fractions.Fraction`. The checker (`mode_check`) replays every transfer, loop invariant, and obligation in one linear pass, walking dead branches too so forged claims cannot hide.
 
+The proof starts from declared inputs. Loop coefficients and initial ranges come from the certificate and have no binding to named graph nodes. The A2 ball and box meet requires both input intervals to enclose the same dot product. Its fixture supplies those intervals directly, so the result depends on that shared enclosure.
+
 ### Scoped difference-edge and negative-cycle replay
 
 `replay_diff_witness_scoped` verifies integer difference chains (`a - b <= c`) in linear time with signed 64-bit overflow detection, active-edge bounds, and node limits. `replay_neg_cycle_i64` checks closed negative-weight cycles proving unsatisfiability. Bounded relaxation (`bounded_relax`) returns `BUDGET_PARTIAL_SOUND` on timeout instead of a false contradiction.
