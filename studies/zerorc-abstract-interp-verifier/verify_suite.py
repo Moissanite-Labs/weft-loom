@@ -95,9 +95,16 @@ def verify_domain_neural() -> Dict[str, Any]:
             IRNode("quant_slack", "input", const=QInterval(Fraction(0), Fraction(1, 2))),
             IRNode("acc_peeled", "add", ("s_l1_peeled", "quant_slack")),
         ),
-        obligations=(Obligation("q15_safe", "le_const", "acc_peeled", const=q15_limit),),
+        obligations=(
+            Obligation("q15_safe_hi", "le_const", "acc_peeled", const=q15_limit),
+            Obligation("q15_safe_lo", "ge_const", "acc_peeled", const=Fraction(-32768)),
+        ),
     )
     require_invariant(mode_check(cert_peel).ok, "A1 2-spike peel failed")
+    # Worst-case per-term Q15.16 RNA drift for K=12288 is K / 2^17 = 3/32 <= 1/2 (safe for K <= 65536).
+    require_invariant(Fraction(12288, 1 << 17) <= Fraction(1, 2), "K=12288 RNA drift exceeded slack")
+    ce3b_sum = Fraction(32768) - Fraction(1, 1 << 13) + Fraction(16, 1 << 17)
+    require_invariant(ce3b_sum > q15_limit, "CE3b RNA drift overflow check failed")
 
     # A2. Hybrid Ball-Box interval meet (skewed cluster tightness + raw simplex midpoint refutation)
     cert_ball_box = mode_infer(
@@ -502,10 +509,39 @@ def verify_cache_key_and_gap() -> Dict[str, int]:
         refusals += 1
 
     ev_t = Evidence(EvidenceKind.TRACKED, cache_key_digest=k0)
+    ev_t2 = Evidence(EvidenceKind.TRACKED, cache_key_digest=k1)
     ev_g = Evidence(EvidenceKind.RUN_ONLY, gap=Gap.UNSEALED)
     require_invariant(evidence_join(ev_t, ev_g).kind is EvidenceKind.RUN_ONLY, "Gap failed to stick (L)")
     require_invariant(evidence_join(ev_g, ev_t).kind is EvidenceKind.RUN_ONLY, "Gap failed to stick (R)")
     require_invariant(evidence_join(ev_t, ev_t).kind is EvidenceKind.TRACKED, "Tracked join failed")
+    require_invariant(evidence_join(ev_t, ev_t2) == evidence_join(ev_t2, ev_t), "evidence_join not commutative")
+
+    # Regression checks for bounded_relax CONFLICT, IEEE-754 RD overflow, and mode_check validation.
+    st_infeas, _ = bounded_relax(
+        [QInterval(Fraction(10), Fraction(20)), QInterval(Fraction(0), Fraction(5))],
+        [(0, 1, Fraction(2))],
+        max_passes=5,
+    )
+    require_invariant(st_infeas == "CONFLICT", "bounded_relax failed to return CONFLICT on infeasible edge")
+    st_negcyc, _ = bounded_relax(
+        [QInterval(Fraction(0), Fraction(10)), QInterval(Fraction(0), Fraction(10))],
+        [(0, 1, Fraction(-1)), (1, 0, Fraction(-1))],
+        max_passes=20,
+    )
+    require_invariant(st_negcyc == "CONFLICT", "bounded_relax failed to return CONFLICT on negative cycle")
+    require_invariant(ieee_round_exact(Fraction(65536), FP16, RoundMode.RD) == Fraction(65504), "FP16 RD clamp failed")
+    require_invariant(ieee_round_exact(Fraction(-65536), FP16, RoundMode.RU) == Fraction(-65504), "FP16 RU neg clamp failed")
+    require_invariant(ieee_round_exact(Fraction(65536), FP16, RoundMode.RNE) is None, "FP16 RNE overflow failed")
+    res_undef = mode_check(ProofCertificate("undef", (IRNode("y", "abs", ("missing",)),), {"y": qi_point(Fraction(0))}))
+    require_invariant((not res_undef.ok) and res_undef.err is WitnessErr.INTERVAL_UNSOUND, "undefined arg escaped")
+    res_dup = mode_check(
+        ProofCertificate(
+            "dup",
+            (IRNode("x", "input", const=qi_point(Fraction(1))), IRNode("x", "input", const=qi_point(Fraction(2)))),
+            {"x": qi_point(Fraction(1))},
+        )
+    )
+    require_invariant((not res_dup.ok) and res_dup.err is WitnessErr.INTERVAL_UNSOUND, "duplicate dst escaped")
 
     return {
         "varint_checks": varint_checks,

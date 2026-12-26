@@ -168,7 +168,7 @@ def ieee_round_exact(q: Fraction, fmt: IEEEFormat, mode: RoundMode) -> Optional[
             n_out = n
     out = Fraction(n_out << k, 1) if k >= 0 else Fraction(n_out, 1 << (-k))
     if out > fmt.max_finite:
-        return None
+        return fmt.max_finite if mode is RoundMode.RD else None
     return out
 
 
@@ -313,10 +313,16 @@ def bounded_relax(
     for _ in range(max_passes):
         moved = False
         for a, b, c in edges:
-            new_a = qi_meet(cur[a], QInterval(cur[a].lo, cur[b].hi + c))
+            hi_a = cur[b].hi + c
+            if cur[a].lo > hi_a:
+                return ("CONFLICT", cur)
+            new_a = qi_meet(cur[a], QInterval(cur[a].lo, hi_a))
             if new_a is None:
                 return ("CONFLICT", cur)
-            new_b = qi_meet(cur[b], QInterval(cur[a].lo - c, cur[b].hi))
+            lo_b = cur[a].lo - c
+            if lo_b > cur[b].hi:
+                return ("CONFLICT", cur)
+            new_b = qi_meet(cur[b], QInterval(lo_b, cur[b].hi))
             if new_b is None:
                 return ("CONFLICT", cur)
             if new_a != cur[a]:
@@ -444,8 +450,13 @@ def mode_check(cert: ProofCertificate) -> CheckResult:
     """
     verified: Dict[str, QInterval] = {}
     for idx, node in enumerate(cert.nodes):
+        if node.dst in verified:
+            return CheckResult(False, WitnessErr.INTERVAL_UNSOUND, f"duplicate dst {node.dst}", idx)
         if node.dst not in cert.claimed_env:
             return CheckResult(False, WitnessErr.INTERVAL_UNSOUND, f"missing claim for {node.dst}", idx)
+        missing_arg = next((arg for arg in node.args if arg not in verified), None)
+        if missing_arg is not None:
+            return CheckResult(False, WitnessErr.INTERVAL_UNSOUND, f"undefined arg {missing_arg} at {node.dst}", idx)
         claimed = cert.claimed_env[node.dst]
         exact_iv = eval_transfer(node, verified)
         if exact_iv is None:
@@ -549,12 +560,14 @@ class Evidence:
 
 
 def evidence_join(a: Evidence, b: Evidence) -> Evidence:
-    """Sticky two-point semilattice: Tracked < RunOnly(Gap). Evidence can only downgrade."""
+    """Sticky commutative two-point semilattice: Tracked < RunOnly(Gap). Evidence can only downgrade."""
+    if a.kind is EvidenceKind.RUN_ONLY and b.kind is EvidenceKind.RUN_ONLY:
+        return a if (a.gap.value if a.gap else "") <= (b.gap.value if b.gap else "") else b
     if a.kind is EvidenceKind.RUN_ONLY:
         return a
     if b.kind is EvidenceKind.RUN_ONLY:
         return b
-    return a
+    return a if (a.cache_key_digest or "") <= (b.cache_key_digest or "") else b
 
 
 def reads_canonical(reads: Sequence[ReadObs]) -> bool:
