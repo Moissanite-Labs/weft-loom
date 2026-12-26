@@ -22,7 +22,9 @@ Checks $O(L)$ zero-search replay of directed seam certificates across multi-stag
 
 Tests two mechanisms using deterministic synthetic fallback blocks (`HF_HUB_CACHE=/nonexistent`, default in `./check.sh`) or locally cached `Dory-2.0-4B` `L5.k_proj` blocks when present:
 
-- **Dormant quantization triggers (`DeferBad` Sec. 6) and curvature cones:** compares `INT4`, fixed `H_64 + S63`, fixed `H_64 + TFP6`, and secret `H_64 * D_s` across axis-aligned (`T1`), public-basis (`T2`), and isotropic (`T3`, `H = 30 I_64`) saddles. Exact rational cones (`eta * sum_{j=0}^{t-1} L^j`) reject `6/6` forgeries, catch linear-only and frozen-BN drift traps, refute `INT4`, and certify `TFP6`.
+- **Dormant quantization triggers (`DeferBad` Sec. 6) and curvature cones:** compares `INT4`, fixed `H_64 + S63`, fixed `H_64 + TFP6`, and secret `H_64 * D_s` across axis-aligned (`T1`), public-basis (`T2`), and isotropic (`T3`, `H = 30 I_64`) saddles.
+
+  Exact rational cones (`eta * sum_{j=0}^{t-1} L^j`) catch linear-only and frozen-BN drift traps, refute `INT4`, and certify `TFP6`. The verifier rejects `8/8` invalid certificates, including an undefined input and a duplicate destination.
 
 - **Representation-space denoising (`RepDS`) vs pixel `DDS`:** linear full-rank Bayes matches exactly (`0.195653`, diff `0.0`). Three separation regimes emerge: rank-8 nuisance projection (`4.85x` lower MSE), `AdaLN(sigma)` Jensen gap (`-0.57%` to `-10.54%`), and quantized-weight noise (`TFP6 < S63 < INT4`).
 

@@ -270,8 +270,13 @@ def mode_check(cert: ProofCertificate) -> CheckResult:
     """Trusted linear-time zero-search verifier: 0 floats, 0 search, 0 SMT, 0 assume."""
     verified: Dict[str, QInterval] = {}
     for idx, node in enumerate(cert.nodes):
+        if node.dst in verified:
+            return CheckResult(False, WitnessErr.INTERVAL_UNSOUND, f"duplicate dst {node.dst}", idx)
         if node.dst not in cert.claimed_env:
             return CheckResult(False, WitnessErr.INTERVAL_UNSOUND, f"missing claim {node.dst}", idx)
+        missing_arg = next((arg for arg in node.args if arg not in verified), None)
+        if missing_arg is not None:
+            return CheckResult(False, WitnessErr.INTERVAL_UNSOUND, f"undefined arg {missing_arg} at {node.dst}", idx)
         claimed = cert.claimed_env[node.dst]
         exact_iv = eval_transfer(node, verified)
         if exact_iv is None:
@@ -858,6 +863,16 @@ def run_experiment_1() -> Dict[str, Any]:
     require((not rf6.ok) and rf6.err is WitnessErr.INTERVAL_UNSOUND, "F6 missed")
     forged_caught += 1
 
+    point = qi_point(1)
+    malformed_nodes = (
+        (IRNode("x", "abs", ("ghost",)),),
+        (IRNode("x", "input", const=point), IRNode("x", "input", const=point)),
+    )
+    for index, nodes in enumerate(malformed_nodes, start=7):
+        result = mode_check(ProofCertificate(f"F{index}", nodes, {"x": point}))
+        require(not result.ok and result.err is WitnessErr.INTERVAL_UNSOUND, f"F{index} missed")
+        forged_caught += 1
+
     return {
         "weight_source": source,
         "n_blocks_d64": n,
@@ -897,7 +912,7 @@ def run_experiment_1() -> Dict[str, Any]:
                 "int4_refuted": (not res5_int4.ok),
                 "tfp6_certified": res5_tfp6.ok,
             },
-            "forged_certificates_rejected": f"{forged_caught}/6",
+            "forged_certificates_rejected": f"{forged_caught}/8",
         },
     }
 
