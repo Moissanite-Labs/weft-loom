@@ -10,7 +10,7 @@ and how do they inform Project Weft's `E14`, `E15`, `I4`, and Horizon-II designs
 
 ## Status
 
-`partial` (Wave 1 of an ongoing empirical expedition).
+`complete` (Waves 1-5 sealed: 25 clean-room verdicts `V001`-`V024` + `V011b`, 45 cataloged discoveries `D001`-`D045`, 14/14 Holm-Bonferroni FWER pass). See [EXPEDITION_SYNTHESIS.md](EXPEDITION_SYNTHESIS.md) and [DISCOVERIES_CATALOG.json](DISCOVERIES_CATALOG.json).
 - **Clean-room verified (`V001`-`V011`):** Topology, DVFS `3.125 mV` DAC quantization, `IOHID` float32-in-Q16.16 bug,
   `0.0888 C/LSB` `tdie` quantization, power-mode paradox, `DCZID_EL0 = 64 B` vs `128 B` cache line, 32-bit
   truncation bugs, `AppleSMC` `+9.20000 C` `Tg` pair lock, `V007` (`FALSIFIED` compute `MTLBuffer` compression,
