@@ -11,12 +11,15 @@ and how do they inform Project Weft's `E14`, `E15`, `I4`, and Horizon-II designs
 ## Status
 
 `partial` (Wave 1 of an ongoing empirical expedition).
-- **Clean-room verified (`V001`-`V006`):** Topology, DVFS `3.125 mV` DAC quantization, `IOHID` float32-in-Q16.16 bug,
+- **Clean-room verified (`V001`-`V011`):** Topology, DVFS `3.125 mV` DAC quantization, `IOHID` float32-in-Q16.16 bug,
   `0.0888 C/LSB` `tdie` quantization, power-mode paradox, `DCZID_EL0 = 64 B` vs `128 B` cache line, 32-bit
-  truncation bugs, and `AppleSMC` `+9.20000 C` `Tg` pair lock.
-- **Preliminary / pending clean-room audit (`data/metal_*.csv`, `data/amx_*.csv`):** Metal 32-core GPU core/DVFS
-  ramps, pointer-chase cache staircase, threadgroup SRAM bank period, register-file occupancy cliff, AMX 3-cluster
-  topology, `4096 B` row-stride aliasing cliff, and wake latency.
+  truncation bugs, `AppleSMC` `+9.20000 C` `Tg` pair lock, `V007` (`FALSIFIED` compute `MTLBuffer` compression,
+  `1.0000015x` `GFX DCS RD`), `V008` (AMX `4096 B` stride cliff + `+128 B` minimum pad fix + 3-cluster topology),
+  `V009` (sync `waitUntilCompleted` `388.8 MHz` GPU floor lockout + `8.39 ms` ProMotion spikes), and `V011`
+  (`1.000 Hz` 100 Hz-resolved SMC phase stagger + `1/4095` 12-bit ADC denominator).
+- **Preliminary / pending clean-room audit (`data/metal_*.csv`, `data/amx_*.csv`):** Core ramp, pointer-chase cache
+  staircase, TGEM bank sweep (note two-point subtraction spikes on strides `1/15/17`), register-occupancy sweep
+  (note mid-range `56..120` reg dips are `V009` DVFS aliasing; true spill cliff starts strictly `>128` regs).
 
 ## Preregistration
 
@@ -83,8 +86,8 @@ All numbers below trace to committed CSVs in `data/` and are actively undergoing
      DRAM `~465 ns` at `96-256 MB`. Sequential `128 MB` pointer-chase drops to `253.7 ns` (GPU prefetcher).
    - Threadgroup SRAM has an exact `128-byte` bank conflict period (`41 ns -> 66.3 ns` at stride `64x16b`,
      `32x32b`, `16x64b`; stride 0 broadcasts cleanly).
-   - `maxThreadsPerTG` steps down `1024 -> 896 -> ... -> 384` (~48K 32-bit regs/core), with a ~3.5x spill collapse
-     above 128 live FP32 regs/thread.
+   - **Note on mid-range dips (peer review catch):** Dividing `pure_alu` TFLOPS by the fused `voltage-states9` P-states stays flat at `3.54-3.59e-3 TFLOPS/MHz` across `56..120` regs. Those mid-range oscillations were `V009` DVFS aliasing; the true spill cliff starts strictly above `128` regs (`144` regs jumps `3.53x` in `mem_latency_hiding`).
+   - **Note on `metal_tgmem.csv` two-point subtraction:** Single-dispatch spikes distorted strides `1`, `15`, and `17`. Follow-up pipelined TGEM swizzle (`raw` vs `XOR` vs `(23,31)` vs `+1`) and pipelined occupancy sweeps are being tracked in `moissanite-labs/kernels`.
    - **Confound notice (NOT yet claimed):** Early streaming-read bandwidth hit `643 GB/s` at `128 MB` on constant
      `0x01` fills, but `for (r=0; r<reps; r++)` ran inside a 1024-TG dispatch where each wave touches `16-32 MB <
      48 MB` SLC. Wave-local SLC reuse explains ~617 GB/s without hardware compression. `metal_bandwidth.csv` is

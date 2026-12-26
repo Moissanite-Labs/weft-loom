@@ -27,10 +27,9 @@ with zero `sudo` and zero special entitlements (clean-room verified in `V001` th
      `PMU_RC` lost-perf reason codes, throttlers, context-switch latencies.
    - `CPU Stats`: 24 MHz per-core/cluster P-state residency histograms.
    - `PMP`: `M$` and `DRAM` stall % histograms, BW histograms, DVFS floor votes, Volt-Temp heatmaps.
-2. **`AppleSMC` (`2,216` keys / `857` live floats):** Direct read of temperatures, voltages (`VC10..53`, `VP*`, `VR*`),
-   currents, powers (`PSTR`, `PHPC`, `PMVC`, etc.), and fan RPMs. Preliminary fast-baseline sampling shows a 1.000 Hz
-   phase-staggered RTOS refresh cadence (`PSTR` at `0 ms`, `VC10/11` at `+500 ms`, `Tp00..02/VP0b` at `+567 ms`,
-   `Tg04/05` at `+600 ms`), and `V006` warns that all four `Tg` pairs carry an exact `+9.20000 C` virtual offset.
+   - `AppleSMC` (`2,216` keys / `857` live floats): `V011` 100 Hz polling confirms a `1.000 Hz` phase-staggered RTOS refresh cadence (`PSTR` at `0 ms`, `VC10/11` at `+517.5 ms`, `Tp00..02` at `+571.1 ms`, `VP0b/VP2b` at `+597.2 ms`, `Tg04/05` at `+635.1 ms`), and `V006` warns that all four `Tg` pairs carry an exact `+9.20000 C` virtual offset (2,280-sample thermal traces confirm all 10 `Tp` pairs, incl. `Tp01-Tp00 = +8.9960 C`, are likewise locked; rare 1-sample departures are non-atomic reads straddling the `1.000 Hz` latch tick).
+   - **High-rate ZOH breakthrough (preliminary, pending audit):** `IOReport` `AMC Stats` and `CPU/GPU Stats` update continuously at `>= 440.3 Hz` (`2.21 ms` poll-limited), `GPU Energy (nJ)` updates at `120.4 Hz` (`p50 = 8.78 ms`, matching `sgx` `gpu-power-sample-period = 8 ms`), and `IOHID` `PMU tdie0` reads on-demand at `>= 30 Hz`.
+   - **`AMC Stats` DSID trap (preliminary, pending audit):** `Group 0` = CPU, `Group 11` = `ANE0` (exact `128 B/count`), `Group 16` = `DISP0` (100% bypass), and **`Group 13` = `AGX GPU`** (64 B read beats into 128 B SLC lines -> cold DRAM looks like `50.10%` naive hits; use `1 - (2*M_13)/(H_13+M_13)`).
 3. **`IOHIDEventSystemClient` (`164` sensors):** Needs the macOS 27.2.1 `V001` decode fix (64/64 SMC-backed `0xff08`
    `evType=25` rails stuff raw IEEE-754 `float32` bits into the Q16.16 slot). `PMU tdie*` sensors quantize to exact
    `0.088800 C/LSB` (`V002`).
