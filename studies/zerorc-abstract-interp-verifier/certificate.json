@@ -1,0 +1,37 @@
+{
+  "adversarial_forgeries": {
+    "forgeries_caught": 10,
+    "forgeries_total": 10
+  },
+  "domain_a_neural": {
+    "certified": 3,
+    "defects_caught": 2,
+    "q15_peeled_hi": "28831/5",
+    "q15_unpeeled_hi": "38449"
+  },
+  "domain_b_tensor": {
+    "binade_intervals_checked": 64,
+    "certified": 3,
+    "defects_caught": 3,
+    "fp16_rne_recon_exact": "8255/65536",
+    "fp32_inv_ceil_bug": "50<51"
+  },
+  "domain_c_continuum": {
+    "absorbing_ball_R_star": "1/25",
+    "certified": 3,
+    "defects_caught": 2,
+    "lambda_L_ub": "-1/4"
+  },
+  "proof_lattice_and_break_gate": {
+    "lattice_triples": 125,
+    "naive_false_kills": 1,
+    "pinned_false_kills": 0
+  },
+  "query_cache_guard": {
+    "canonical_shadow_false_hits": 0,
+    "naive_shadow_false_hits": 1,
+    "varint_checks": 2920,
+    "wire_refusals": 2
+  },
+  "schema": "weft-loom.zerorc-abstract-interp.v1"
+}
