@@ -1,28 +1,43 @@
-# Exact-Rational Rank-`r` Zonotope Verifier
+# Exact rational bounds for a 52-layer profile
 
-Pure Python standard-library verifier (`fractions.Fraction`, zero floats, zero LP or SMT search, zero GPU) that tracks correlated affine bounds across deep neural network layers in linear `O(L * r)` operations. The same script also runs the companion weight-to-wire and bank-swizzle checks in Part A.
+Part B checks how rounding and shared inputs affect a sequence of layer bounds. It uses Python fractions and a zonotope, an affine expression that keeps shared sources of uncertainty under the same symbol. The inputs are supplied bounds and coefficients. This replay loads no weights and measures no hardware.
 
-## Verified results (Part B)
+## What the checker accepts
 
-- **Exact cancellation of wrapping blowup:** rank-`r` zonotopes (`ExactQZonotope`) cut repeated `y = x - (1/2)x` blowup from `3^8 = 6,561x` and `3^52 = 6.46e24x` to `1x` exact. At `r = 8`, ops scale linearly (`{79, 862, 2230, 4534}` for `L = {8, 52, 128, 256}`). Guarded difference-edge relaxation returns `CONFLICT` on infeasible edges and negative cycles.
+The Dory 2.0 4B profile requires layers 0 through 51 in order, the expected layer types, and the recurrent region L14 through L37. All 52 pass under the assumptions below. The checker rejects any nonzero pass-0 leak, including a fault injected at L11 alone. The leakage test checks supplied coefficients. It cannot establish that a trained adapter produced them.
 
-- **52-layer `Dory 2.0 4B` certificate (`1,940` ops, `r = 8`):** jointly certifies bidirectional `Q15.16` bounds (`[-32768, +32767]`) with `K`-dependent rounding drift and spike peeling across `29` RMSNorm and `23` `down_proj` layers (max `10,758.82`), curvature margin `-0.004877 < 0` on all `52/52` `TFP6` layers, and `[0, 0]` pass-0 null-space leakage on the looped core (`L14..L37`).
+- The 23 down projections use K = 12,288. The unpeeled profile exceeds the Q15.16 limit on all 23. Routing two spikes separately (Peel2) leaves 12,286 products at bulk amplitude at most 24. All 23 then fit the conservative interval [-32,768, 32,767].
 
-- **Kill gates:** rejects `10/10` injected faults, including unpeeled `L1 = 64,364`, `INT4` and `S63` curvature breaches, ridge `L11` pass-0 leak (`0.2121`), rounding drift overflow, negative `-32768`, infeasible difference edges, tight intervals, dead branches, and duplicate destinations.
+- The 29 attention layers use K = 3,072. The earlier RMSNorm example of 1,240.402 misses the output projections. We assume bounds of 6,401.44 for linear attention and 5,388.98 for full attention before rounding drift. These allow one extra cent above the peer audit's 6,401.43 and 5,388.97.
 
-## Negative controls and obstructions
+- With noise magnitude 0.0817, curvature 30 and threshold 0.105, the curvature margin rounds to -0.004877. The fixture rejects all ten original fault cases plus the input and graph regressions in `verify_checker_regressions`.
 
-1. **Quadratic Chebyshev floor (`O-Z1`):** squaring `[-1, 2]` incurs irreducible width `(b-a)^2/8`, giving `[-5/4, 4]`.
+### Rounding the accumulator once
 
-2. **Rank cliff (`O-Z2`):** dropping rank below correlation dimension widens bounds (`r = {8, 4, 0}` gives width `{1, 2, 3}`).
+The raw BF16 source profile (revision `d6a003a0790b`) reports the unpeeled sum at amplitude 160 to two decimals, including rounding drift. For a reported value R we use the upper end of its rounding bin. The bound keeps the full row norm even after removing two terms.
 
-3. **Merged 4-bit perturbation (`O-Z3`):** quantizing after merging breaks exact null-space zeroing (`[-1/4, 1/4]` vs unmerged `[0, 0]`).
-
-## Reproduce
-
-```sh
-cd studies/exact-q-zonotope-verifier
-./check.sh
+```text
+pre_drift = (R + 0.005 - 12288/2^17) * 24/160
+peeled   = pre_drift + 12286/2^17
 ```
 
-`./check.sh` runs `verify_tfp6_s8_codesign.py` under `-I -B`, `-I -O -B`, and `-I -B -W error`, checks byte-identical stdout (`3f0826c1d4636d2fa2ddbec03259ffd2fee1a379de191557568f6bef87dfd1bd`, `PAYLOAD_SHA256=c1750b4358f541a9e4d51e1538db1fca6f20a88e26cb92d23058648c16a32e1c`), and verifies `SHA256SUMS`.
+| Layer | R | Peeled upper bound, displayed to cents |
+|---|---:|---:|
+| L3, largest | 71,724.36 | 10,758.73 |
+| L36 | 53,229.97 | 7,984.58 |
+
+The exact L3 bound used for comparison is `88135552387/8192000`. The former 10,758.82 added drift again to an already rounded result. This replay bounds the rounded source data. It does not reconstruct the exact original row from the published cents.
+
+## Arithmetic and limits
+
+- Reusing the symbol in `x - x/2` keeps the exact width. Treating the two inputs as independent inflates width by `3^8 = 6,561` or `3^52` at the tested depths.
+
+- At rank 8 the operation counters read 88, 880, 2,248 and 4,552 at depths 8, 52, 128 and 256. The separate profile counter reads 1,940. Counts exclude sort comparisons and rational bit costs. Folding smaller terms into a remainder can cost a sort per step.
+
+- A square on [a,b] needs a Chebyshev error **radius** of `(b-a)^2/8`. On [-1,2] the enclosure is [-5/4,4]. In the cancellation example ranks 8, 4 and 0 yield widths 1, 2 and 3. The merged 4-bit example leaks [-1/4,1/4] versus [0,0] before merging.
+
+The difference checker snapshots edges and runs Bellman-Ford with the interval endpoints before bounded tightening. Bad edges and negative cycles return `CONFLICT`. A feasible unfinished pass returns `BUDGET_EXHAUSTED_SOUND_OUTER`. The separate feasibility check costs O(VE) for the augmented graph. Coefficients and edge bounds must be fractions.
+
+## CPU replay
+
+Run `./check.sh` in this directory. It compares stdout under `-I -B`, `-I -O -B` and `-I -B -W error`, then checks `SHA256SUMS`. Part A also tests the companion wire and bank models, including trace order, neighbour coupling and base offsets.
