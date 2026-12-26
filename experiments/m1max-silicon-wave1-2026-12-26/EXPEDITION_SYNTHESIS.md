@@ -10,7 +10,7 @@ All 45 catalog entries and 123 raw data/audit artifacts are cryptographically bo
 
 | Audit Dimension | Count / Metric | Details |
 | :--- | :--- | :--- |
-| **Total Cataloged Discoveries** | **45 (`D001`-`D045`)** | Balanced 5-pillar aperture (`SOP-28`): Silicon/DVFS (`8`), CPU/Memory (`10`), GPU/AMX/Cross-Engine (`12`), ANE (`8`), Physical/Sensors/Clocks/Storage (`7`). |
+| **Total Cataloged Discoveries** | **45 (`D001`-`D045`)** | Balanced 5-pillar aperture: Silicon/DVFS (`8`), CPU/Memory (`10`), GPU/AMX/Cross-Engine (`12`), ANE (`8`), Physical/Sensors/Clocks/Storage (`7`). |
 | **Epistemic Split (`EMPIRICAL_CLAIMS`)** | **10 `Part E` (`exact`) / 35 `Part I` (`sampled`)** | Deterministic hardware registers, fused DT tables, bit-exact arithmetic (`0/4,096` SGEMM, `47/47 + 26/26` ANE `Q15.16`, `0/8,192` `ushort` swizzle) separated from sampled timing/power/thermal curves. |
 | **Clean-Room Verifier Audits (`AUDIT_LOG.md`)** | **25 verdicts (`V001`-`V024` + `V011b`)** | **20 `VERIFIED`** (including clean-room ANE `V022`-`V024` + 2 new RTL gate laws!), **1 `REPAIRED TO VERIFIED` (`V011b`)**, **3 `PARTIAL / REPAIRED` (`V011`, `V015`, `V016`)**, **1 `FALSIFIED` (`V007`)**. |
 | **Holm-Bonferroni FWER Master (`#170`)** | **14 / 14 pass (`alpha = 0.05`)** | Maximum adjusted `p_adj = 3.984e-3` (Law-5 250-permutation null on 52-sensor 2D thermal MDS). |
@@ -164,9 +164,9 @@ Six significant measurement confounds were caught and repaired across explorers,
 
 ---
 
-## 4. Apple-Silicon-Native Inference Architecture Co-Design (`SOP-27` & `SOP-22b`)
+## 4. Apple-Silicon-Native Inference Architecture Co-Design
 
-### 4.1 `SOP-27` Retrodictive Peeling: Why Discrete-CUDA Assumptions Invert on M1 Max
+### 4.1 Bottleneck Peeling: Why Discrete-CUDA Assumptions Invert on M1 Max
 
 Peeling each observed performance bottleneck down to M1 Max physical silicon bedrock yields five direct inversions relative to discrete `sm_86` CUDA + x86 stacks (`SiliStack`):
 
@@ -174,7 +174,7 @@ Peeling each observed performance bottleneck down to M1 Max physical silicon bed
 2. **From `~10 Hz` NVML ZOH Blindness -> `1,215 Hz` Rootless Silicon Feedback:** Discrete CUDA requires `30 kHz` `.sys` BER canaries to bridge NVML's 100 ms ZOH wall. M1 Max exposes rootless `IOReport AMC` at `1,215.1 Hz` (`0.82 ms`), `GPU Energy (nJ)` at `120.4 Hz` (`8.78 ms`), and `IOHID PMU tdie0` at `33.0 Hz` with `0%` P-core perturbation from E-core polling (`D042`), immediately unblocking **Project Weft Horizon-II Rung A** and **`SiliSense#19/#22`**.
 3. **From `<=48`-Reg / `32x` SMEM-Conflict `sm_86` -> `<=120`-Reg / `1/4`-Rate INT32 Apple7:** Apple7 holds full throughput up to `120` live FP32 registers (spill strictly `>=128`, `D023`), runs `INT16` at `8.05 TIOPS` (`3.2x` INT32), and suffers a `14.4x` 128 B TGEM bank cliff (`D024`). Consequently, `kernels#50` `(23,31)` digit-skew in `int32` loses to `XOR`/`pad+1` on stride-32 (`V019`), whereas rewriting `(23,31)` via `ahrazzle`'s zero-multiply `ushort` shift-sub recovers `+10.4%..+22.4%` (`V021`, `D024`) while keeping `(23,31)` as the sole zero-blind-spot swizzle across all 14 strides (`+14.4%..+76%` over `pad+1` at `stride=31`).
 4. **From Sync Per-Layer Launch -> Mandatory Zero-Host-Sync Pipelining (`V009` Paradox):** On M1 Max, faster pruned kernels (`WD-CSD` at `87.5%` sparsity, `D025`) or short GEMVs (`D021`) trigger a perverse DVFS feedback loop if synchronized via `waitUntilCompleted`: duty drops below `sgx`'s `85%` target, locking GPU in `P1/P2` and cutting PMP `min_dcs`, destroying `-34.9%` of DRAM GEMV bandwidth and `-40.5%` to `-68.6%` of sparse attention speedups! Zero-host-sync command pipelining is therefore mandatory on Apple Silicon.
-5. **From Homogenous GPU Streaming -> The `21.77-21.89 TFLOPS` 3-Engine Zero-Eviction Loom (`SOP-22b`):** Because ANE weight DMA 100% bypasses the 48 MiB SLC (`D032`, `V023`) while GPU allocates in SLC (`D028`) and 2P-AMX operates inside `2x12 MiB` P-L2 (`D009`, `D029`), all three matrix engines braid simultaneously at **`98.5-98.9%` ideal efficiency (`21.77-21.89 TFLOPS` at `64.5-68.0 W`, `0` throttling, negligible GPU SLC eviction vs `5.5x` higher eviction on ANE activation spills, `V024`, `D038`)**!
+5. **From Homogenous GPU Streaming -> The `21.77-21.89 TFLOPS` 3-Engine Zero-Eviction Loom:** Because ANE weight DMA 100% bypasses the 48 MiB SLC (`D032`, `V023`) while GPU allocates in SLC (`D028`) and 2P-AMX operates inside `2x12 MiB` P-L2 (`D009`, `D029`), all three matrix engines braid simultaneously at **`98.5-98.9%` ideal efficiency (`21.77-21.89 TFLOPS` at `64.5-68.0 W` `PSTR`, `0` throttling, negligible GPU SLC eviction vs `5.5x` higher eviction on ANE activation spills, `V024`, `D038`)**!
 
 ### 4.2 Direct Project & PR Co-Design Action Matrix
 

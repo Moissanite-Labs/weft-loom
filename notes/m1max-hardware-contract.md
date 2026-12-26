@@ -161,7 +161,7 @@ The 16-core `H13` Apple Neural Engine (`ANE0`) is a fixed-point-accumulating con
 - **Input sign-magnitude overflow gate (`V022` RTL Law 1):** Any single product with `|prod| >= 32768.0` sets sticky `±Inf` in the input stage (`single(-32768) -> 0xfc00`, `-32768 + 16384 -> 0xfc00`). Summing valid `< 32768` products to `-32768.0` (`INT32_MIN`) survives exact (`-16384 - 16384 -> 0xf800`), whereas `+16384 + 16384 -> 0x7c00 (+Inf)`.
 - **Unnormalized exponent-sum early-zero gate (`V022` RTL Law 2):** Products whose operand exponents satisfy `e_a + e_b < -16` flush to `0` before subnormal shifting (`2^-10 * 2^-7 -> 0x0000`), while equal `2^-17` products with `e_a + e_b >= -16` round up via RNA to `2^-16` (`2^-16 * 0.5 -> 0x0100`, `2^-17 * 1.0 -> 0x0100`).
 - **Hardware watchdog hangs:** `NaN` coerces to `+Inf`. Any `+Inf + (-Inf)` accumulation or degenerate all-zero/all-constant FP16 weight tensor triggers a `100 s` ANE hardware watchdog hang (`status = 0xf / 0x9`).
-- **Locked rule:** Pre-scale ANE inputs and weights so every product satisfies `|a * b| < 32768.0` and running channel sums stay strictly within `[-32768.0, +32767.98]`. Sanitize `NaN` and `Inf` before ANE dispatch, reject all-zero or constant weight tensors at compile time, and verify ULP tolerance before placing `rsqrt` (near `2^-14`, up to `7,592 ULPs`), `silu` (`3,349 ULPs`), or `gelu_tanh` (`825 ULPs`) on ANE.
+- **Locked rule:** Pre-scale ANE inputs and weights so every product satisfies `|a * b| < 32768.0` and running channel sums stay strictly within `[-32768.0, +32767.98]`. Sanitize `NaN` and `Inf` before ANE dispatch, reject all-zero or constant weight tensors at compile time, and verify ULP tolerance before placing `rsqrt` (near `2^-14`, up to `7,592 ULPs`), `silu` (`p99 = 3,349 ULPs`, `max = 9,421 ULPs`), or `gelu_tanh` (`p99 = 825 ULPs`, `max = 6,770 ULPs`) on ANE.
 
 ### 5b. Palettized Weight Decompression vs CPU Fallback (`V023`, Part I `E4`)
 
@@ -177,7 +177,7 @@ The 16-core `H13` Apple Neural Engine (`ANE0`) is a fixed-point-accumulating con
 
 ### 5d. Three-Engine Concurrency Envelope (`V024`, Part I `E4`)
 
-Concurrent `16-core ANE (K=2 pipelined, 10.03 TFLOPS) + 32-core Metal GPU (FP32, 9.52 TFLOPS) + 2x P-AMX (N=768, 2.35 TFLOPS)` delivers **`21.89 TFLOPS`** (`98.5%` of the `22.23 TFLOPS` solo sum) at `PSVR = 51.4 W` and `PSTR = 64.5 W` with zero thermal throttling (`21.77 TFLOPS` at `60.3 W` SoC in the explorer sweep).
+Concurrent `16-core ANE (K=2 pipelined, 10.03 TFLOPS) + 32-core Metal GPU (FP32, 9.52 TFLOPS) + 2x P-AMX (N=768, 2.35 TFLOPS)` delivers **`21.89 TFLOPS`** (`98.5%` of the `22.23 TFLOPS` solo sum) at `PSVR = 51.4 W` and `PSTR = 64.5 W` with zero thermal throttling (`21.77 TFLOPS` at `60.3 W` SoC and `68.0 W` system `PSTR` in the explorer sweep).
 
 To preserve GPU SLC residency during braiding, ANE layers must stay within the fused activation envelope (`<= 0.75 MiB`): streaming `26.9 GB/s` of SLC-bypassing ANE weights shifts `28 MiB` GPU SLC miss rate by only `+0.42 pp` (`17.90% -> 18.32%`), whereas spilling ANE activations (`2.00 MiB`, lower `21.5 GB/s`) causes `5.5x` more GPU SLC eviction (`+2.31 pp`, `20.21%`).
 
