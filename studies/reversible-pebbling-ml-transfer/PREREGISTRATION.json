@@ -1,0 +1,63 @@
+{
+  "study": "Checkpoint schedules, exact retrieval and interval costs",
+  "source_lean_sha256": "0abf14ce78c587873b6dcc1cb2ca478f2558053dbf1e1babcbc23a3e56226cf8",
+  "seeds": [101, 211, 307, 401, 503, 601, 701, 809, 907, 1009, 1103, 1201, 1301, 1409, 1511, 1601],
+  "statistics": {
+    "unit": "one paired scalar per seed per row below, lower is better, no resampling of layers, queries or deterministic counts",
+    "test": "two-sided exact paired sign test, remove exact ties, p=min(1,2*sum(comb(n,i),i=0..min(w,l))/2^n), all ties p=1",
+    "family": "all primary rows together including ties, sorted by (p,id), Holm running maximum of min(1,(m-rank+1)*p)",
+    "alpha": "1/20",
+    "direction": "claim win only if adjusted p <= alpha and wins > losses, reverse is a loss. Otherwise unresolved or all tied. No replacements, missing data kill the affected claim.",
+    "primary_columns": ["id","slice","candidate","comparator"],
+    "primary": [
+      ["A1","gradient_8_4","divide","bennett"],
+      ["A2","gradient_8_4","divide","revolve"],
+      ["A3","gradient_64_5","reset_e","inverse"],
+      ["A4","gradient_64_5","reset_e","reset_sqrt"],
+      ["K1","hard_loose","divide","lru"],
+      ["K2","hard_loose","divide","sink"],
+      ["K3","hard_loose","divide","int4"],
+      ["K4","hard_loose","divide","periodic"],
+      ["K5","hard_loose","divide","tree_linear"],
+      ["K6","hard_tight","divide","int4"],
+      ["K7","hard_tight","divide","lru"],
+      ["K8","soft_loose","divide","int4"],
+      ["K9","soft_tight","divide","sink"],
+      ["K10","soft_tight","divide","int4"],
+      ["D1","activation","analytic","one"],
+      ["D2","activation","analytic","sqrt"],
+      ["D3","activation","analytic","last"],
+      ["D4","kv","analytic","one"],
+      ["D5","kv","analytic","sqrt"],
+      ["D6","kv","analytic","last"],
+      ["D7","revnet","analytic","one"],
+      ["D8","revnet","analytic","sqrt"],
+      ["D9","revnet","analytic","last"]
+    ]
+  },
+  "activation": {
+    "depths": [8,16,32,64,128],
+    "slots": [2,3,4,5,6,8],
+    "chain": "two coordinates, independent weights uniform [-0.18,0.18], initial coordinates uniform [-1,1], linear terminal cotangent (1,-0.75). Simultaneous residual ReLU cross updates in binary64 and sequential additive linear coupling with binary16 state rounding after each shear. Straight-through rounding, compare all parameters and input to stored forward tape in same precision, relative Euclidean error. Primary gradient slices use coupling.",
+    "accounting": "s live states including working output, immutable input free. Classical revolve counts input plus s-1 saved starts. A block must be run just before its adjoint on one-way schedules. Extra forward p=tL-C(s+t,t-1), t least with C(s+t,s)>=L. Dynamic splits minimize k+p(k,s)+p(L-k,s-1). Also naive from zero and uniform blocks of width max(ceil sqrt L,ceil L/s) with local revolve in freed slots.",
+    "reversible": "path toggles require predecessor. Compare minimum split F(m,s)+F(m,s-1)+F(n-m,s-1), Bennett halves and uniform 2^ceil(log2(L)/2) chunks with Bennett inside, clear all intermediate anchors. Reverse the entire clean trace for AD. Infeasible cells explicit. For dirty endpoints take longest clean prefix fitting n-e*2^(s-2), append that size per erasure and drop old endpoint. Test dirty reach with trailing climb. Inverse controls use zero, e=max(0,ceil(L/2^(s-2))-2), or ceil(L/ceil(sqrt(L)))-1 interior resets, balanced segments, rematerialize boundaries from input.",
+    "drift": "scan 0..L-1 balanced reset counts for first relative gradient error <=0.001, record failure too. e is structural only unless matched.",
+    "roofs": "report counts, arithmetic FLOPs and activation traffic, elapsed ticks max(FLOPs/rate,bytes/bandwidth) with (rate,bandwidth)=(1,64),(64,1). No hardware inference.",
+    "kill": "Reject blanket advantage if any clean feasible divide schedule costs >= Bennett, or if it fails to improve on matched one-way revolve across the grid. Kill gradient advantage for each failed primary. One mismatch to scanned reset minimum kills the numerical identity. Any cap, replay or exact-gradient violation invalidates the relevant exact result."
+  },
+  "kv": {
+    "context": 512, "queries": 32, "width": 16, "cache_bytes": 6144,
+    "data": "binary32 recurrent KV state with 12 keys and 4 values, h_i=round32(0.25*h_prev+z_i), independent standard normal innovations. 32 strided groups of 16 candidates, one query per group. Hard query uses a uniform target among first 12 per group, soft among last 3, add independent normal noise sd 0.15 to key. Compare full-precision dot winner (lowest index ties) and softmax weighted value at scale 1/sqrt(12). Empty prediction is a miss or zero vector. Hard error=winner disagreement fraction, soft error=per-coordinate MSE.",
+    "policies": "static last 96, first 16 plus last 80, full signed int4 per-row symmetric keys and values with two binary16 scales (12 bytes), periodic 95 evenly spaced anchors + one linear scratch, divide 90 anchors + six scratch, tree_linear same 90 anchors ordinary replay, dirty 93 anchors + three scratch. Divide longest interval first, earliest ties, split by minimum F at ceil(log2(length))+2 slots with smallest optimal m. Replay from nearest left anchor. Dirty uses minimal erasures per clean endpoint. Input innovations read only, common streaming registers excluded.",
+    "caps": "per context plus 32 queries per task, include prefill. Broad cap 2000000 scalar work units and 4000000 bytes. Secondary strict cap 90000 work and 150000 bytes. Report infeasible, no imputation. Candidate traffic charged for token reads, cache loads/stores, and scratch toggles. Score and output work charged. Primary requires broad feasibility.",
+    "wall": "J=task_error + M^2/T; M=total traffic in 64-byte units divided by 512, R=Q=1. loose T=10000000, tight T=16, uniform serial transfer floor. Report raw quality and cost separately.",
+    "kill": "For each comparator and task reject superiority without a directional Holm win at the specified duration. Any mismatch of exact replay to full KV kills exactness. Any exact baseline cheaper at equal quality defeats unique systems advantage. Latency reversal needs loose win and tight loss against int4 on the same task."
+  },
+  "interval": {
+    "length": 64, "intervals": "every integer 1 through 64",
+    "policies": {"analytic": 5, "one": 1, "sqrt": 8, "last": 64},
+    "tasks": "irreversible residual activation signed int8 step 1/64, KV signed int4 step 1/3, reverse coupling binary16. Fresh exact segment starts from same-precision forward reference before each block of t updates. Measure mean squared state error over all updates. Reverse reference uses binary16 forward states. Also run activation clipping spike (add 4 to one coordinate at step 33) and ideal linear control.",
+    "calibration": "B = mean one-step state MSE on separate paired chain (seed+100000), floor 1e-20. Fix A=25B, charging 25 one-step errors per exact boundary including initial load. Predicted stationary A/t + Bt has t*=5 by design. Observed J=MSE/B+25*ceil(64/t)/64. Boundary fetch from exact bank costs one service per segment, no free partial segment. No evaluation fit. Compare integer oracle, model residuals and fixed intervals. Bank K=1000 bits with m=6 and actual state sizes.",
+    "kill": "Per task require all three Holm wins for superiority to heuristics. Any nonminimal observed J at 5 refutes exact empirical optimum. Reject linear drift transfer for a task if median absolute relative deviation from Bt exceeds 25 percent at any sampled t. Spike and ideal controls descriptive."
+  }
+}
