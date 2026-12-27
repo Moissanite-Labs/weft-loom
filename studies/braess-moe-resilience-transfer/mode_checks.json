@@ -1,0 +1,111 @@
+{
+  "bare_asserts": 0,
+  "identical_csv": true,
+  "identical_oracle_stdout": true,
+  "identical_study_and_audit_stdout": true,
+  "modes": [
+    {
+      "csv_sha256": {
+        "drift.csv": "800ac61ca261dfdb44c9a6c4282d38eb7f629937f62120fe6025483ed3f5f5f5",
+        "heads.csv": "5e57907bc5a3577d9576a65c84f3aa220dc6b4031e2ab9ce1e2810030b108cdd",
+        "integral.csv": "da087ec9345eed67de0797787d8ffbc39c3f5d09f4f763948d1cce26e707970d",
+        "outages.csv": "a1ef540d0a970a10b254c7fe3d5061f44fe66279153e7d42153c317fe88bbb58",
+        "pairs.csv": "9410785c73d2f63c3c4e105548ffa0a491815e3cebd464dc8985a22850966f6a",
+        "phase.csv": "d945f038272282ab5ce8b2d817302374ac940dad90f0ad5d715bb9753ac7bd1f",
+        "primary.csv": "4e92bc9fbd6bd99f3fcbdb7d1e3fe63c83d6932568dbfc90ec16d1adbe28be41",
+        "reserves.csv": "e7c5ae3bb1c9f0cfbfb2d053b43912c4066ed0a8f1a7c5fdaca2b36ff595b593",
+        "routing.csv": "430bc7bd023653c236103e2cc699c72cea145091d48c36102127832d54a36617",
+        "thresholds.csv": "932539f1c17e770497d91d930da8461312c92cebf57db71ffade411707e22f16"
+      },
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "oracle": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "01d7a98919d2e57446182782a433f487f9849319e6aa48bd05833585913e3277"
+      },
+      "replay_audit": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "348ab7a745830864ee3b5e411d119529eee8006f9c635755ad62e7f5971b8ad0"
+      },
+      "study": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "02db31f6f505aca7cd0b046dce523d6c2b048c58b46802558bfa533716786854"
+      }
+    },
+    {
+      "csv_sha256": {
+        "drift.csv": "800ac61ca261dfdb44c9a6c4282d38eb7f629937f62120fe6025483ed3f5f5f5",
+        "heads.csv": "5e57907bc5a3577d9576a65c84f3aa220dc6b4031e2ab9ce1e2810030b108cdd",
+        "integral.csv": "da087ec9345eed67de0797787d8ffbc39c3f5d09f4f763948d1cce26e707970d",
+        "outages.csv": "a1ef540d0a970a10b254c7fe3d5061f44fe66279153e7d42153c317fe88bbb58",
+        "pairs.csv": "9410785c73d2f63c3c4e105548ffa0a491815e3cebd464dc8985a22850966f6a",
+        "phase.csv": "d945f038272282ab5ce8b2d817302374ac940dad90f0ad5d715bb9753ac7bd1f",
+        "primary.csv": "4e92bc9fbd6bd99f3fcbdb7d1e3fe63c83d6932568dbfc90ec16d1adbe28be41",
+        "reserves.csv": "e7c5ae3bb1c9f0cfbfb2d053b43912c4066ed0a8f1a7c5fdaca2b36ff595b593",
+        "routing.csv": "430bc7bd023653c236103e2cc699c72cea145091d48c36102127832d54a36617",
+        "thresholds.csv": "932539f1c17e770497d91d930da8461312c92cebf57db71ffade411707e22f16"
+      },
+      "flags": [
+        "-I",
+        "-O",
+        "-B"
+      ],
+      "oracle": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "01d7a98919d2e57446182782a433f487f9849319e6aa48bd05833585913e3277"
+      },
+      "replay_audit": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "348ab7a745830864ee3b5e411d119529eee8006f9c635755ad62e7f5971b8ad0"
+      },
+      "study": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "02db31f6f505aca7cd0b046dce523d6c2b048c58b46802558bfa533716786854"
+      }
+    },
+    {
+      "csv_sha256": {
+        "drift.csv": "800ac61ca261dfdb44c9a6c4282d38eb7f629937f62120fe6025483ed3f5f5f5",
+        "heads.csv": "5e57907bc5a3577d9576a65c84f3aa220dc6b4031e2ab9ce1e2810030b108cdd",
+        "integral.csv": "da087ec9345eed67de0797787d8ffbc39c3f5d09f4f763948d1cce26e707970d",
+        "outages.csv": "a1ef540d0a970a10b254c7fe3d5061f44fe66279153e7d42153c317fe88bbb58",
+        "pairs.csv": "9410785c73d2f63c3c4e105548ffa0a491815e3cebd464dc8985a22850966f6a",
+        "phase.csv": "d945f038272282ab5ce8b2d817302374ac940dad90f0ad5d715bb9753ac7bd1f",
+        "primary.csv": "4e92bc9fbd6bd99f3fcbdb7d1e3fe63c83d6932568dbfc90ec16d1adbe28be41",
+        "reserves.csv": "e7c5ae3bb1c9f0cfbfb2d053b43912c4066ed0a8f1a7c5fdaca2b36ff595b593",
+        "routing.csv": "430bc7bd023653c236103e2cc699c72cea145091d48c36102127832d54a36617",
+        "thresholds.csv": "932539f1c17e770497d91d930da8461312c92cebf57db71ffade411707e22f16"
+      },
+      "flags": [
+        "-I",
+        "-B",
+        "-W",
+        "error"
+      ],
+      "oracle": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "01d7a98919d2e57446182782a433f487f9849319e6aa48bd05833585913e3277"
+      },
+      "replay_audit": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "348ab7a745830864ee3b5e411d119529eee8006f9c635755ad62e7f5971b8ad0"
+      },
+      "study": {
+        "exit": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "02db31f6f505aca7cd0b046dce523d6c2b048c58b46802558bfa533716786854"
+      }
+    }
+  ],
+  "python": "3.14.8"
+}

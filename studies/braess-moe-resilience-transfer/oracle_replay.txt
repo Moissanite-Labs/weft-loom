@@ -1,0 +1,12 @@
+Protocol 66229f2dd4ab9b9f93e64b5cfd7a2937dcfce7f4803752d991c48977a5c8037f
+Wardrop window and ceiling: 540 rational demands, tight 4/3
+Finite plans: 217757 splits, five objectives each, exact minima agree
+Thermal total 3 to 14/5, peak 1 to 6/5, capacity 11/5 to 11/6
+Five-node outage 4: 3/1/2 at 26/21, 9/4, 5 then blackout. All 8 outages pass at raised limits.
+Shortest-path detour: served 0 rounds [(3, 5), (1, 6)]
+Bridge self-share 1: balanced and unbalanced islands distinguished
+Triangle 9/5 polynomial certified. At 44/25 cosine -7/25, R=10/3, margin 1/15.
+Integral M=6, k=1/2, P=1, step 4 velocity 3033568/5764801
+Post-sweep P=1, M=8, six explicit kicks 4218015/8388608
+144 midpoint steps, exact energy. Heavy ball second step 31/160 exceeds 1/8.
+Exact checks passed
