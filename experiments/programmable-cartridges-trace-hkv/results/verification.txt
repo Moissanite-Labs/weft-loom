@@ -1,0 +1,78 @@
+Python 3.14.8 NumPy 2.5.5
+g++ (GCC) 16.2.1 20260810
+test_boxes (__main__.Cache.test_boxes) ... ok
+test_current_and_ownership (__main__.Cache.test_current_and_ownership) ... ok
+test_depth_counterexample (__main__.Cache.test_depth_counterexample) ... ok
+test_dyadic (__main__.Cache.test_dyadic) ... ok
+test_partial_groups (__main__.Cache.test_partial_groups) ... ok
+test_prefix_causal (__main__.Cache.test_prefix_causal) ... ok
+test_rational_audit (__main__.Cache.test_rational_audit) ... ok
+test_empty_and_unknown (__main__.Extraction.test_empty_and_unknown) ... ok
+test_head_split (__main__.Extraction.test_head_split) ... ok
+test_more_than_one_domain (__main__.Extraction.test_more_than_one_domain) ... ok
+test_nonorthogonal_raw (__main__.Extraction.test_nonorthogonal_raw) ... ok
+test_parity (__main__.Extraction.test_parity) ... ok
+test_pca_optimum (__main__.Extraction.test_pca_optimum) ... ok
+test_fail_closed (__main__.Routing.test_fail_closed) ... ok
+test_integral_and_monotone (__main__.Routing.test_integral_and_monotone) ... ok
+test_stream_commit (__main__.Routing.test_stream_commit) ... ok
+test_capture (__main__.Workflow.test_capture) ... ok
+test_invalid_cpp (__main__.Workflow.test_invalid_cpp) ... ok
+test_paired_evaluation (__main__.Workflow.test_paired_evaluation) ... ok
+test_resident_bank (__main__.Workflow.test_resident_bank) ... ok
+test_roundtrip_and_overlap (__main__.Workflow.test_roundtrip_and_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.614s
+
+OK
+test_boxes (__main__.Cache.test_boxes) ... ok
+test_current_and_ownership (__main__.Cache.test_current_and_ownership) ... ok
+test_depth_counterexample (__main__.Cache.test_depth_counterexample) ... ok
+test_dyadic (__main__.Cache.test_dyadic) ... ok
+test_partial_groups (__main__.Cache.test_partial_groups) ... ok
+test_prefix_causal (__main__.Cache.test_prefix_causal) ... ok
+test_rational_audit (__main__.Cache.test_rational_audit) ... ok
+test_empty_and_unknown (__main__.Extraction.test_empty_and_unknown) ... ok
+test_head_split (__main__.Extraction.test_head_split) ... ok
+test_more_than_one_domain (__main__.Extraction.test_more_than_one_domain) ... ok
+test_nonorthogonal_raw (__main__.Extraction.test_nonorthogonal_raw) ... ok
+test_parity (__main__.Extraction.test_parity) ... ok
+test_pca_optimum (__main__.Extraction.test_pca_optimum) ... ok
+test_fail_closed (__main__.Routing.test_fail_closed) ... ok
+test_integral_and_monotone (__main__.Routing.test_integral_and_monotone) ... ok
+test_stream_commit (__main__.Routing.test_stream_commit) ... ok
+test_capture (__main__.Workflow.test_capture) ... ok
+test_invalid_cpp (__main__.Workflow.test_invalid_cpp) ... ok
+test_paired_evaluation (__main__.Workflow.test_paired_evaluation) ... ok
+test_resident_bank (__main__.Workflow.test_resident_bank) ... ok
+test_roundtrip_and_overlap (__main__.Workflow.test_roundtrip_and_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.757s
+
+OK
+Verified exact witnesses, five seeds and CLI round trips
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+✔ [3/5] Built Local43 (246ms)
+Build completed successfully (5 jobs).
+replaying Local43 with --fresh
+'Local43.Form.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.leastDistortion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.noninterference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.composeIdem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.maskIdem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.disjointUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.squareNN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.energyNN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.kvRankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local43.gateMonotone' does not depend on any axioms
+'Local43.gateRatio' depends on axioms: [propext]
+All checks passed
