@@ -1,0 +1,6 @@
+name = "graphCapacityObstructions"
+version = "1.0.0"
+defaultTargets = ["GraphCapacityObstructions"]
+
+[[lean_lib]]
+name = "GraphCapacityObstructions"

@@ -1,0 +1,50 @@
+{
+  "study": "Weft-Loom issue 61, finite CPU pilot, protocol 1",
+  "sources_sha256": {
+    "issue": "689779293fe251a50b401b2dacc5abaade86027ff794ad6bbc561e26540f6f09",
+    "capacity": "70dad439a4191c2b99cb6ef965b66688e980189d7a46afb611fe43ed7c6e5886",
+    "excavation": "96acfebf8aa44b6be11aabace83718fc1f7e4f611415d2d5748912665c7d3da3"
+  },
+  "seeds": [61,137,211,293,367,449,523,601],
+  "arms": [
+    "fixed_frozen", "random_frozen", "oracle_frozen", "learned_rewire_frozen",
+    "graph_only_exact", "neural_policy_checker", "retrieval_matched",
+    "fixed_extra_budget", "topology_plus_adapt"
+  ],
+  "companions": ["fixed_adapt", "persisted", "transient", "policy_only"],
+  "bank": "Specified integer max of two affine forms for add, subtract, double plus, positive reverse difference. Four signed shear blocks with rectification. Identity and scalar sensor read. Same SHA-256 checked before and after each arm. Adapters live separately.",
+  "training": {
+    "examples": 24, "prefixes": [4,12,24], "epochs": 4,
+    "policy": "Four linear threshold scores over six features (symbol indicators and two nuisance signs), multiclass perceptron. Same labelled examples, training order and initial weights within seed. No held-out tuning. First 16 examples singletons with all symbol and nuisance pairs, last 8 homogeneous pairs. Prefix curves on suite 1.",
+    "control": "One shared dictionary from training, identical public rule semantics and observations. Graph-only and retrieval learn zero weights. Oracle alone can see the reference plan. Matched neural arms have 24 base weights. Fixed extra spends the entire controller fit on the fixed tape. Adaptive cells use one further corrective epoch on the same examples and on the stream also fit 40 local weights by one normalized delta update per example. Frozen arms have the same adapter slots disabled. No external tools."
+  },
+  "split": {
+    "grammar": "Infix term. Higher operation class binds tighter, ties left. Trusted token facts have priority over unsigned distractors. Parser supplies no target tree. Training has no mixed pair.",
+    "suite1": "16 per stratum per seed. Mixed pair, length 4 chain, length 6 branching term, length 5 with false and irrelevant premises. Require adjacent unequal classes in each test term, at least one non-comb join in branching. Fresh operands. Exact integer evaluation and certified term rewriting.",
+    "suite2_cut": "8 computed addresses times 2 hidden signs times 2 operand decompositions. Of eight lanes only lane (sum mod 8) is erased. Exactly one lane read after add. Static controls precommit one lane independent of cue. Compare worst cell and mean. The ideal and destructive selectors are exhaustively checked.",
+    "suite2_joint": "Two signed C blocks times all six input orders times eight subset masks. Normal form sorts active operations by class. Measure a separate order intervention without sorting and all eight ablations with common input. Test matrix energies, pair products and third finite difference.",
+    "suite3": "Four sequential skills per seed, distinct ordered mixed pairs. One labelled macro per stage. Four fresh probes per seen skill at each stage using the macro on three operands under a fresh outer primitive. No probe writes. Final retention is accuracy on the first three at stage four. Compare to acquisition and report stage matrix.",
+    "persistence": "Transient recompiles the available earlier demonstrations. Persisted stores checked templates indexed by skill. Same demonstrations and controller. Weight-only adaptation uses the stream updates without lookup. Compare left fold and rewired graph with and without weight updates. Stream conditions cannot enter suites 1 or 2."
+  },
+  "resource_contract": {
+    "cpu_only": true, "threads": 4, "calls": [2,4,6],
+    "controller_limit": "At most 6 live tokens and 4 proposals per token, one emitted circuit, no test reward or retries after execution. Search can reject candidate rules using training facts. Unsupported rules give finite failure certificates. Oracle excluded from inference claims.",
+    "cost": "Equal call ceiling, same bank cost per primitive and input, same neural score dimensions. Fixed tape passes addresses as data. Count any extra work separately. Report actual integer operations, scalar floating adds and multiplies, proposals, checks, graph and state bytes and wall time. Count prefix calls if capped, no partial credit. Never trade one metric for another in a score.",
+    "curves": "Report per arm and suite at all three call caps with nondominated flags. Primary endpoints at 6 calls and 24 examples. Other caps and training prefixes descriptive only."
+  },
+  "tests": {
+    "unit": "paired seed, eight independent seed streams, never cases",
+    "family": "All pairs of nine arms on suite 1, cut, joint and final retention, for exact accuracy, valid certificate rate, operator calls, floating operations, controller proposals and verification checks. Add persisted vs transient retention, policy-only vs checked suite 1 certification, the two simple weight effects, fixed-adapt vs rewired-adapt and the difference of differences on retention. One Holm family, no secondary unadjusted decisions.",
+    "method": "Exact two-sided binomial sign test, ties removed, all ties p=1. Holm step down at 1/20. Report means and paired median intervals [min,max] with at least 254/256 marginal coverage under independent common median sampling. Direction must agree with mean. Deterministic witnesses do not receive tests.",
+    "win": "Higher accuracy at equal call ceiling with adjusted significance, or no loss in accuracy or certificate rate for any seed and no increases in calls, floating operations, proposals or checks for any seed, with a significant reduction in at least one of those costs. No latency tie breaker."
+  },
+  "hypotheses": {
+    "H1": "Frozen learned rewiring must win on suite 1 against both fixed and random and the fixed tape with the same parameter budget. Otherwise fail.",
+    "H2": "Require H1 and a win against matched retrieval on suite 1. Otherwise fail attribution. Also report the direct contrast.",
+    "H3": "Oracle must solve every well formed case within budget. Feasibility only even on success.",
+    "H4": "Require a proof of stacked rank diminishing returns, exact greedy equality with an attained cut and an adversarial tied triple. Fail if any is absent.",
+    "H5": "Raw rank sufficiency fails on equal rank with different threshold outcomes. Require separate gain and switched width proofs with strict witnesses to support conditional necessary bounds. No claim to predict training scores.",
+    "H6": "Require matched single and pair energies, equal lower order responses, different third differences including a nonzero one, and order sensitivity in executed rectified circuits. Otherwise fail the finite analogue.",
+    "H7": "Persisted must strictly improve final earlier-skill accuracy over transient with adjusted significance. Cost savings alone fail."
+  }
+}

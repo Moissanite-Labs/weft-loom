@@ -1,0 +1,55 @@
+$ lean --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+$ lake build
+info: graphCapacityObstructions: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [3/5] Built GraphCapacityObstructions (417ms)
+info: GraphCapacityObstructions.lean:471:0: 'Gain.mono' does not depend on any axioms
+info: GraphCapacityObstructions.lean:472:0: 'Gain.constant' does not depend on any axioms
+info: GraphCapacityObstructions.lean:473:0: 'Gain.add' does not depend on any axioms
+info: GraphCapacityObstructions.lean:474:0: 'Gain.transpose' does not depend on any axioms
+info: GraphCapacityObstructions.lean:475:0: 'Gain.weightedCut' does not depend on any axioms
+info: GraphCapacityObstructions.lean:476:0: 'Gain.uniformCut' does not depend on any axioms
+info: GraphCapacityObstructions.lean:477:0: 'Gain.widthFloor' does not depend on any axioms
+info: GraphCapacityObstructions.lean:478:0: 'Gain.fiveNeedsEight' does not depend on any axioms
+info: GraphCapacityObstructions.lean:479:0: 'Gain.tenNeedsSixteen' does not depend on any axioms
+info: GraphCapacityObstructions.lean:480:0: 'Gain.pruned' does not depend on any axioms
+info: GraphCapacityObstructions.lean:481:0: 'Gain.pairedProducts' does not depend on any axioms
+info: GraphCapacityObstructions.lean:482:0: 'Gain.factorCut' does not depend on any axioms
+info: GraphCapacityObstructions.lean:483:0: 'Rows.member' does not depend on any axioms
+info: GraphCapacityObstructions.lean:484:0: 'Rows.join' does not depend on any axioms
+info: GraphCapacityObstructions.lean:485:0: 'Rows.assoc' does not depend on any axioms
+info: GraphCapacityObstructions.lean:486:0: 'Rows.empty' does not depend on any axioms
+info: GraphCapacityObstructions.lean:487:0: 'Rows.len' does not depend on any axioms
+info: GraphCapacityObstructions.lean:488:0: 'Rows.inTask' does not depend on any axioms
+info: GraphCapacityObstructions.lean:489:0: 'Rows.inBack' does not depend on any axioms
+info: GraphCapacityObstructions.lean:490:0: 'Rows.cancel' does not depend on any axioms
+info: GraphCapacityObstructions.lean:491:0: 'Rows.extend' does not depend on any axioms
+info: GraphCapacityObstructions.lean:492:0: 'Rows.oneRow' does not depend on any axioms
+info: GraphCapacityObstructions.lean:493:0: 'Rows.block' does not depend on any axioms
+info: GraphCapacityObstructions.lean:494:0: 'Rows.stack' does not depend on any axioms
+info: GraphCapacityObstructions.lean:495:0: 'Rows.marginal' does not depend on any axioms
+info: GraphCapacityObstructions.lean:496:0: 'Rows.submodularity' does not depend on any axioms
+info: GraphCapacityObstructions.lean:497:0: 'Rows.replace' does not depend on any axioms
+info: GraphCapacityObstructions.lean:498:0: 'Rows.reserve' does not depend on any axioms
+info: GraphCapacityObstructions.lean:499:0: 'Rows.encoder' does not depend on any axioms
+info: GraphCapacityObstructions.lean:500:0: 'Rows.staticWidth' does not depend on any axioms
+info: GraphCapacityObstructions.lean:501:0: 'Rows.switchedWidth' does not depend on any axioms
+info: GraphCapacityObstructions.lean:502:0: 'Rows.generators' does not depend on any axioms
+info: GraphCapacityObstructions.lean:503:0: 'Rows.rankIsMinimum' does not depend on any axioms
+info: GraphCapacityObstructions.lean:504:0: 'Rows.switchGap' does not depend on any axioms
+info: GraphCapacityObstructions.lean:505:0: 'Interaction.separation' does not depend on any axioms
+info: GraphCapacityObstructions.lean:506:0: 'Interaction.staticCollision' does not depend on any axioms
+info: GraphCapacityObstructions.lean:507:0: 'Interaction.alternate' does not depend on any axioms
+info: GraphCapacityObstructions.lean:508:0: 'Interaction.bounded' does not depend on any axioms
+Build completed successfully (5 jobs).
+
+real	0m0.549s
+user	0m0.689s
+sys	0m0.221s
+$ lake env leanchecker --fresh GraphCapacityObstructions
+
+real	0m40.620s
+user	0m39.966s
+sys	0m0.468s
+exit 0
