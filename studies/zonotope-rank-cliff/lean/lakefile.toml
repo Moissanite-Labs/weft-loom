@@ -1,0 +1,15 @@
+name = "zonotope_rank_cliff"
+version = "0.1.0"
+defaultTargets = ["ZonotopeRankCliff"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+pp.unicode.fun = true
+
+[[lean_lib]]
+name = "ZonotopeRankCliff"
+
+[[lean_lib]]
+name = "Audit"
+roots = ["CheckSignatures", "VerifyAxioms"]

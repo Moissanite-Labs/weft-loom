@@ -1,0 +1,60 @@
+{
+  "eps": "1/20",
+  "gates": {
+    "decoy_collapse": {
+      "chance": "0",
+      "decoy_score": "0",
+      "max_decoy_ratio": "0",
+      "real_score": "1"
+    },
+    "equivariance": {
+      "base_score": "1",
+      "max_drop": "0",
+      "perturbed_scores": {
+        "column_sign_flip_and_perm": "1",
+        "rational_homothety_x64": "1",
+        "row_signed_permutation": "1"
+      },
+      "required": [
+        "column_sign_flip_and_perm",
+        "rational_homothety_x64",
+        "row_signed_permutation"
+      ]
+    },
+    "frame_parity": {
+      "actual_count": 100,
+      "expected_count": 100
+    },
+    "positive_control": {
+      "control_score": "1",
+      "min_control": "1"
+    }
+  },
+  "schema": "counterfactual_harness.verdict.v1",
+  "slices": [
+    {
+      "id": "z1a_tri_dichotomy_and_cliff",
+      "nop_floor": "0",
+      "physical_ceiling": "1",
+      "raw": "1"
+    },
+    {
+      "id": "z1a_uniform_construction_bound",
+      "nop_floor": "0",
+      "physical_ceiling": "1",
+      "raw": "1"
+    },
+    {
+      "id": "z1a_planar_constant_two",
+      "nop_floor": "0",
+      "physical_ceiling": "1",
+      "raw": "1"
+    },
+    {
+      "id": "z1a_helly_and_jd_minus_id",
+      "nop_floor": "0",
+      "physical_ceiling": "1",
+      "raw": "1"
+    }
+  ]
+}
