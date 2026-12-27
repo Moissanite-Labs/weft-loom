@@ -1,0 +1,94 @@
+{
+  "calibration": {
+    "test/-1": {
+      "brier_sum": 19.87234877009957,
+      "n": 184,
+      "positive": 22,
+      "prob_sum": 23.485253628444166
+    },
+    "test/-2": {
+      "brier_sum": 9.553049548693156,
+      "n": 169,
+      "positive": 10,
+      "prob_sum": 9.4299163080507
+    },
+    "test/-3": {
+      "brier_sum": 3.942036541161476,
+      "n": 171,
+      "positive": 4,
+      "prob_sum": 4.60343723115498
+    },
+    "test/0": {
+      "brier_sum": 256.0,
+      "n": 1024,
+      "positive": 512,
+      "prob_sum": 512.0
+    },
+    "test/1": {
+      "brier_sum": 14.797087100213728,
+      "n": 204,
+      "positive": 188,
+      "prob_sum": 182.5444486085488
+    },
+    "test/2": {
+      "brier_sum": 7.22056601486773,
+      "n": 219,
+      "positive": 212,
+      "prob_sum": 204.30015772234995
+    },
+    "test/3": {
+      "brier_sum": 1.1380232366272622,
+      "n": 205,
+      "positive": 204,
+      "prob_sum": 199.35768878196572
+    },
+    "validation/-1": {
+      "n": 842,
+      "positive": 95
+    },
+    "validation/-2": {
+      "n": 851,
+      "positive": 34
+    },
+    "validation/-3": {
+      "n": 878,
+      "positive": 8
+    },
+    "validation/0": {
+      "n": 2048,
+      "positive": 1024
+    },
+    "validation/1": {
+      "n": 805,
+      "positive": 734
+    },
+    "validation/2": {
+      "n": 880,
+      "positive": 834
+    },
+    "validation/3": {
+      "n": 864,
+      "positive": 855
+    }
+  },
+  "checks": {
+    "A": true,
+    "G1": true,
+    "G2": true,
+    "G3a": true,
+    "G3b": true,
+    "full_dominance": false,
+    "placement": false
+  },
+  "counts": {
+    "hazard": 575,
+    "hazard_errors": 340,
+    "label_ceiling": 772,
+    "opportunity": 560,
+    "opportunity_errors": 50,
+    "opposite": 252,
+    "pairs": 512,
+    "switch_ceiling": 512
+  },
+  "registration": "4e28bcb1b8929c81b745b878f5b224e2ca8b78ef7c5b4bb681e941e4a7154b1a"
+}

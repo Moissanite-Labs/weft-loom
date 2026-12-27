@@ -1,0 +1,5 @@
+8192 signed graphs, 102400 endpoint queries, 7092 valid
+4094 labelled loops and 5 missing or malformed inputs
+4224 renamed and reversed packets, 512 invalid, 1152 route flips
+525 gradient coordinates, maximum absolute gap 3.01e-10
+2916 rate tables and 5000 threshold comparisons

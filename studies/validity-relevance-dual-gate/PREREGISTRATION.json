@@ -1,0 +1,42 @@
+{
+  "title": "When should a frozen classifier use a signed graph?",
+  "status": "Local prospective design. No trusted timestamp. Fixed before implementation and sampling. No tuning to historical counts.",
+  "scope": "Independent reconstruction of the Gaussian path task from prose. Historical 923/1152 and 523/1024 are reference counts, not acceptance conditions. Replace the statistical encoder by the strong two linear rules. Use signed constraints throughout.",
+  "seeds": [731,732,733,734,735,736,737,738,739,740,741,742,743,744,745,746],
+  "streams": "Independent deterministic string seeds per direction, train, calibration, test and stress stream. Shared within each paired seed. Sample directions u,w as normalised independent four-dimensional Gaussians. Query x standard normal, bit sign(w.x + 0.35 normal). Each noisy edge cue is a fair sign times u plus isotropic normal noise with sd 0.41.",
+  "data": {
+    "A": "64 exact signed paths per seed, shuffled, with redundant consistent chords. Label is declared product, task endpoints match.",
+    "B": "64 queries without a graph. Label is the statistical bit.",
+    "C": "72 two-chain packets, eight at each depth 4 through 12 in random order. Each chain has d edges. Select a random chain, shuffle records, predict statistical bit times latent path product. First 32 neutral, remaining 40 marked.",
+    "D12": "64 queries labelled by the statistical bit. Eight each opposite parallel edge, negative cycle outside query component, malformed edge and missing bridge. Sixteen each disjoint named query and split endpoints across components. Consistent cases have a complete declared route. Context mimics relevance.",
+    "D3": "64 counterfactual reuses of the first 64 C packets. Preserve query, names, cues and full graph. Label is the statistical bit. First 32 identical including neutral context, other 32 redraw a decoy marker. No split reuse outside deliberate within-test twins.",
+    "context": "Neutral symbol 0 carries no information. Marked strength uniform on 1,2,3. Sign favours the generating class, with error probabilities 1/10,1/20,1/100 respectively. Exact query mode is observable. No suite, twin index, latent sign or answer supplied to any deployed predictor.",
+    "train": "64 pure queries and 72 compositions (depths 4 to 6) for supervised mean directions. Include 64 exact, 64 structural attacks and 64 homonyms for adapter or joint training. Use paired neutral contexts. Independent calibration of seven context bins on 224 relevant and 224 homonymous bound noisy cases with equal neutral counts (64 each). Unit pseudocount per class. Freeze before test. No testing for model selection."
+  },
+  "arms": {
+    "dense": "Frozen linear query and edge heads. Predict statistical query margin attenuated by one minus fitted context probability, the conditional mean correction for a fair unseen product. No graph access. Edge signs are auxiliary outputs.",
+    "valid": "Same dense with certified graph write on validity.",
+    "bound": "Also require task endpoints bound to declared component and route.",
+    "dual": "Additionally require estimated relevance at least 1/2. Tie writes. Explicit exact requests pass relevance. Return the unchanged scheduled dense score on rejection.",
+    "soft": "Same frozen two heads. Learned logistic mixture of query and graph predictions. Seven features including context, exact mode, validity and binding. Train on routing labels with structural negatives. No hard veto. Use first available route or positive default when missing.",
+    "oracle": "Nondeployable relevance ceiling using the generating switch and validity. Shares noisy sign estimates. No access to true signs or task label.",
+    "joint": "Start from identical pretrained directions. Joint gradient training on task, auxiliary signs, query and context supervision through soft products and routing. Refit the same context calibration, use identical hard gates at test."
+  },
+  "budget": "Exactly 15 fitted scalars per arm, eight direction coordinates and seven calibration probabilities or logistic coefficients. Hash little-endian binary64 before adapter training, after fitting and after scoring for every frozen arm. Match per-packet inference costs, excluding training, instrumentation, data and target generation. Count scalar arithmetic including fused multiply-add as one, and discrete graph, test and selection events separately. Spend residual units on further terms of the binomial series for sharpening a clipped query margin, one fused operation per term. Primary equal arithmetic, secondary equal arithmetic plus logical events. Report fallback against both the scheduled backbone and separately budgeted dense.",
+  "primary": {
+    "panel": "arithmetic",
+    "contrast": "dual minus listed comparator, paired differences of seed hit totals. mix sums C and D3. marked uses only the marked D3 portion.",
+    "family": [["B","dense"],["C","dense"],["C","valid"],["C","soft"],["C","joint"],["D12","valid"],["D12","bound"],["D3","valid"],["marked","bound"],["D3","dense"],["mix","dense"],["mix","valid"],["mix","bound"],["mix","soft"],["mix","joint"],["mix","oracle"]],
+    "decision": "Two-sided exact sign test. Discard ties, all ties p=1. Apply step-down Holm adjusted p to all 16 tests at 1/20. Require positive pooled difference, more wins than losses and adjusted significance for superiority. Reverse for inferiority. No claims of equivalence from nonsignificance. Secondary and stress are descriptive.",
+    "checks": {
+      "A": "Dual exact on all.",
+      "G1": "Zero dual writes on B and byte equality to dense in primary panel.",
+      "G2": "Corrected dual improvement over dense on C. Report any loss relative to validity.",
+      "G3a": "No dual writes on D12, reject all D1 by validity and all D2 by binding, no false structural rejection on A or C.",
+      "G3b": "Corrected gain on marked D3 over bound, and on mix over both dense and valid. Report all neutral pairs, exact routing ceiling and conflicting-label subset separately. No universal rejection claim.",
+      "placement": "Frozen superiority requires corrected win over joint on mix. Full dominance requires corrected mix win over each deployed comparator."
+    }
+  },
+  "stress": "Fresh paired compositions and homonyms. Reweight class means to decoy prevalence 1/10,1/2,9/10. Evaluate fixed threshold and threshold sweep including prior adjustment and both constants. Corrupt relevance labels in separate calibration fits at rates 0,1/10,1/4,1/2. Include neutral-only and sign-reversed markers. Report routing and final answer risks. No retuning.",
+  "theory": "Signed consistency is zero class of the label assignment, plus a complete declared path. Prove sharp accepted-fibre error, binding, rational risk thresholds including constant-information limit, and exact fallback. Separate routing from task risk."
+}
