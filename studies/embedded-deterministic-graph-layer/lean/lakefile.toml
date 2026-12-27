@@ -1,0 +1,6 @@
+name = "split"
+version = "1.0.0"
+defaultTargets = ["Highway"]
+
+[[lean_lib]]
+name = "Highway"

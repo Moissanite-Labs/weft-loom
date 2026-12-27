@@ -1,0 +1,87 @@
+{
+  "checked_sources": [
+    "arms.py",
+    "check_modes.py",
+    "data.py",
+    "graph.py",
+    "sequence.py",
+    "stress.py",
+    "verify_exact_oracle.py"
+  ],
+  "bare_assertions": 0,
+  "python": "3.14.8",
+  "modes": [
+    {
+      "source": "verify_exact_oracle.py",
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "status": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 1892,
+      "sha256": "18fe91bdebe10a475173a59b276215d3eb44113e258c012636a2d55810d9348f"
+    },
+    {
+      "source": "verify_exact_oracle.py",
+      "flags": [
+        "-I",
+        "-O",
+        "-B"
+      ],
+      "status": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 1892,
+      "sha256": "18fe91bdebe10a475173a59b276215d3eb44113e258c012636a2d55810d9348f"
+    },
+    {
+      "source": "verify_exact_oracle.py",
+      "flags": [
+        "-I",
+        "-B",
+        "-W",
+        "error"
+      ],
+      "status": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 1892,
+      "sha256": "18fe91bdebe10a475173a59b276215d3eb44113e258c012636a2d55810d9348f"
+    },
+    {
+      "source": "stress.py",
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "status": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 423,
+      "sha256": "4ed121ccd6fdf6d35a774d464c1172a0cf644b6b02dd7b800cc7d8a2a5336e0e"
+    },
+    {
+      "source": "stress.py",
+      "flags": [
+        "-I",
+        "-O",
+        "-B"
+      ],
+      "status": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 423,
+      "sha256": "4ed121ccd6fdf6d35a774d464c1172a0cf644b6b02dd7b800cc7d8a2a5336e0e"
+    },
+    {
+      "source": "stress.py",
+      "flags": [
+        "-I",
+        "-B",
+        "-W",
+        "error"
+      ],
+      "status": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 423,
+      "sha256": "4ed121ccd6fdf6d35a774d464c1172a0cf644b6b02dd7b800cc7d8a2a5336e0e"
+    }
+  ]
+}
