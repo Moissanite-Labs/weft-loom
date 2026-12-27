@@ -1,0 +1,33 @@
+{
+  "design": "Fixed before outcomes. All pairwise contrasts within each cell for each listed metric. One global Holm family, alpha 1/20. Two sided exact sign tests discard ties. Require positive mean and adjusted significance for superiority against every named control. Equal or better simple controls veto a win. Accuracy is exact sign or class match. Synthetic tasks only.",
+  "seeds": [4100,4101,4102,4103,4104,4105,4106,4107,4108,4109,4110,4111,4112,4113,4114,4115],
+  "state": {
+    "arms": ["centred","one_sided","diagonal","undamped","weak","forward","rotary"],
+    "lengths": [32,128,512], "steps": [0.5,1.25,1.875],
+    "tasks": ["phase","offset5","offset17","tracking","last_write"],
+    "metrics": ["accuracy"],
+    "protocol": "Six pairs. Pure final readout fit with ridge. Independent development streams for fitting and regularisation or pole selection. 64 test sequences per seed. Rotary is an extra cache control outside the recurrence budget. Gate the gap against one-sided, then test all alternatives separately. Flag divergence even for high sign accuracy."
+  },
+  "routing": {
+    "arms": ["directed","calibrated","union","dense","mean","continuous_only"],
+    "depths": [8,16,32,64], "tasks": ["consensus","source"],
+    "metrics": ["accuracy","accuracy_per_op"],
+    "protocol": "Frozen five-site two-neighbour routes over an available prefix. Score final site on 256 independent contexts per seed. Compare against dense causal attention and direct arithmetic mean. Require accuracy and efficiency gains at each depth. Test continuous and discrete spectral boundaries independently."
+  },
+  "feedback": {
+    "arms": ["stale","safe","predict","undamped","fresh_safe"],
+    "lags": [1,2,4,8], "tasks": ["feedback"], "metrics": ["accuracy","negative_mse"],
+    "protocol": "512 steps of forced scalar feedback. Compare last 256 outputs to synchronous updates. Require zero distortion for strict preservation. Predictor replays known drives from delayed checkpoints. Check crossing separately from sampled polynomial."
+  },
+  "retrieval": {
+    "arms": ["rotary","bias","pure","hybrid","window_sink","order0","order1","order2","order4","direct","table"],
+    "lengths": [24,144,256], "tasks": ["offset","first","joint","recall"],
+    "metrics": ["accuracy"],
+    "protocol": "128 contexts per seed. Eight values. Offset 2 or 5, first marked, joint exact pair and most recent binding of a sampled key. Fixed four-head rotary score controls with the prior gain schedules. Fit positional filters at 24. Compare all three truncations to order zero and the uncompressed kernel. Pareto over mean accuracy, peak persistent scalar slots and arithmetic per context. Require a gain against simpler controls."
+  },
+  "schedule": {
+    "arms": ["barrier","free","credit1","credit2","credit4","credit8","adaptive"],
+    "stages": [3,5,7], "periods": 16, "tasks": ["experts"], "metrics": ["throughput"],
+    "protocol": "Seeded hot experts and miss bursts. Require faster service at equal or lower capacity to claim a scheduler advantage. Descriptive full credit sweep and integer rotating, constant and even controls. Reject any rotating bound violation, overflow or deadlock."
+  }
+}

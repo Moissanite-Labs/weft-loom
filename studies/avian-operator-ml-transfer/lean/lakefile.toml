@@ -1,0 +1,4 @@
+name = "SequenceTransfer"
+defaultTargets = ["SequenceTransfer"]
+[[lean_lib]]
+name = "SequenceTransfer"
