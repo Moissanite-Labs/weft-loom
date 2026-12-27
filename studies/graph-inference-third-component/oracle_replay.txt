@@ -1,0 +1,6 @@
+61 named theorems covered by rational or finite witnesses
+14 gradient probes passed
+345 matched points, 4140 exact sign tests and Holm values verified
+8 pretrained banks unchanged, 2760 paired runs and 40 program controls regenerated
+results SHA-256 5c9fff7ef37dc466682973eb07ef6d9beb17af2b5225fbfc5748686b0739780e
+PASS
