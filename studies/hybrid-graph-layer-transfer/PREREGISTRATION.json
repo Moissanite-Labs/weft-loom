@@ -1,0 +1,53 @@
+{
+  "title": "Exact group memory, graph audits and finite messages in small trained systems",
+  "source_manifest_sha256": "83b936aaf2e01f3cb6ac60e73016895f0968fb8355463f15009c6d1bd8aebeec",
+  "timing": "Freeze this protocol and digest before any pilot, training or sweep. No tuning on test seeds. Code fixes must preserve this design and be disclosed.",
+  "seeds": [1009,1013,1019,1021,1031,1033,1039,1049,1051,1061,1063,1069,1087,1091,1093,1097],
+  "pairing": "One block per seed. Independent deterministic pseudorandom streams keyed by seed and task. All arms within a cell receive the same examples and features. Ascending class index breaks prediction ties. All scores are larger-is-better.",
+  "sequence": {
+    "groups": ["Z2","Z3","S3"],
+    "depths": [1,6,32,128],
+    "budget": "64 fresh sequences per seed and group, prefixes at all depths. Each step has an independent uniform group command and a binary token from a Markov source with flip probabilities 1/10 from 0 and 1/5 from 1. Starts are group identity and token zero. Same two token states times q memory states and one streaming transition per step. No external prefix access. The filter can carry a law over q states. Compute and numerical precision are not matched.",
+    "training": "Shared next-token network per seed. One binary input, tanh hidden width 4, sigmoid output, 1024 separate transitions, 4 online cross-entropy passes at rate 1/20. Round probabilities to multiples of 1/1000 clipped to [1,999]/1000. Record held-out Brier. Pure memory learns conditional categorical rows on all q^2 (state,action) pairs via saturated rectified conjunction features and cross-entropy optimum with 1/5 uniform smoothing. Structured heads use the known group table. No further fit.",
+    "clean": "Q = 4/5 identity + 1/5 uniform. Pure stochastic update via learned soft action then Q. Series via Q, discrete permutation, Q. Product exact permutation beside the same language chain. Draw the two stochastic next states by the same uniform inverse CDF on composed rows. Test strict TV decrease and best binary total error between starts 0,1 at every prefix on one full word per seed and group, also verify joint contraction and exact endpoint law. Use exact integer weights. Expect a pure/series tie by symmetry.",
+    "guard": "On that word check the joint fiber and quiet token marginal entrywise through depth 128. Override the first token step to force 1 at the initial fiber, then abstain. Test TV washout against the learned coefficient to the power m for every quiet suffix. Include binary 1/10 flip at 6 and the homogeneous boundary power for a permutation, funnel and late mixer.",
+    "stress": "Three independent extractions per command, each wrong with probability 1/20 and uniform wrong label. Same triple available to all. Rigid trusts first. Plurality (majority when possible) feeds the identical exact fiber. Bayesian hidden-state filter convolves the exact command likelihoods under the known uniform prior. Also test one forced wrong first symbol followed by a clean suffix and exact binary iid drift. No claim of intrinsic superiority if gains only reflect fusing more reads."
+  },
+  "graphs": {
+    "groups": ["Z2","S3"],
+    "shapes": ["K4","K5","C6"],
+    "budget": "Per seed, group and shape, 12 training and 6 separate test graphs per clean generator (consistent uniform potentials, one uniform edge replaced by a wrong label, independent uniform labels). Plus 8 noisy tests per cell, and fixed all-odd K4,K5 controls for Z2 per seed outside inference. All heads see every observed edge once as input, no latent targets. Same graphs, no test adaptation. One shared training set per group, exact methods have no fit. Solver work differs.",
+    "soft": "Root fixed at identity. Six synchronous rounds of normalized sum-product messages on group states with edge likelihood correct c, each alternative (1-c)/(q-1). Use 19/20 for clean smoothing. Logistic readout for observed inconsistency trained on clean training graphs with exact consistency labels, bias plus mean and maximum edge disagreement and mean marginal uncertainty, 24 online cross-entropy passes at rate 1/10. Threshold 1/2. Node predictions by mode.",
+    "exact": "Greedy shortest-first lexicographic simple frustrated cycles, edge disjoint. Spanning-tree audit with explicit closed contradiction walk of length at most n or a satisfying potential. Rational LP over all simple frustrated cycles with edge capacity one, save feasible primal and dual. Rooted exhaustive oracle for minimum violations, also posterior marginal modes on noisy inputs. Record unrounded LP values. Controls include tight length on single faults on C6, S3 noncommuting commutator and odd clique gaps.",
+    "stress": "Uniform planted vertex potentials. Calibrated independent categorical reports, c drawn equiprobably from 3/5,19/20 per edge. Root-relative recovery on nonroot vertices, pooled per seed. Hard audit abstains on any contradiction. Record coverage, selective hits, abstentions as misses, and expected uniform fallback credit 1/q per abstention for the primary. Compare BP and exact posterior modes. Consistency of reported labels is distinct from recovery."
+  },
+  "interface": {
+    "k": [3,5,7],
+    "tasks": ["equality","disjointness","fan_connectivity"],
+    "budget": "For every seed and k enumerate all 2^(2k) pairs per task. Connectivity uses the two fans on k+2 vertices. One common binary feature encoder per seed, single sigmoid on signed scalar emissions, 256 noiselessly separable training samples with magnitude 1 or 2, 4 online passes at rate 1/10. Threshold at 1/2, verify both classes at both magnitudes. Same sender input, receiver input and one message, no side channel.",
+    "widths": "r=2^k. Test M=1,r/2,r-1,r. Permute rows by seed. Deterministic row rank modulo M, optimal uniform column vote. Private coins: first M ranks fixed, overflow ranks equiprobably choose rank mod M or next cyclic message, decoder samples the posterior answer for uniform rows. Enumerate exact error mass including both coins. At r use canonical encoded bits. Check distinct rows and fooling grid, and the k-bit sender transcript. Additionally use b=3 public XOR bits at k=7, one random map per seed with optimal bucket vote on each predicate.",
+    "stress": "k=24. 4096 equal and 4096 unequal uniform pairs per seed. Compare exact transfer to b=7 and 10 independent fresh public XOR parity bits for equality at delta=1/100 and 1/1000. Report conditional unequal errors and false negatives. Charge payload separately from shared randomness. For disjointness and fan reachability also test b uniform coordinates without replacement on 4096 single overlaps and 4096 disjoint inputs per seed. This diagnostic does not inherit the equality guarantee."
+  },
+  "primary": [
+    ["parallel_pure","clean product minus pure sampled accuracy at 128, all groups pooled"],
+    ["parallel_series","clean product minus series sampled accuracy at 128, all groups pooled"],
+    ["series_pure","clean series minus pure sampled accuracy at 128, all groups pooled"],
+    ["filter_rigid","noisy filter minus first extraction accuracy at 32, all groups pooled"],
+    ["vote_rigid","noisy plurality minus first extraction accuracy at 32, all groups pooled"],
+    ["audit_soft","observed consistency accuracy of audit minus logistic BP, all random clean tests pooled"],
+    ["lp_greedy","mean fractional bound minus greedy on all random clean tests"],
+    ["soft_hard","noisy BP recovery minus hard with uniform fallback, pooled nonroot vertices"],
+    ["full_deterministic","exact minus deterministic accuracy, k=7, M=127 comparator, pooled tasks"],
+    ["full_private","exact minus private randomized accuracy, k=7, M=127 comparator, pooled tasks"],
+    ["full_xor","exact minus 7-bit fingerprint accuracy on unequal 24-bit pairs"]
+  ],
+  "analysis": "One family. Exact two-sided paired sign test on seed differences. Drop exact ties, p=min(1,2 sum_{i=0..min(w,l)} binom(w+l,i)/2^(w+l)), all ties p=1. Sort by p then key. Holm step-down at 1/20 with cumulative maximum adjusted p capped at one. Report counts, exact means and directions including reversals. No secondary inference. Structural and coupled ties or forced differences have descriptive p only.",
+  "kill": [
+    "Any exact-law, quiet marginal, strict contraction while separated, washout, single-slip or sharp witness mismatch invalidates sequence transfer.",
+    "Any clean or noisy audit disagreement with exhaustive satisfiability, invalid or long witness, infeasible or nonoptimal LP certificate, bound exceeding oracle or missed fixed control invalidates graph transfer.",
+    "Any subthreshold zero-error pass or any full-width error, feature sign error, row or fooling failure or false negative for equality invalidates width transfer.",
+    "Only claim empirical tolerance per width if pooled conditional unequal rate <= delta and payload shrinks. Record failures separately from the exact random-coin law. No general hash claim for other tasks.",
+    "A directional advantage needs more wins than losses and adjusted p <= 1/20. Otherwise report tie, reversal or insufficient evidence. No claim of equal runtime, real-corpus performance or learning the group law from language.",
+    "Missing seeds, changed protocol, inconsistent replay, failed formal or hygiene checks block release as verified."
+  ]
+}
