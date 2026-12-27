@@ -1,0 +1,6 @@
+name = "AntiPriorMLRule"
+version = "1.0.0"
+defaultTargets = ["AntiPriorMLRule"]
+
+[[lean_lib]]
+name = "AntiPriorMLRule"
