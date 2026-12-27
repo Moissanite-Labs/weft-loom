@@ -1,0 +1,81 @@
+{
+  "original_theorems": 616,
+  "imported_theorems": 372,
+  "omitted_suite_theorems": 244,
+  "manifest_sha256": "5fef696d2cf62d6a8ea382a361c2f5cce41e1031d91f4bad0320054d1fad5e22",
+  "findings_sha256": "73f43abeed4de72e855661c4e1ab5484930589c083755180f771973ee982ad0d",
+  "source_replay_sha256": "0d5614b71e854e174acc2368e7cbaf2f39a5f1026e4d9fa4c63ab7e6d9046f9a",
+  "original_directory": "lean/EqTransport",
+  "local_directory": "lean/Transfer/Source",
+  "change": "Only import prefixes changed from EqTransport. to Transfer.Source.",
+  "modules_sha256": {
+    "Attain.lean": {
+      "source": "fa0be1f0ceb84de755abac9d5e1421dcb84aa4cb1afeb2873e396a84fe50fa87",
+      "local": "904f85dad33ca71ce7cfee7a2519c274592fd1c6accf63e09ff34ef4957c9a15"
+    },
+    "Basic.lean": {
+      "source": "73fc82de77f678802c523484a26b8f5ade8a69e4f442993ec91c2d0db9fa9c5d",
+      "local": "73fc82de77f678802c523484a26b8f5ade8a69e4f442993ec91c2d0db9fa9c5d"
+    },
+    "Checker.lean": {
+      "source": "fe774f45cdf85f75ff34f6ee36b33bcd851b3657c25d735c874a20c1c1d983a3",
+      "local": "3e1bdb9ad2a87dd3f05884189295acc1a42778c13e70eee9f107275e6a9c0392"
+    },
+    "Current.lean": {
+      "source": "16a30526407a62260a2565495ba0c56d65c28f577f5acb8dcf89d7aebdd6a144",
+      "local": "216148d42e5a94115086132b8ec76adc435b0861043d12fd177cf0abd18a6925"
+    },
+    "Entropy.lean": {
+      "source": "d5b1e2d57ff308371a4d760e5f6908b85d6d7c417a8da06db292dc136185f534",
+      "local": "ee14251a9d5761d310e2b840b3336b121eaa218bbb44428621f13e906f5f0192"
+    },
+    "Examples.lean": {
+      "source": "8d628441b8d1aaf9c87131a7e13cf4fcbdb41f45ff748c83cbd4a4a9cafd36cc",
+      "local": "26fe35c002034df96d8e989a851ff237bfb4010672147a5d093d25c97182c1de"
+    },
+    "Flow.lean": {
+      "source": "65a83aeb2aa409300dc07da5d94e07b74debdad4c7aa4e46f63a9574a5b03543",
+      "local": "ea15d7a094be38b5b49547fe3954a6a814fdcd887b6c1a5c0fb156253029db76"
+    },
+    "LinAlg.lean": {
+      "source": "4e909536a53fd52399087d8aa95da38ccf30890e3b4935a917d7d3d00d4fd88e",
+      "local": "4a1556ea874b0c32d1127373ea8cf7ca50b1f275ad78a0c51384c06f48b1b1f7"
+    },
+    "Log.lean": {
+      "source": "7fee64079e5164cb93332399e38e3ab15ecddb6c47ecfc6d3037eb61131a330e",
+      "local": "b6c8fc69cc395aa69bef370f1e80afac98d968eebff17c0d5a3d3464112d238c"
+    },
+    "Markov.lean": {
+      "source": "f9b050f3f1dd1d7b4972803f4eadfb9f4dac3dcc3f5be9c1087488f2f19d3f59",
+      "local": "afe0a8fa40055d7abaf9e13b8c04b968753ef036fbb665066a64f9dcc857f05b"
+    },
+    "Metric.lean": {
+      "source": "152f96d8f228e9c88537da7cf36eb4fb637a7fb42c11f42ac19f1049b0684578",
+      "local": "2a6954b66b398d417ced2f0e37a0fb9fee0b23b0548a821168663bd63b8ba598"
+    },
+    "Network.lean": {
+      "source": "d3ba095809c3a498ae0cddac4435dcc7e68e7557cae18512c2e8050df791606f",
+      "local": "c81ee629584095c284531f91137be3811156cacfefeede2ba2891845cac5a0a7"
+    },
+    "Potential.lean": {
+      "source": "eaf4ad0e1d84bfbb5aa0de613d74944711d92ca6ab59a5ea66c30f23d36c5875",
+      "local": "776d034030b6c559dd79e8c667e1b8f14b4b316625204aeaf62718c37684ea59"
+    },
+    "Precision.lean": {
+      "source": "a3698dd3adbc37b186885cc74e31130a90088a070bd844088683c2d678858303",
+      "local": "33e572a4580775cfd030db84cf48dbd95e58e8c0ff1fd02430c1dbc432a5dfd0"
+    },
+    "Tests.lean": {
+      "source": "10cf4da91b511af5ec997707a009463c9e4b59e209967f8a4e3308ef6353ea4f",
+      "local": "b0e4f6a8f39867c54c1637883d7593cefdfc448bcacb5e5e8cab128b02f0a4e3"
+    },
+    "Transport.lean": {
+      "source": "3ce2c801490febaf58a3e40afd19af8fdfbd238fbeb806cff0631591a2d9c820",
+      "local": "e3d307c2cc404ca3b1270d15bf2b5a09cb596091ba1c4f43f155feeb23393ccd"
+    },
+    "Walk.lean": {
+      "source": "86cdbbd1a00381fb818cf9bfce4004898f8ae1cba0e52661ffd76b875ae845cc",
+      "local": "a365696cdbda4eed6a13f49a150124a6bd44c3a51af4fc2a898df216a05956a8"
+    }
+  }
+}

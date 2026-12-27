@@ -1,0 +1,13 @@
+Original evidence accepted under optimisation
+capacities.csv altered field rejected in row 8
+counts.csv altered field rejected in row 34
+critics.csv altered field rejected in row 16
+curvature.csv altered field rejected in row 57
+discrete.csv altered field rejected in row 9
+games.csv altered field rejected in row 88
+pairs.csv altered field rejected in row 160
+response.csv altered field rejected in row 34
+routing.csv altered field rejected in row 17
+samplers.csv altered field rejected in row 64
+summary.csv altered field rejected in row 10
+work.csv altered field rejected in row 24

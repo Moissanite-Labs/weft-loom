@@ -1,0 +1,16 @@
+Independent rational replay
+Registration SHA256 639afb2fe44bf1c9b6b2c3af4ae7cee22f49567eec55a00f04d16c4cf75a0ce3
+routing.csv 33 rows verified
+critics.csv 32 rows verified
+capacities.csv 16 rows verified
+samplers.csv 128 rows verified
+curvature.csv 113 rows verified
+work.csv 48 rows verified
+games.csv 176 rows verified
+counts.csv 68 rows verified
+discrete.csv 17 rows verified
+response.csv 68 rows verified
+pairs.csv 320 rows verified
+summary.csv 20 rows verified
+1039 records, 11241 fields, 0 disagreements
+16 paired seeds, 20 contrasts, exact conditional signs and Holm correction verified
