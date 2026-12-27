@@ -401,35 +401,61 @@ const number=x=>x.toLocaleString('en-US',{maximumFractionDigits:1});
 const pct=d=>(d.hits/7.68).toFixed(2)+'%';
 const metric=d=>[d.serial_stages_sum/8,d.peak_proxy_sum_bytes/768/1024,d.infer_f/768,(d.infer_o+d.infer_f)/768][$('axis').selectedIndex];
 let selected=arms[6];
+const SVGNS='http://www.w3.org/2000/svg';
+function svgEl(tag,attrs,text){
+ const el=document.createElementNS(SVGNS,tag);
+ for(const k in attrs)el.setAttribute(k,attrs[k]);
+ if(text!=null)el.textContent=text;
+ return el;
+}
 function draw(){
  const values=data.filter(d=>d.task===$('task').value&&d.panel.startsWith($('match').value)&&($('ablations').checked||arms.indexOf(d.arm)<7)&&(!$('front').checked||d.front_across_budgets));
  if(!values.some(d=>d.arm===selected)&&values.length) selected=values[0].arm;
  const max=Math.max(1,...values.map(metric))*1.05;
  const x=d=>80+metric(d)/max*795,y=d=>274-(d.hits/768-.4)*239/.6;
- let s='<text x="15" y="16">Accuracy</text>';
+ const nodes=[];
+ nodes.push(svgEl('text',{x:15,y:16},'Accuracy'));
  for(let j=0;j<=6;j++){
   const yy=274-j*239/6;
-  s+='<path d="M80 '+yy+'H875" stroke="#dde8e4"/><text x="64" y="'+(yy+4)+'" text-anchor="end">'+(40+10*j)+'%</text>';
+  nodes.push(svgEl('path',{d:'M80 '+yy+'H875',stroke:'#dde8e4'}));
+  nodes.push(svgEl('text',{x:64,y:yy+4,'text-anchor':'end'},(40+10*j)+'%'));
  }
- for(let j=0;j<=5;j++)s+='<text x="'+(80+j*159)+'" y="295" text-anchor="middle">'+number(max*j/5)+'</text>';
- s+='<text x="478" y="323" text-anchor="middle">'+$('axis').selectedOptions[0].textContent+'</text>';
+ for(let j=0;j<=5;j++)nodes.push(svgEl('text',{x:80+j*159,y:295,'text-anchor':'middle'},number(max*j/5)));
+ nodes.push(svgEl('text',{x:478,y:323,'text-anchor':'middle'},$('axis').selectedOptions[0].textContent));
  for(const arm of arms){
   const pts=values.filter(d=>d.arm===arm);
-  if(pts.length===2)s+='<polyline points="'+pts.map(d=>x(d)+','+y(d)).join(' ')+'" stroke="'+colour(pts[0])+'" opacity="'+(arm===selected?1:.22)+'" stroke-width="2"/>';
+  if(pts.length===2)nodes.push(svgEl('polyline',{points:pts.map(d=>x(d)+','+y(d)).join(' '),stroke:colour(pts[0]),opacity:arm===selected?1:.22,'stroke-width':2}));
  }
- let table='';
+ const rowNodes=[];
  values.forEach((d,i)=>{
   const stage=d.serial_stages_sum/8,mem=d.peak_proxy_sum_bytes/768/1024;
-  table+='<tr class="'+(d.arm===selected?'selected':'')+'"><td><button style="color:'+colour(d)+'" data-pick="'+i+'">'+d.arm+'</button></td><td>'+budget[d.panel]+'</td><td>'+d.hits+'</td><td>'+pct(d)+'</td><td>'+number(d.infer_f/768)+'</td><td>'+number(d.infer_o/768)+'</td><td>'+number(mem)+'</td><td>'+stage+'</td><td>'+(d.front_across_budgets?'Yes':'No')+'</td></tr>';
+  const tr=document.createElement('tr');
+  if(d.arm===selected)tr.className='selected';
+  const tdArm=document.createElement('td'),btn=document.createElement('button');
+  btn.style.color=colour(d);
+  btn.textContent=d.arm;
+  btn.onclick=()=>{selected=values[i].arm;draw()};
+  tdArm.appendChild(btn);
+  tr.appendChild(tdArm);
+  for(const txt of [budget[d.panel],d.hits,pct(d),number(d.infer_f/768),number(d.infer_o/768),number(mem),stage,d.front_across_budgets?'Yes':'No']){
+   const td=document.createElement('td');
+   td.textContent=txt;
+   tr.appendChild(td);
+  }
+  rowNodes.push(tr);
  });
  for(const d of [...values].sort((a,b)=>Number(a.arm===selected)-Number(b.arm===selected))){
-  const active=d.arm===selected,c=colour(d),shape=d.panel==='work_low'?'<circle r="5"/>':'<rect x="-5" y="-5" width="10" height="10" transform="rotate('+(d.panel==='work_high'?45:0)+')"/>';
-  s+='<g transform="translate('+x(d)+' '+y(d)+')" stroke="'+c+'" stroke-width="2" fill="'+(d.panel==='work_low'?c:'white')+'" opacity="'+(active?1:.68)+'"><title>'+d.arm+' · '+pct(d)+' · '+number(metric(d))+'</title>'+(active?'<circle r="10" fill="none"/>':'')+shape+'</g>';
+  const active=d.arm===selected,c=colour(d);
+  const g=svgEl('g',{transform:'translate('+x(d)+' '+y(d)+')',stroke:c,'stroke-width':2,fill:d.panel==='work_low'?c:'white',opacity:active?1:.68});
+  g.appendChild(svgEl('title',{},d.arm+' · '+pct(d)+' · '+number(metric(d))));
+  if(active)g.appendChild(svgEl('circle',{r:10,fill:'none'}));
+  if(d.panel==='work_low')g.appendChild(svgEl('circle',{r:5}));
+  else g.appendChild(svgEl('rect',{x:-5,y:-5,width:10,height:10,transform:'rotate('+(d.panel==='work_high'?45:0)+')'}));
+  nodes.push(g);
  }
- $('rows').innerHTML=table;
- $('chart').innerHTML=s;
+ $('rows').replaceChildren(...rowNodes);
+ $('chart').replaceChildren(...nodes);
  $('focus').textContent=values.length?selected+'   /   '+values.filter(d=>d.arm===selected).map(d=>budget[d.panel]+' '+pct(d)+' at '+number(metric(d))).join('   ·   '):'No visible point meets these filters.';
- document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{selected=values[b.dataset.pick].arm;draw()});
 }
 document.querySelectorAll('select,input').forEach(el=>el.onchange=draw);
 draw();
