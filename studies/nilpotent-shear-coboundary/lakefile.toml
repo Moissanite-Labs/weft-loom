@@ -1,0 +1,6 @@
+name = "x1_nilpotent_coboundary"
+version = "0.1.0"
+defaultTargets = ["X1Coboundary"]
+
+[[lean_lib]]
+name = "X1Coboundary"
