@@ -1,0 +1,8 @@
+name = "transfer"
+defaultTargets = ["Transfer"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Transfer"

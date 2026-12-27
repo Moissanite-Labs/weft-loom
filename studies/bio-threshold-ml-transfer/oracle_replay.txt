@@ -1,0 +1,75 @@
+Independent rational replay ce25f673b5722d2164f540be11e9f471b66da810c5459d1080302f86b8645441
+Accuracy 99/100 false positives 0 last viable length 229
+Accuracy 19/20 false positives 0 last viable length 44
+Accuracy 19/20 false positives 1/20 last viable length 37
+Accuracy 47/50 false positives 0 last viable length 37
+40-step return model. Lower bound 104498158921003212947678500351152475269301479357067/3298534883328000000000000000000000000000000000000000 upper bound 721439/1000000000000 ratio > 40000
+Founders 3 from 1/10 to 7/58
+Founders 3 from 1/2 to 1/2
+Founders 20 from 1/2 to 61/139
+Price identity 64
+batch conservation 7280
+budget ratio 1
+cap gap at step 24 16
+cap state at step six 16
+caps 16
+ceilings 4
+channel bounds 27104
+complete ledgers 7
+contrasts rows 20
+core monotonicity 16
+critical copy rate 1
+crossing left 2
+crossing right 2
+design 1
+drift rows 27104
+empty reduced cores 6
+enumerated subsets 6144
+excluded timings 35
+fast peak 10 16
+file list 1
+founder binomial sums 180
+group witnesses 2
+groups rows 192
+head thresholds 1
+hub projection 16
+interior peaks 48
+later timings 2
+linear projection 16
+lock 2
+maximum supported set 32
+missed forecast R4 1
+modules rows 32
+noisy peak 10 1
+noisy peak 14 1
+noisy peak 15 1
+noisy peak 16 1
+noisy peak 17 3
+noisy peak 19 1
+noisy peak 20 1
+noisy peak 22 2
+noisy peak 23 1
+noisy peak 24 2
+noisy peak 31 1
+noisy peak 38 1
+normal overshoot 16
+normal peak 19 16
+optimal tail 2
+pairs rows 320
+primary WIN 12
+pruning steps 43
+rebound on release 16
+retention threshold 64
+return envelope 6
+return model fold 1
+routing rows 320
+schema 7
+sequence rows 7280
+shortcut gain 128
+star thresholds 1
+stress FAIL 2
+stress REVERSE 5
+stress WIN 1
+strict core reductions 9
+variance threshold 48
+All exact checks passed
