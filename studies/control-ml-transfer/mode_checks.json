@@ -1,0 +1,72 @@
+{
+  "byte_identical": true,
+  "cpu_only": true,
+  "modes": [
+    {
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "sha256": {
+        "data/bands.csv": "610bc9be79773f0532e14c2a7ad72a2a78adeead609adcd19a52e46bf671748b",
+        "data/contrasts.csv": "e74925f54cfd38437fbb376a85b7406db80dc8c9cdc85dc4cbfadbabfb976dc3",
+        "data/limits.csv": "676c84fb985edbca1ad59be1d2dfc021d39eb3e467077a1b46ad57e1eeed061a",
+        "data/observer.csv": "a3ec16a883010fee5f0439b07fb3e33016a449381fbabc48403662c57ec49d06",
+        "data/pairs.csv": "861e87c5ed47d80874b81a7f8631c6aeab6dd31cae060df98e91d49c7b9fbe4f",
+        "data/ports.csv": "fc04fd396173db1e02fec611500aa8280eea0a65e3c398e0685dd86b42ff07a8",
+        "data/prediction.csv": "d5ad26a756ee83a1da221741abb4463029df8b2d2ba2622eadfbf8cc0d25ae77",
+        "data/probes.csv": "2d17421ec102adff8d941d467d7c0ed425aa04c63e8b9acb7b93d9f33b52d00e",
+        "data/routes.csv": "e275c5fffdac9191b757291e3149c366cd12252b7f5fe84a9403b0d58acb6c6b",
+        "data/states.csv": "be91e366b7d63e67c0c6fd8b83b312d25cdaa649818d9dce0930089e112a8818",
+        "data/weights.csv": "249377e311bf912940297dde42611094edd541e2a3040caed187f6e95b875442",
+        "oracle_replay.txt": "a4a1bbd158e24510edfd34205f28122827e581be6eb4d9fdb7e9640857c1c7e6",
+        "study_stdout": "65add73331e6d510d245b38db1ce3629754a4a19c25688ffd9e8069a0afbe25f"
+      }
+    },
+    {
+      "flags": [
+        "-I",
+        "-O",
+        "-B"
+      ],
+      "sha256": {
+        "data/bands.csv": "610bc9be79773f0532e14c2a7ad72a2a78adeead609adcd19a52e46bf671748b",
+        "data/contrasts.csv": "e74925f54cfd38437fbb376a85b7406db80dc8c9cdc85dc4cbfadbabfb976dc3",
+        "data/limits.csv": "676c84fb985edbca1ad59be1d2dfc021d39eb3e467077a1b46ad57e1eeed061a",
+        "data/observer.csv": "a3ec16a883010fee5f0439b07fb3e33016a449381fbabc48403662c57ec49d06",
+        "data/pairs.csv": "861e87c5ed47d80874b81a7f8631c6aeab6dd31cae060df98e91d49c7b9fbe4f",
+        "data/ports.csv": "fc04fd396173db1e02fec611500aa8280eea0a65e3c398e0685dd86b42ff07a8",
+        "data/prediction.csv": "d5ad26a756ee83a1da221741abb4463029df8b2d2ba2622eadfbf8cc0d25ae77",
+        "data/probes.csv": "2d17421ec102adff8d941d467d7c0ed425aa04c63e8b9acb7b93d9f33b52d00e",
+        "data/routes.csv": "e275c5fffdac9191b757291e3149c366cd12252b7f5fe84a9403b0d58acb6c6b",
+        "data/states.csv": "be91e366b7d63e67c0c6fd8b83b312d25cdaa649818d9dce0930089e112a8818",
+        "data/weights.csv": "249377e311bf912940297dde42611094edd541e2a3040caed187f6e95b875442",
+        "oracle_replay.txt": "a4a1bbd158e24510edfd34205f28122827e581be6eb4d9fdb7e9640857c1c7e6",
+        "study_stdout": "65add73331e6d510d245b38db1ce3629754a4a19c25688ffd9e8069a0afbe25f"
+      }
+    },
+    {
+      "flags": [
+        "-I",
+        "-B",
+        "-W",
+        "error"
+      ],
+      "sha256": {
+        "data/bands.csv": "610bc9be79773f0532e14c2a7ad72a2a78adeead609adcd19a52e46bf671748b",
+        "data/contrasts.csv": "e74925f54cfd38437fbb376a85b7406db80dc8c9cdc85dc4cbfadbabfb976dc3",
+        "data/limits.csv": "676c84fb985edbca1ad59be1d2dfc021d39eb3e467077a1b46ad57e1eeed061a",
+        "data/observer.csv": "a3ec16a883010fee5f0439b07fb3e33016a449381fbabc48403662c57ec49d06",
+        "data/pairs.csv": "861e87c5ed47d80874b81a7f8631c6aeab6dd31cae060df98e91d49c7b9fbe4f",
+        "data/ports.csv": "fc04fd396173db1e02fec611500aa8280eea0a65e3c398e0685dd86b42ff07a8",
+        "data/prediction.csv": "d5ad26a756ee83a1da221741abb4463029df8b2d2ba2622eadfbf8cc0d25ae77",
+        "data/probes.csv": "2d17421ec102adff8d941d467d7c0ed425aa04c63e8b9acb7b93d9f33b52d00e",
+        "data/routes.csv": "e275c5fffdac9191b757291e3149c366cd12252b7f5fe84a9403b0d58acb6c6b",
+        "data/states.csv": "be91e366b7d63e67c0c6fd8b83b312d25cdaa649818d9dce0930089e112a8818",
+        "data/weights.csv": "249377e311bf912940297dde42611094edd541e2a3040caed187f6e95b875442",
+        "oracle_replay.txt": "a4a1bbd158e24510edfd34205f28122827e581be6eb4d9fdb7e9640857c1c7e6",
+        "study_stdout": "65add73331e6d510d245b38db1ce3629754a4a19c25688ffd9e8069a0afbe25f"
+      }
+    }
+  ]
+}
