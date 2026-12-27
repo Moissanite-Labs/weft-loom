@@ -832,10 +832,13 @@ class ExactQZonotope:
     """Rank-capped exact-Q affine form c0 + sum_{(sid, g)} g * eps_sid + rem * eps_rem (rem >= 0).
 
     `terms` is kept strictly sorted by symbol ID `sid` with non-zero exact Fraction coefficients `g`.
+    `folded_syms` tracks symbol IDs previously folded into `rem` by zono_condense, so that
+    fresh-symbol checks cannot be bypassed by condensing away a colliding generator (F8).
     """
     center: Fraction
     terms: Tuple[Tuple[int, Fraction], ...]
     rem: Fraction = Fraction(0)
+    folded_syms: Tuple[int, ...] = ()
 
     def __post_init__(self) -> None:
         if not isinstance(self.center, Fraction) or not isinstance(self.rem, Fraction):
@@ -845,6 +848,7 @@ class ExactQZonotope:
         # Freeze both levels. Validation must not consume a one-shot iterator
         # or retain a caller's mutable terms after checking them.
         object.__setattr__(self, "terms", tuple((sid, g) for sid, g in self.terms))
+        object.__setattr__(self, "folded_syms", tuple(sorted(set(int(s) for s in self.folded_syms))))
         prev_id = -1
         for sid, coeff in self.terms:
             if type(sid) is not int or not isinstance(coeff, Fraction) or coeff == 0:
@@ -852,6 +856,11 @@ class ExactQZonotope:
             if sid <= prev_id:
                 raise ValueError("Zonotope terms must be strictly sorted by sid")
             prev_id = sid
+        for fs in self.folded_syms:
+            if type(fs) is not int or fs < 0:
+                raise ValueError("Invalid folded symbol ID")
+            if any(sid == fs for sid, _ in self.terms):
+                raise ValueError("Folded symbol ID collides with a live term")
 
 
 def zono_const(v: Fraction | int) -> ExactQZonotope:
@@ -877,18 +886,24 @@ def zono_interval(z: ExactQZonotope) -> QInterval:
 
 
 def zono_condense(z: ExactQZonotope, max_rank: int) -> Tuple[ExactQZonotope, int]:
-    """Sound O(m log m) -> O(r) rank condensation: folds smallest |g_k| generators into `rem`."""
+    """Sound O(m log m) -> O(r) rank condensation: folds smallest |g_k| generators into `rem`.
+
+    Folded symbol IDs are recorded in `folded_syms` so fresh-symbol checks remain sound
+    after condensation (F8 post-condensation symbol-collision fix).
+    """
     require(max_rank >= 0, "max_rank must be >= 0")
     m = len(z.terms)
     if m <= max_rank:
         return z, m
     if max_rank == 0:
         folded = sum((-g if g < 0 else g) for _, g in z.terms)
-        return ExactQZonotope(z.center, (), z.rem + folded), m
+        folded_ids = tuple(sid for sid, _ in z.terms)
+        return ExactQZonotope(z.center, (), z.rem + folded, z.folded_syms + folded_ids), m
     ranked = sorted(z.terms, key=lambda kv: (-(-kv[1] if kv[1] < 0 else kv[1]), kv[0]))
     keep = sorted(ranked[:max_rank], key=lambda kv: kv[0])
     drop_rad = sum((-g if g < 0 else g) for _, g in ranked[max_rank:])
-    return ExactQZonotope(z.center, tuple(keep), z.rem + drop_rad), m
+    dropped_ids = tuple(sid for sid, _ in ranked[max_rank:])
+    return ExactQZonotope(z.center, tuple(keep), z.rem + drop_rad, z.folded_syms + dropped_ids), m
 
 
 def zono_affine_comb(
@@ -906,7 +921,10 @@ def zono_affine_comb(
     tx, ty = x.terms, y.terms
     if noise_amp > 0 and noise_sym is not None:
         # Test before zero slopes or cancellation remove an input symbol.
-        if type(noise_sym) is not int or noise_sym < 0 or any(sid == noise_sym for sid, _ in tx + ty):
+        # Also check folded_syms so condensation cannot hide a colliding symbol (F8).
+        if (type(noise_sym) is not int or noise_sym < 0
+                or any(sid == noise_sym for sid, _ in tx + ty)
+                or noise_sym in x.folded_syms or noise_sym in y.folded_syms):
             raise ValueError("noise symbol must be fresh")
     ix = iy = 0
     merged: List[Tuple[int, Fraction]] = []
@@ -969,7 +987,20 @@ def zono_affine_comb(
     abs_a = -alpha if alpha < 0 else alpha
     abs_b = -beta if beta < 0 else beta
     new_rem = abs_a * x.rem + abs_b * y.rem + rem_extra
-    z = ExactQZonotope(alpha * x.center + beta * y.center + bias, tuple(merged), new_rem)
+    # Propagate folded symbol IDs from both inputs. Symbols whose coefficients
+    # cancelled to zero are still recorded as folded (they were used upstream).
+    all_folded = tuple(sorted(set(x.folded_syms) | set(y.folded_syms)))
+    # Symbols that appeared in inputs but cancelled to zero in the merge are
+    # now folded (their contribution is gone but the ID was used).
+    input_syms = {sid for sid, _ in tx + ty}
+    output_syms = {sid for sid, _ in merged}
+    cancelled_syms = tuple(sorted(input_syms - output_syms))
+    z = ExactQZonotope(
+        alpha * x.center + beta * y.center + bias,
+        tuple(merged),
+        new_rem,
+        all_folded + cancelled_syms,
+    )
     if max_rank is not None:
         z, c_ops = zono_condense(z, max_rank)
         ops += c_ops
@@ -1072,6 +1103,7 @@ def verify_dory_52_layer_stack(
     total_ops = 0
     max_ane_acc = Fraction(0)
     max_t3_margin = Fraction(-1000)
+    per_layer_bounds: List[str] = []
 
     for pos, spec in enumerate(layers):
         if not isinstance(spec, DoryLayerCertSpec) or type(spec.layer_idx) is not int:
@@ -1134,6 +1166,7 @@ def verify_dory_52_layer_stack(
             )
         if acc_iv.hi > max_ane_acc:
             max_ane_acc = acc_iv.hi
+        per_layer_bounds.append(str(spec.ane_dot_bound_q))
 
         # 3. DeferBad Tier-T3 Isotropic Curvature Saddle security check: M_ub = -gamma + 0.5 * lam_H * eta^2 < 0
         t3_margin = -gamma_t3_q + (lam_h_t3_q * spec.quant_eta_l2_q * spec.quant_eta_l2_q) / Fraction(2)
@@ -1172,6 +1205,7 @@ def verify_dory_52_layer_stack(
             "max_ane_q15_16_acc": fmt_dec(max_ane_acc, 2),
             "max_ane_q15_16_acc_exact": str(max_ane_acc),
             "max_deferbad_t3_margin": fmt_dec(max_t3_margin, 6),
+            "per_layer_ane_dot_bounds": per_layer_bounds,
         },
     )
 
@@ -1222,6 +1256,120 @@ def verify_checker_regressions(specs, cert, scaling_ops):
             pass
         else:
             raise RuntimeError("symmetric interval hid symbol reuse")
+
+    # F8 post-condensation symbol collision: condensing away a generator must not
+    # make its symbol ID available as a "fresh" noise symbol.
+    z_collide = ExactQZonotope(q(0), ((1, q(1, 2)), (2, q(1, 4))), q(0))
+    z_condensed, _ = zono_condense(z_collide, 0)
+    require(z_condensed.folded_syms == (1, 2), "folded symbols not tracked")
+    try:
+        zono_chebyshev_square(z_condensed, fresh_sym=1)
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("F8: condensed symbol accepted as fresh")
+    try:
+        zono_chebyshev_square(z_condensed, fresh_sym=2)
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("F8: second condensed symbol accepted as fresh")
+    # A genuinely fresh symbol must still work after condensation.
+    z_ok = zono_chebyshev_square(z_condensed, fresh_sym=99)
+    require(zono_interval(z_ok) == QInterval(q(0), q(9, 16)), "F8 fresh symbol result")
+
+    # Cancelled symbols are also tracked as folded.
+    z_cancel_source = ExactQZonotope(q(0), ((5, q(1, 2)),), q(0))
+    z_cancelled, _ = zono_affine_comb(q(1), z_cancel_source, q(-1), z_cancel_source)
+    require(5 in z_cancelled.folded_syms, "cancelled symbol not tracked")
+    try:
+        zono_affine_comb(q(1), z_cancelled, q(0), zono_const(0), noise_sym=5, noise_amp=q(1))
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("cancelled symbol accepted as fresh noise")
+
+    # Guard mutants: negative max_rank, bad noise_amp, bad fresh_sym types.
+    for bad_rank in (-1, -100):
+        try:
+            zono_condense(z_collide, bad_rank)
+        except (ValueError, RuntimeError):
+            pass
+        else:
+            raise RuntimeError(f"negative max_rank {bad_rank} accepted")
+    try:
+        zono_affine_comb(q(1), z_collide, q(0), zono_const(0), noise_amp=q(-1))
+    except (ValueError, RuntimeError):
+        pass
+    else:
+        raise RuntimeError("negative noise_amp accepted")
+    for bad_sym in (-1, 1.5, "1", None):
+        try:
+            zono_chebyshev_square(z_collide, fresh_sym=bad_sym)
+        except (ValueError, TypeError):
+            pass
+        else:
+            raise RuntimeError(f"invalid fresh_sym {bad_sym!r} accepted")
+
+    # Guard: QInterval rejects inverted endpoints and non-Fraction types.
+    try:
+        QInterval(q(1), q(0))
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("inverted QInterval accepted")
+    try:
+        QInterval(0.5, 1.5)
+    except TypeError:
+        pass
+    else:
+        raise RuntimeError("float QInterval accepted")
+
+    # Guard: ExactQZonotope rejects negative rem, unsorted terms, zero coefficients.
+    try:
+        ExactQZonotope(q(0), (), q(-1))
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("negative rem accepted")
+    try:
+        ExactQZonotope(q(0), ((2, q(1)), (1, q(1))), q(0))
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("unsorted terms accepted")
+    try:
+        ExactQZonotope(q(0), ((1, q(0)),), q(0))
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("zero coefficient accepted")
+
+    # Guard: folded_syms cannot collide with live terms.
+    try:
+        ExactQZonotope(q(0), ((1, q(1)),), q(0), (1,))
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("folded_syms collision with live term accepted")
+
+    # Guard: bounded_relax_diff_edges rejects bad max_passes.
+    for bad_passes in (0, -1, 1.5):
+        try:
+            bounded_relax_diff_edges([QInterval(q(0), q(1))], [], bad_passes)
+        except (ValueError, RuntimeError, TypeError):
+            pass
+        else:
+            raise RuntimeError(f"invalid max_passes {bad_passes!r} accepted")
+
+    # Guard: zono_check_diff_edge rejects non-Fraction bounds.
+    for bad_bound in (0.5, 1, "1", None):
+        try:
+            zono_check_diff_edge(zono_const(1), zono_const(0), bad_bound)
+        except (TypeError, ValueError):
+            pass
+        else:
+            raise RuntimeError(f"non-Fraction diff bound {bad_bound!r} accepted")
 
     spans = [QInterval(q(-10000), q(10000))] * 3
     cycle = [DiffEdge(0, 1, q(-1)), DiffEdge(1, 0, q(0))]

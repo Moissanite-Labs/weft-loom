@@ -8,7 +8,9 @@ The Dory 2.0 4B profile requires layers 0 through 51 in order, the expected laye
 
 - The 23 down projections use K = 12,288. The unpeeled profile exceeds the Q15.16 limit on all 23. Routing two spikes separately (Peel2) leaves 12,286 products at bulk amplitude at most 24. All 23 then fit the conservative interval [-32,768, 32,767].
 
-- The 29 attention layers use K = 3,072. The earlier RMSNorm example of 1,240.402 misses the output projections. We assume bounds of 6,401.44 for linear attention and 5,388.98 for full attention before rounding drift. These allow one extra cent above the peer audit's 6,401.43 and 5,388.97.
+- The 29 attention layers use K = 3,072 with input amplitude bound |x| <= 24 per product term. The earlier RMSNorm example of 1,240.402 misses the output projections. We assume bounds of 6,401.44 for linear attention and 5,388.98 for full attention before rounding drift. These allow one extra cent above the peer audit's 6,401.43 and 5,388.97.
+
+- The recurrent stream update uses step scale -1/32: each layer computes h_{l+1} = h_l + (-1/32) * h_l + quant_eps * eps_{100+l}. The claimed per-step difference bound is 1/8 and the claimed stream interval is [-2, 2].
 
 - With noise magnitude 0.0817, curvature 30 and threshold 0.105, the curvature margin rounds to -0.004877. The fixture rejects all ten original fault cases plus the input and graph regressions in `verify_checker_regressions`.
 
