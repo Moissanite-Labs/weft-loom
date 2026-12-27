@@ -727,6 +727,28 @@ def verify_part_a2_sm86_smem_swizzle() -> Dict[str, Any]:
 # PART B: EXACT-Q RANK-r AFFINE / DiffEdge ZONOTOPE VERIFIER
 # =============================================================================
 
+# F8 cross-expression context tracking: a monotonic counter allocates fresh
+# context IDs so that independent expression branches never collide on
+# generator indices. Zonotopes from different non-zero contexts cannot be
+# combined (fail-closed).
+_CTX_COUNTER = [0]
+
+
+def fresh_ctx() -> int:
+    """Allocate a globally fresh context ID for a new independent expression branch."""
+    _CTX_COUNTER[0] += 1
+    return _CTX_COUNTER[0]
+
+
+_SYM_COUNTER = [0]
+
+
+def fresh_sym_id() -> int:
+    """Allocate a globally fresh symbol ID from the monotonic counter."""
+    _SYM_COUNTER[0] += 1
+    return _SYM_COUNTER[0]
+
+
 @dataclass(frozen=True)
 class QInterval:
     """Closed exact rational interval [lo, hi] with lo <= hi (0 floats!)."""
@@ -834,30 +856,40 @@ class ExactQZonotope:
     `terms` is kept strictly sorted by symbol ID `sid` with non-zero exact Fraction coefficients `g`.
     `folded_syms` tracks symbol IDs previously folded into `rem` by zono_condense, so that
     fresh-symbol checks cannot be bypassed by condensing away a colliding generator (F8).
+    `ctx` tracks the allocation context: zonotopes from different non-zero contexts
+    cannot be combined (F8 cross-expression fail-closed check).
     """
     center: Fraction
     terms: Tuple[Tuple[int, Fraction], ...]
     rem: Fraction = Fraction(0)
     folded_syms: Tuple[int, ...] = ()
+    ctx: int = 0
 
     def __post_init__(self) -> None:
         if not isinstance(self.center, Fraction) or not isinstance(self.rem, Fraction):
             raise TypeError("ExactQZonotope requires Fraction center and rem")
         if self.rem < 0:
             raise ValueError("ExactQZonotope remainder must be >= 0")
+        if type(self.ctx) is not int or isinstance(self.ctx, bool) or self.ctx < 0:
+            raise ValueError("Invalid allocation context ID")
         # Freeze both levels. Validation must not consume a one-shot iterator
         # or retain a caller's mutable terms after checking them.
         object.__setattr__(self, "terms", tuple((sid, g) for sid, g in self.terms))
-        object.__setattr__(self, "folded_syms", tuple(sorted(set(int(s) for s in self.folded_syms))))
+        # Type-check BEFORE any int() conversion: bool is a subclass of int,
+        # and int("1") would silently accept a string. Reject both explicitly.
+        for s in self.folded_syms:
+            if type(s) is not int or isinstance(s, bool):
+                raise ValueError("Invalid folded symbol ID")
+        object.__setattr__(self, "folded_syms", tuple(sorted(set(self.folded_syms))))
         prev_id = -1
         for sid, coeff in self.terms:
-            if type(sid) is not int or not isinstance(coeff, Fraction) or coeff == 0:
+            if type(sid) is not int or isinstance(sid, bool) or not isinstance(coeff, Fraction) or coeff == 0:
                 raise ValueError("Invalid zonotope generator term")
             if sid <= prev_id:
                 raise ValueError("Zonotope terms must be strictly sorted by sid")
             prev_id = sid
         for fs in self.folded_syms:
-            if type(fs) is not int or fs < 0:
+            if fs < 0:
                 raise ValueError("Invalid folded symbol ID")
             if any(sid == fs for sid, _ in self.terms):
                 raise ValueError("Folded symbol ID collides with a live term")
@@ -868,12 +900,12 @@ def zono_const(v: Fraction | int) -> ExactQZonotope:
     return ExactQZonotope(fv, (), Fraction(0))
 
 
-def zono_from_interval(iv: QInterval, sym_id: int) -> ExactQZonotope:
+def zono_from_interval(iv: QInterval, sym_id: int, ctx: int = 0) -> ExactQZonotope:
     c = (iv.lo + iv.hi) / Fraction(2)
     r = (iv.hi - iv.lo) / Fraction(2)
     if r == 0:
-        return ExactQZonotope(c, (), Fraction(0))
-    return ExactQZonotope(c, ((sym_id, r),), Fraction(0))
+        return ExactQZonotope(c, (), Fraction(0), ctx=ctx)
+    return ExactQZonotope(c, ((sym_id, r),), Fraction(0), ctx=ctx)
 
 
 def zono_radius(z: ExactQZonotope) -> Fraction:
@@ -898,12 +930,12 @@ def zono_condense(z: ExactQZonotope, max_rank: int) -> Tuple[ExactQZonotope, int
     if max_rank == 0:
         folded = sum((-g if g < 0 else g) for _, g in z.terms)
         folded_ids = tuple(sid for sid, _ in z.terms)
-        return ExactQZonotope(z.center, (), z.rem + folded, z.folded_syms + folded_ids), m
+        return ExactQZonotope(z.center, (), z.rem + folded, z.folded_syms + folded_ids, ctx=z.ctx), m
     ranked = sorted(z.terms, key=lambda kv: (-(-kv[1] if kv[1] < 0 else kv[1]), kv[0]))
     keep = sorted(ranked[:max_rank], key=lambda kv: kv[0])
     drop_rad = sum((-g if g < 0 else g) for _, g in ranked[max_rank:])
     dropped_ids = tuple(sid for sid, _ in ranked[max_rank:])
-    return ExactQZonotope(z.center, tuple(keep), z.rem + drop_rad, z.folded_syms + dropped_ids), m
+    return ExactQZonotope(z.center, tuple(keep), z.rem + drop_rad, z.folded_syms + dropped_ids, ctx=z.ctx), m
 
 
 def zono_affine_comb(
@@ -918,6 +950,14 @@ def zono_affine_comb(
 ) -> Tuple[ExactQZonotope, int]:
     """Exact O(|x| + |y|) sorted-merge linear transformer alpha*x + beta*y + bias + noise_amp*eps_sym."""
     require(noise_amp >= 0, "noise_amp must be >= 0")
+    # F8 cross-expression fail-closed: zonotopes from different non-zero
+    # allocation contexts cannot be combined. Both having live terms means
+    # their symbol IDs could collide (independent branches that reused IDs).
+    if x.ctx != 0 and y.ctx != 0 and x.ctx != y.ctx and x.terms and y.terms:
+        raise ValueError(
+            f"mismatched allocation contexts: ctx={x.ctx} vs ctx={y.ctx}"
+        )
+    out_ctx = x.ctx if y.ctx == 0 else (y.ctx if x.ctx == 0 else x.ctx)
     tx, ty = x.terms, y.terms
     if noise_amp > 0 and noise_sym is not None:
         # Test before zero slopes or cancellation remove an input symbol.
@@ -989,17 +1029,20 @@ def zono_affine_comb(
     new_rem = abs_a * x.rem + abs_b * y.rem + rem_extra
     # Propagate folded symbol IDs from both inputs. Symbols whose coefficients
     # cancelled to zero are still recorded as folded (they were used upstream).
-    all_folded = tuple(sorted(set(x.folded_syms) | set(y.folded_syms)))
-    # Symbols that appeared in inputs but cancelled to zero in the merge are
-    # now folded (their contribution is gone but the ID was used).
+    # Symbols that are folded in one input but appear as live terms in the
+    # output (e.g., condense(x) - x where x still carries the symbol) are
+    # excluded from folded_syms: they are live again, not folded.
+    all_folded = set(x.folded_syms) | set(y.folded_syms)
     input_syms = {sid for sid, _ in tx + ty}
     output_syms = {sid for sid, _ in merged}
-    cancelled_syms = tuple(sorted(input_syms - output_syms))
+    cancelled_syms = input_syms - output_syms
+    final_folded = tuple(sorted((all_folded | cancelled_syms) - output_syms))
     z = ExactQZonotope(
         alpha * x.center + beta * y.center + bias,
         tuple(merged),
         new_rem,
-        all_folded + cancelled_syms,
+        final_folded,
+        ctx=out_ctx,
     )
     if max_rank is not None:
         z, c_ops = zono_condense(z, max_rank)
@@ -1104,6 +1147,9 @@ def verify_dory_52_layer_stack(
     max_ane_acc = Fraction(0)
     max_t3_margin = Fraction(-1000)
     per_layer_bounds: List[str] = []
+    per_layer_step_scale: List[str] = []
+    per_layer_stream_iv: List[str] = []
+    per_layer_diff_bound: List[str] = []
 
     for pos, spec in enumerate(layers):
         if not isinstance(spec, DoryLayerCertSpec) or type(spec.layer_idx) is not int:
@@ -1131,7 +1177,7 @@ def verify_dory_52_layer_stack(
         # (sound because both skip & residual branch read the SAME state realization h_cur at layer entry!),
         # check the exact step DiffEdge on uncondensed (h_raw - h_in), then condense back to max_rank:
         if h_cur.rem > 0:
-            h_in = ExactQZonotope(h_cur.center, h_cur.terms + ((10000 + spec.layer_idx, h_cur.rem),), Fraction(0))
+            h_in = ExactQZonotope(h_cur.center, h_cur.terms + ((10000 + spec.layer_idx, h_cur.rem),), Fraction(0), ctx=h_cur.ctx)
         else:
             h_in = h_cur
         branch_z, op1 = zono_affine_comb(spec.step_scale_q, h_in, Fraction(0), zono_const(0))
@@ -1167,6 +1213,9 @@ def verify_dory_52_layer_stack(
         if acc_iv.hi > max_ane_acc:
             max_ane_acc = acc_iv.hi
         per_layer_bounds.append(str(spec.ane_dot_bound_q))
+        per_layer_step_scale.append(str(spec.step_scale_q))
+        per_layer_stream_iv.append(f"[{spec.claimed_stream_iv.lo}, {spec.claimed_stream_iv.hi}]")
+        per_layer_diff_bound.append(str(spec.claimed_diff_bound_q))
 
         # 3. DeferBad Tier-T3 Isotropic Curvature Saddle security check: M_ub = -gamma + 0.5 * lam_H * eta^2 < 0
         t3_margin = -gamma_t3_q + (lam_h_t3_q * spec.quant_eta_l2_q * spec.quant_eta_l2_q) / Fraction(2)
@@ -1206,6 +1255,9 @@ def verify_dory_52_layer_stack(
             "max_ane_q15_16_acc_exact": str(max_ane_acc),
             "max_deferbad_t3_margin": fmt_dec(max_t3_margin, 6),
             "per_layer_ane_dot_bounds": per_layer_bounds,
+            "per_layer_step_scale_q": per_layer_step_scale,
+            "per_layer_claimed_stream_iv": per_layer_stream_iv,
+            "per_layer_claimed_diff_bound_q": per_layer_diff_bound,
         },
     )
 
@@ -1288,6 +1340,93 @@ def verify_checker_regressions(specs, cert, scaling_ops):
         pass
     else:
         raise RuntimeError("cancelled symbol accepted as fresh noise")
+
+    # F8 cross-expression: valid condense(x) - x must succeed with sound bounds.
+    # The folded symbol from the condensed branch is live in the original,
+    # so it must be excluded from the result's folded_syms (not a collision).
+    z_orig = ExactQZonotope(q(0), ((1, q(1, 2)),), q(0))
+    z_cond, _ = zono_condense(z_orig, 0)
+    z_diff, _ = zono_affine_comb(q(1), z_cond, q(-1), z_orig)
+    # condense(x) has rem=1/2 (folded), x has term (1, 1/2).
+    # Result: center=0, term=(1, -1/2), rem=1/2. Symbol 1 is live, not folded.
+    require(z_diff.terms == ((1, q(-1, 2)),), "condense(x)-x terms")
+    require(1 not in z_diff.folded_syms, "condense(x)-x: live symbol wrongly folded")
+    iv_diff = zono_interval(z_diff)
+    require(iv_diff.lo <= q(-1) and iv_diff.hi >= q(0), "condense(x)-x sound bounds")
+
+    # F8 cross-expression: valid (x - x) + x must succeed.
+    z_xx, _ = zono_affine_comb(q(1), z_orig, q(-1), z_orig)
+    require(z_xx.terms == (), "(x-x) terms cancel")
+    require(1 in z_xx.folded_syms, "(x-x): cancelled symbol tracked")
+    z_xx_plus_x, _ = zono_affine_comb(q(1), z_xx, q(1), z_orig)
+    # (x-x) has no terms, rem=0, folded=(1,). x has term (1, 1/2).
+    # Result: term=(1, 1/2), folded should NOT include 1 (it's live again).
+    require(z_xx_plus_x.terms == ((1, q(1, 2)),), "(x-x)+x terms")
+    require(1 not in z_xx_plus_x.folded_syms, "(x-x)+x: live symbol wrongly folded")
+
+    # F8 cross-expression fail-closed: mismatched non-zero contexts with live
+    # terms on both sides must be rejected.
+    ctx_a = fresh_ctx()
+    ctx_b = fresh_ctx()
+    z_a = zono_from_interval(QInterval(q(0), q(2)), sym_id=1, ctx=ctx_a)
+    z_b = zono_from_interval(QInterval(q(0), q(2)), sym_id=1, ctx=ctx_b)
+    try:
+        zono_affine_comb(q(1), z_a, q(-1), z_b)
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("F8: mismatched contexts combined without error")
+
+    # Same context must still combine cleanly.
+    z_a2 = zono_from_interval(QInterval(q(0), q(2)), sym_id=1, ctx=ctx_a)
+    z_same_ctx, _ = zono_affine_comb(q(1), z_a, q(-1), z_a2)
+    require(zono_interval(z_same_ctx) == QInterval(q(0), q(0)), "same-ctx cancellation")
+
+    # Context-free (ctx=0) combines with any context.
+    z_free = zono_const(q(5))
+    z_mixed, _ = zono_affine_comb(q(1), z_a, q(1), z_free)
+    require(z_mixed.ctx == ctx_a, "ctx propagation from non-zero side")
+
+    # Constructor: bool and string folded_syms must be rejected (type check
+    # before int() conversion).
+    for bad_folded in ((True,), ("1",), (1.5,)):
+        try:
+            ExactQZonotope(q(0), (), q(0), bad_folded)
+        except (ValueError, TypeError):
+            pass
+        else:
+            raise RuntimeError(f"invalid folded_syms {bad_folded!r} accepted")
+
+    # Constructor: bool term sid must be rejected.
+    try:
+        ExactQZonotope(q(0), ((True, q(1)),), q(0))
+    except (ValueError, TypeError):
+        pass
+    else:
+        raise RuntimeError("bool term sid accepted")
+
+    # Constructor: negative ctx must be rejected.
+    try:
+        ExactQZonotope(q(0), (), q(0), (), ctx=-1)
+    except (ValueError, TypeError):
+        pass
+    else:
+        raise RuntimeError("negative ctx accepted")
+
+    # step_scale_q as int (not Fraction) must return structured INVALID_SPEC,
+    # not crash with uncaught ValueError.
+    bad_specs = list(specs)
+    bad_specs[7] = replace(bad_specs[7], step_scale_q=-1)
+    ok_ss, err_ss, _ = verify_dory_52_layer_stack(bad_specs)
+    require(not ok_ss and err_ss is ZonoCertErr.INVALID_SPEC,
+            f"int step_scale_q: expected INVALID_SPEC, got {err_ss}")
+
+    # step_scale_q=Fraction(-1) (valid Fraction, extreme value) must return a
+    # structured failure (DIFF_EDGE_VIOLATED or similar), not crash.
+    bad_specs2 = list(specs)
+    bad_specs2[7] = replace(bad_specs2[7], step_scale_q=q(-1))
+    ok_ss2, err_ss2, _ = verify_dory_52_layer_stack(bad_specs2)
+    require(not ok_ss2, "Fraction(-1) step_scale_q should not validate")
 
     # Guard mutants: negative max_rank, bad noise_amp, bad fresh_sym types.
     for bad_rank in (-1, -100):
