@@ -1,0 +1,151 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+92449f04fc493cd897af905d80023d4a4f6ec2e64835d63b2416155b2417eb2e  LoxoRelVsRope.lean
+2c88ff67b90a11535ee2fd0e40e0ff12a6cece278879f2741eb90b3fa6c2a89d  lakefile.lean
+faf9b75140c6a072e5b173091d54258bc9e00b4320092c3e29e9aaa0a7a6a4d7  lake-manifest.json
+8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205  lean-toolchain
+$ lake build
+✔ [4079/4081] Built LoxoRelVsRope (16s)
+Build completed successfully (4081 jobs).
+lake build exited 0
+$ lake env "$HOME/.local/bin/leanchecker" --fresh --verbose
+replaying LoxoRelVsRope with --fresh
+leanchecker exited 0
+.lake/build/lib/lean/LoxoRelVsRope.olean: OK
+.lake/build/lib/lean/LoxoRelVsRope.olean.private: OK
+.lake/build/lib/lean/LoxoRelVsRope.olean.server: OK
+LoxoRelVsRope.lean: OK
+lakefile.lean: OK
+lake-manifest.json: OK
+lean-toolchain: OK
+
+9107a03311f7544308a93135cc22adce6974457b6f41b8ae7857f6ed30ad0755  CheckAxioms.lean
+$ lake env lean CheckAxioms.lean
+'Loxo.aliasWinner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.alibiWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.boundedNotMultiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.chartObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.chunkBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.csFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.detA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.detB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.detHerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.detL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.detMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.detSpin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.detU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.dualRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.eigenObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.headingObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.inevitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.invDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.involutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.leftInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.leftOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.lostNeedle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.minimumPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.mixBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.mixRope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.modeIntertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.noBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.periodFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.phaseReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.poleNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.powerLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.projectiveTrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.rationalWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.recoverMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.relativeCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.rightInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.rightOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.rope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.scalarOrTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.scoreAlibi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.scoreRope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.spinAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.spinDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.spinModulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.strictExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.trSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.underflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.xpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Mat.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Mat.ext_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.bigCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.killA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.killL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.killShear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.killU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.A.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.B.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.P.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.Q.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.adj.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.bil.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.det.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.diag.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.dot.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.eta.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.half._proof_1' depends on axioms: [propext]
+'_private.LoxoRelVsRope.0.Loxo.half.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.herm.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.inv.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.lor.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.lower.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.mix.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.mul.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.neg.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.one.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.oscillator.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.phase.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.pole.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.power.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.quarter.eq_1' does not depend on any axioms
+'_private.LoxoRelVsRope.0.Loxo.recoverMode._simp_1_2' depends on axioms: [propext]
+'_private.LoxoRelVsRope.0.Loxo.recoverMode._simp_1_3' depends on axioms: [propext]
+'_private.LoxoRelVsRope.0.Loxo.recoverMode._simp_1_4' depends on axioms: [propext]
+'_private.LoxoRelVsRope.0.Loxo.recoverMode._simp_1_5' depends on axioms: [propext]
+'_private.LoxoRelVsRope.0.Loxo.recoverMode._simp_1_6' depends on axioms: [propext]
+'_private.LoxoRelVsRope.0.Loxo.recoverMode._simp_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.recoverMode._simp_1_8' depends on axioms: [propext]
+'_private.LoxoRelVsRope.0.Loxo.rot.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.score.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.screw.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.spin.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.spinDet._simp_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.spiral.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.tr.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.upper.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LoxoRelVsRope.0.Loxo.wave.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Event.mk.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Event.mk.injEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Event.mk.sizeOf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Mat.mk.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Mat.mk.injEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Mat.mk.sizeOf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.mk.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.mk.injEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Loxo.Rep.mk.sizeOf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 122 theorem declarations in LoxoRelVsRope.
+CheckAxioms.lean exited 0
+
+#print axioms covered 67 named source theorems and 55 generated theorems.
+The compiled module declares no axioms. All dependencies belong to {propext, Classical.choice, Quot.sound}.
+Source scan of the three Lean files found no proof placeholders, custom axioms or native decision calls.
