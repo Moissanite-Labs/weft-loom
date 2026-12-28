@@ -37,7 +37,7 @@ class Net {
             kexp[i] = std::exp(w[key + i]);
             qexp[i] = std::exp(w[self + i]);
             const int h = i / v, x = i % v;
-            double *p = &projected[i * out];
+            double *p = &projected[static_cast<std::size_t>(i) * out];
             for (int j = begin(h); j < begin(h + 1); ++j) {
                 const double a = w[values + x * width + j];
                 for (int o = 0; o < out; ++o)
@@ -75,7 +75,7 @@ class Net {
             for (int t = 0; t < n; ++t) {
                 const int i = h * v + x[t];
                 const double k = kexp[i], q = qexp[i];
-                const double *p = &projected[i * out];
+                const double *p = &projected[static_cast<std::size_t>(i) * out];
                 if (add || t == n - 1) {
                     double *row = &z[add ? t * out : 0];
                     const double inv = 1.0 / (norm + k * q);
@@ -103,7 +103,7 @@ class Net {
                     mass[s] = scale * kexp[i] * (s == t ? qexp[i] : 1.0);
                     scale *= decay[h];
                     norm += mass[s];
-                    dot[s] = std::inner_product(row, row + out, &projected[i * out], 0.0);
+                    dot[s] = std::inner_product(row, row + out, &projected[static_cast<std::size_t>(i) * out], 0.0);
                     mean += mass[s] * dot[s];
                 }
                 mean /= norm;
@@ -126,7 +126,7 @@ class Net {
         for (int t = 0; t < n; ++t) {
             const int last = groups - 1, count = t - last + 1;
             if (count > 0) {
-                const double *old = &w[(v * last + x[t - last]) * width];
+                const double *old = &w[static_cast<std::size_t>(v * last + x[t - last]) * width];
                 for (int j = 0; j < width; ++j) history[j] += old[j];
             }
             if (!add && t != n - 1) continue;
@@ -135,7 +135,7 @@ class Net {
             for (int j = 0; j < width; ++j)
                 a[j] = (j < nb ? w[bias + j] : 0.0) + history[j] / std::max(1, count);
             for (int lag = 0; lag < last && lag <= t; ++lag) {
-                const double *p = &w[(v * lag + x[t - lag]) * width];
+                const double *p = &w[static_cast<std::size_t>(v * lag + x[t - lag]) * width];
                 for (int j = 0; j < width; ++j) a[j] += p[j];
             }
             for (int j = 0; j < width; ++j) {
@@ -164,7 +164,7 @@ class Net {
             }
             for (int lag = 0; lag <= t; ++lag) {
                 const int slot = std::min(lag, groups - 1);
-                double *p = &g[(slot * v + x[t - lag]) * width];
+                double *p = &g[static_cast<std::size_t>(slot * v + x[t - lag]) * width];
                 const double a0 = slot == groups - 1 ? 1.0 / (t - slot + 1) : 1.0;
                 for (int j = 0; j < width; ++j) p[j] += a0 * da[j];
             }
@@ -179,13 +179,13 @@ class Net {
         for (int i : x)
             if (i < 0 || i >= v) throw std::out_of_range("token");
         const int rows = add ? static_cast<int>(x.size()) : 1;
-        Vec z(rows * out);
+        Vec z(static_cast<std::size_t>(rows) * out);
         for (int t = 0; t < rows; ++t)
             for (int o = 0; o < bias_count(); ++o)
                 z[t * out + o] = w[bias_offset() + o];
         if (att) attend(x, z);
         else {
-            a.resize(width * rows);
+            a.resize(static_cast<std::size_t>(width) * rows);
             mlp(x, z, a);
         }
         return z;
@@ -207,7 +207,7 @@ class Net {
             if ((m + 1) * c != out) throw std::invalid_argument("target size");
             for (int j = 0; j <= m; ++j) {
                 if (y[j] < 0 || y[j] >= c) throw std::invalid_argument("class");
-                normalise(&z[j * c], c);
+                normalise(&z[static_cast<std::size_t>(j) * c], c);
                 double& p = z[j * c + y[j]];
                 loss -= std::log(p);
                 p -= 1.0;
@@ -218,13 +218,13 @@ class Net {
             for (int j = 0; j < m; ++j)
                 if (y[j] < 0 || y[j] >= 10) throw std::invalid_argument("digit");
             const int stride = m + 1;
-            Vec alpha((n + 1) * stride), beta(stride);
+            Vec alpha(static_cast<std::size_t>(n + 1) * stride), beta(stride);
             alpha[0] = 1.0;
             for (int t = 0; t < n; ++t) {
-                double *p = &z[t * out];
+                double *p = &z[static_cast<std::size_t>(t) * out];
                 normalise(p, 11);
                 if (t < n - 1) p[11] = p[12] = 0.0;
-                double *a = &alpha[t * stride];
+                double *a = &alpha[static_cast<std::size_t>(t) * stride];
                 for (int j = 0; j <= m; ++j)
                     a[stride + j] = a[j] * p[10] + (j ? a[j - 1] * p[y[j - 1]] : 0.0);
             }
@@ -232,7 +232,7 @@ class Net {
             if (!(total > 0)) throw std::runtime_error("alignment underflow");
             beta[m] = 1.0;
             for (int t = n - 1; t >= 0; --t) {
-                double *p = &z[t * out];
+                double *p = &z[static_cast<std::size_t>(t) * out];
                 double posterior[11]{};
                 for (int j = 0; j <= m; ++j) {
                     const double blank = p[10] * beta[j];
@@ -301,7 +301,7 @@ public:
         if (att) {
             self = groups * v;
             values = 2 * self;
-            projected.resize(self * out);
+            projected.resize(static_cast<std::size_t>(self) * out);
             dg.resize(projected.size());
             kexp.resize(self);
             qexp.resize(self);

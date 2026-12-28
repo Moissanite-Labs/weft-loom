@@ -7,7 +7,7 @@ struct Soft {
     const Machine& m;
     Real p,trans;
     Soft(const Machine& model,const Weights& w):m(model),p(softmax(m,scores(m,w),1.)),
-                                               trans(m.v*m.n*m.n) {
+                                               trans(static_cast<std::size_t>(m.v)*m.n*m.n) {
         for(int u=0;u<m.v;++u) for(int s=0;s<m.n;++s)
             for(int a=0;a<m.k;++a)
                 trans[(u*m.n+s)*m.n+m.to[a][s]]+=p[u*m.k+a];
@@ -30,7 +30,7 @@ struct Soft {
                 }
                 std::fill(b.begin(),b.end(),0.);
                 for(int i=0;i<n;++i) if(a[i]!=0) {
-                    const double* q=&trans[(u*n+i)*n];
+                    const double* q=&trans[static_cast<std::size_t>(u*n+i)*n];
                     for(int j=0;j<n;++j) b[j]+=a[i]*q[j];
                 }
                 a.swap(b);

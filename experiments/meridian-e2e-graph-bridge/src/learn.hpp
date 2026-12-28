@@ -3,7 +3,7 @@
 namespace meridian {
 struct Weights {
     Real embedding,head;
-    explicit Weights(const Machine& m): embedding(m.v*m.k*m.d),head(m.d) {}
+    explicit Weights(const Machine& m): embedding(static_cast<std::size_t>(m.v)*m.k*m.d),head(m.d) {}
     Weights(const Machine& m,int seed): Weights(m) {
         std::mt19937 g(seed*71+5021+m.t);
         std::student_t_distribution<double> noise(1.5);
@@ -18,7 +18,7 @@ struct Weights {
 };
 inline double clip(double x) { return std::clamp(x,-1.,1.); }
 inline Real scores(const Machine& m,const Weights& w) {
-    Real z(m.v*m.k);
+    Real z(static_cast<std::size_t>(m.v)*m.k);
     for (int i=0;i<m.v*m.k;++i)
         for(int j=0;j<m.d;++j) z[i]+=clip(w.embedding[i*m.d+j])*w.head[j];
     return z;
@@ -26,7 +26,7 @@ inline Real scores(const Machine& m,const Weights& w) {
 inline Word decode(const Machine& m,const Real& z) {
     Word route(m.v);
     for(int u=0;u<m.v;++u) {
-        auto start=z.begin()+u*m.k;
+        auto start=z.begin()+static_cast<std::size_t>(u)*m.k;
         route[u]=int(std::max_element(start,start+m.k)-start);
     }
     return route;
@@ -63,12 +63,12 @@ inline double likelihood(const Machine& m,const Word& x,const Word& y,
     const int n=m.t==Decimal ? 2*int(y.size()) : m.n, len=int(x.size());
     double loss=0;
     for(int r=0;r<m.rows;++r) {
-        Real alpha((len+1)*n),beta(n),prev(n);
+        Real alpha(static_cast<std::size_t>(len+1)*n),beta(n),prev(n);
         alpha[r]=1;
         for(int i=0;i<len;++i) {
-            const double* prob=&p[x[i]*m.k];
-            const double* from=&alpha[i*n];
-            double* dest=&alpha[(i+1)*n];
+            const double* prob=&p[static_cast<std::size_t>(x[i])*m.k];
+            const double* from=&alpha[static_cast<std::size_t>(i)*n];
+            double* dest=&alpha[static_cast<std::size_t>(i+1)*n];
             arcs(m,y,[&](int s,int q,int a){ dest[q]+=prob[a]*from[s]; });
         }
         int goal=m.t==Decimal ? n-2+y.back() : m.target(y,r);
@@ -77,9 +77,9 @@ inline double likelihood(const Machine& m,const Word& x,const Word& y,
         loss-=std::log(l)/m.rows;
         beta[goal]=-1/(l*m.rows);
         for(int i=len-1;i>=0;--i) {
-            const double* prob=&p[x[i]*m.k];
-            double* grad=&dp[x[i]*m.k];
-            const double* from=&alpha[i*n];
+            const double* prob=&p[static_cast<std::size_t>(x[i])*m.k];
+            double* grad=&dp[static_cast<std::size_t>(x[i])*m.k];
+            const double* from=&alpha[static_cast<std::size_t>(i)*n];
             std::fill(prev.begin(),prev.end(),0);
             arcs(m,y,[&](int s,int q,int a) {
                 grad[a]+=beta[q]*from[s];
