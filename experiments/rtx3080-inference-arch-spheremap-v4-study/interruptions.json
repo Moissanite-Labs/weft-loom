@@ -1,0 +1,22 @@
+[
+  {
+    "trace": "admission1",
+    "stage": "Meridian train, seed 42",
+    "failure": "PyTorch rejects BCE inside CUDA autocast",
+    "change": "Disable autocast for the binary loss"
+  },
+  {
+    "trace": "admission2",
+    "stage": "Meridian cached decode, seed 42",
+    "failure": "Prefix products autocast to BF16 reached FP32 action update",
+    "change": "Keep both prefix and final action product in FP32"
+  },
+  {
+    "trace": "admission3",
+    "stage": "Age expansion, seed 42, update index 192",
+    "failure": "Concatenated matrix expansion exceeded BF16 loss-shock tolerance",
+    "shock_fp32": -2.384185791015625e-7,
+    "shock_bf16": 0.00039458274841308594,
+    "change": "Preserve original GEMM shape, add independent newborn projection and normalize halves separately"
+  }
+]
