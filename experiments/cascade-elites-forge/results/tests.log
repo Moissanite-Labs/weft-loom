@@ -1,0 +1,31 @@
+Native address and undefined behaviour checks passed.
+test_every_orientation_on_all_matrix_units (test_circuit.MatrixCircuitTests.test_every_orientation_on_all_matrix_units) ... ok
+test_exact_minimum_in_separable_family (test_circuit.MatrixCircuitTests.test_exact_minimum_in_separable_family) ... ok
+test_forged_wire_lists (test_circuit.MatrixCircuitTests.test_forged_wire_lists) ... ok
+test_inflated_score_fails_certificate_binding (test_circuit.MatrixCircuitTests.test_inflated_score_fails_certificate_binding) ... ok
+test_malformed_schedules (test_circuit.MatrixCircuitTests.test_malformed_schedules) ... ok
+test_oracle_separates_probe_failure_from_symbolic_failure (test_circuit.MatrixCircuitTests.test_oracle_separates_probe_failure_from_symbolic_failure) ... ok
+test_structural_diagnostic_steers_same_random_move (test_circuit.MatrixCircuitTests.test_structural_diagnostic_steers_same_random_move) ... ok
+test_cell_ties_and_tradeoffs (test_engine.EngineTests.test_cell_ties_and_tradeoffs) ... ok
+test_checkpoint_resume_tampering_and_domain_drift (test_engine.EngineTests.test_checkpoint_resume_tampering_and_domain_drift) ... ok
+test_every_cut_and_all_pass (test_engine.EngineTests.test_every_cut_and_all_pass) ... ok
+test_fail_closed_on_nonexact_or_missing_verdict (test_engine.EngineTests.test_fail_closed_on_nonexact_or_missing_verdict) ... ok
+test_matched_null (test_engine.EngineTests.test_matched_null) ... ok
+test_mock_command (test_engine.EngineTests.test_mock_command) ... ok
+test_monotone_fuzz (test_engine.EngineTests.test_monotone_fuzz) ... ok
+test_no_partial_ambiguous_or_stale_edit (test_engine.EngineTests.test_no_partial_ambiguous_or_stale_edit) ... ok
+test_obstructions_are_delivered (test_engine.EngineTests.test_obstructions_are_delivered) ... ok
+test_process_timeout_and_crash (test_engine.EngineTests.test_process_timeout_and_crash) ... ok
+test_frozen_witness (test_lean.LeanBinding.test_frozen_witness) ... ok
+test_cascade_and_eager_agree (test_quant.QuantTests.test_cascade_and_eager_agree) ... ok
+test_cpp_centroid_follows_feedback (test_quant.QuantTests.test_cpp_centroid_follows_feedback) ... ok
+test_independent_exhaustive_decoder (test_quant.QuantTests.test_independent_exhaustive_decoder) ... ok
+test_invalid_and_tampered_tables (test_quant.QuantTests.test_invalid_and_tampered_tables) ... ok
+test_no_test_data_in_search (test_quant.QuantTests.test_no_test_data_in_search) ... ok
+test_resume_after_migration (test_quant.QuantTests.test_resume_after_migration) ... ok
+test_reward_hacking_is_quarantined (test_quant.QuantTests.test_reward_hacking_is_quarantined) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.327s
+
+OK

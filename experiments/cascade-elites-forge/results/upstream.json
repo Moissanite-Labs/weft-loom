@@ -1,0 +1,602 @@
+{
+  "repository": "https://github.com/algorithmicsuperintelligence/openevolve",
+  "queried_utc": "2026-12-27T23:55:34Z",
+  "scope": "Shallow branch snapshots and open pull request heads. Counts include draft proposals and count each pull separately. Package refers to openevolve/. No upstream code executed.",
+  "branches": [
+    {
+      "revision": "05ad099570c45167d35fd9f19bf04516e081a9df",
+      "paths": 170,
+      "scan": {
+        "bytes": 2482496,
+        "text_files": 163,
+        "parsed_py_files": 79,
+        "binary_files": 7,
+        "package_py_files": 22,
+        "package_functions": 162
+      },
+      "tree_counts": {
+        ".github": 5,
+        ".": 23,
+        "configs": 4,
+        "examples": 91,
+        "openevolve": 22,
+        "scripts": 12,
+        "tests": 13
+      },
+      "example_definitions": {
+        "evaluate_stage1": 5,
+        "evaluate_stage2": 4
+      },
+      "name": "claude/issue-150-20250716-1049",
+      "tip_changed_paths": [
+        "direct_test.py",
+        "direct_unittest.py",
+        "manual_test.py",
+        "openevolve/database.py",
+        "run_test.py",
+        "simple_test.py",
+        "test_execution.py",
+        "test_runner.py",
+        "test_verification.py",
+        "unittest_runner.py",
+        "verify_fixes.py"
+      ]
+    },
+    {
+      "revision": "e289fc8a1e640f922fabd5eb58dfa2fce76ebeb1",
+      "paths": 685,
+      "scan": {
+        "bytes": 9544909,
+        "text_files": 673,
+        "binary_files": 12,
+        "parsed_py_files": 393,
+        "package_py_files": 49,
+        "package_functions": 444
+      },
+      "tree_counts": {
+        ".github": 11,
+        ".": 17,
+        "configs": 5,
+        "docs": 7,
+        "examples": 373,
+        "openevolve": 64,
+        "scripts": 17,
+        "tests": 191
+      },
+      "example_definitions": {
+        "evaluate_stage1": 17,
+        "evaluate_stage2": 16,
+        "evaluate_stage3": 1,
+        "evaluate_holdout": 1
+      },
+      "name": "main"
+    },
+    {
+      "revision": "1b3968a6a8bb5a3f3d32c4440a315804dba8c872",
+      "paths": 465,
+      "scan": {
+        "bytes": 7585046,
+        "text_files": 454,
+        "parsed_py_files": 214,
+        "binary_files": 11,
+        "package_py_files": 28,
+        "package_functions": 226
+      },
+      "tree_counts": {
+        ".github": 4,
+        ".": 15,
+        "configs": 5,
+        "examples": 329,
+        "openevolve": 42,
+        "scripts": 16,
+        "tests": 54
+      },
+      "example_definitions": {
+        "evaluate_stage1": 14,
+        "evaluate_stage2": 13
+      },
+      "name": "revert-466-fix-OpenEvolve-arquitecture-wrong-arrow-naming",
+      "tip_changed_paths": [
+        "openevolve-architecture.png"
+      ]
+    }
+  ],
+  "open_pulls": [
+    {
+      "number": 720,
+      "head": "6cb6502964bda064712730355cc613c21b29982c",
+      "draft": false,
+      "topic": "trace continuity on resume",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 719,
+      "head": "c6a8cba661d720b2505b573974d803b2b3f4e353",
+      "draft": false,
+      "topic": "event loop pool reuse",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 718,
+      "head": "cc0625155f8aafe72a92f6861cb139fc3e70f21f",
+      "draft": false,
+      "topic": "manual deadlines",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 716,
+      "head": "c5a2c4020439446737d272ec06f65b7b3dc08ec0",
+      "draft": true,
+      "topic": "file artifact names",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 709,
+      "head": "e992171f9656e9f02e2963966599b9ad38f9e352",
+      "draft": false,
+      "topic": "migrant feedback",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 693,
+      "head": "f2bf05f885601501adabc2402ffbe474627d349b",
+      "draft": false,
+      "topic": "response retries",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 687,
+      "head": "4407653c2136a2e6dbec92793425f2f6c2ec2f5f",
+      "draft": false,
+      "topic": "failure ordering",
+      "files_in_patch": 3,
+      "package_files": 1
+    },
+    {
+      "number": 675,
+      "head": "dc63405919ce0030ebd8627800d144caf6295509",
+      "draft": false,
+      "topic": "finite feature statistics",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 672,
+      "head": "6b4e0931ba8e271c60064741dc571b0883040be9",
+      "draft": false,
+      "topic": "edit distance diversity",
+      "files_in_patch": 7,
+      "package_files": 2
+    },
+    {
+      "number": 671,
+      "head": "fbeb8b100b5371692dbd9bca1879934fca58fae9",
+      "draft": false,
+      "topic": "issue workflow",
+      "files_in_patch": 1,
+      "package_files": 0
+    },
+    {
+      "number": 670,
+      "head": "e8a468e43bd89da2fe831f8a18d5181cf94cf082",
+      "draft": false,
+      "topic": "issue workflow",
+      "files_in_patch": 1,
+      "package_files": 0
+    },
+    {
+      "number": 664,
+      "head": "d989663649a67d9a1c1aabc51b3f0a8ebbd44521",
+      "draft": false,
+      "topic": "configuration groups",
+      "files_in_patch": 5,
+      "package_files": 2
+    },
+    {
+      "number": 641,
+      "head": "d83f831e059ff9085bfb6945ffe44bf48a0139cb",
+      "draft": false,
+      "topic": "regression data split",
+      "files_in_patch": 3,
+      "package_files": 0
+    },
+    {
+      "number": 640,
+      "head": "52898a7b85b4e20eacd683d28c67bad8b98ba88d",
+      "draft": false,
+      "topic": "local deployment example",
+      "files_in_patch": 2,
+      "package_files": 0
+    },
+    {
+      "number": 637,
+      "head": "2849f6a97cedf7a6ebbb58c91efb7ef9430be885",
+      "draft": false,
+      "topic": "example configuration",
+      "files_in_patch": 2,
+      "package_files": 0
+    },
+    {
+      "number": 612,
+      "head": "116a153278cef3acea8263cda478de7c3ebf8aef",
+      "draft": false,
+      "topic": "provider adapter",
+      "files_in_patch": 5,
+      "package_files": 3
+    },
+    {
+      "number": 595,
+      "head": "29b8213331351769a5e857c55db96d1266b2bf38",
+      "draft": false,
+      "topic": "result ownership",
+      "files_in_patch": 3,
+      "package_files": 1
+    },
+    {
+      "number": 587,
+      "head": "302cef2d3fc84dcb6b86e419deb7bf65af987ff0",
+      "draft": false,
+      "topic": "final iteration cursor",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 586,
+      "head": "f980855aeaf43c2b565ef42250d139c1d05598ed",
+      "draft": false,
+      "topic": "transactional checkpoints",
+      "files_in_patch": 11,
+      "package_files": 4
+    },
+    {
+      "number": 585,
+      "head": "b576addcbafa4bb49ea0cec6163f4272e93ef06d",
+      "draft": false,
+      "topic": "trace string round trip",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 584,
+      "head": "bcba72faad46507b5653befc5bed1084bab35e00",
+      "draft": false,
+      "topic": "evaluator trust documentation",
+      "files_in_patch": 1,
+      "package_files": 1
+    },
+    {
+      "number": 558,
+      "head": "6bd2fa998260d6779f84684fab0fd2355e323718",
+      "draft": false,
+      "topic": "provider integration",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 557,
+      "head": "448daedb7755ca83cd5a7ef9202897675361c416",
+      "draft": false,
+      "topic": "manual settings",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 515,
+      "head": "f759402d3ec41be68ddfeca1b14377aac4c3c839",
+      "draft": true,
+      "topic": "default request budget",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 495,
+      "head": "40244ba2d0b124334d1e71d00d0958407742d947",
+      "draft": false,
+      "topic": "provider selection",
+      "files_in_patch": 26,
+      "package_files": 8
+    },
+    {
+      "number": 480,
+      "head": "2e6345ec03b47e5e3adaecdbde4e7e94d56a348e",
+      "draft": true,
+      "topic": "history and measured identities",
+      "files_in_patch": 28,
+      "package_files": 13
+    },
+    {
+      "number": 476,
+      "head": "8dc977eedc873c88e5cf1d164a31af684055680e",
+      "draft": false,
+      "topic": "redacted input manifest",
+      "files_in_patch": 3,
+      "package_files": 2
+    },
+    {
+      "number": 459,
+      "head": "fdd70ec0557a1745215e31e6299862cfa22b3d84",
+      "draft": false,
+      "topic": "early novelty screening",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 458,
+      "head": "e4fa74799e3b8001c8a9b0f3688d307a961e1a4c",
+      "draft": false,
+      "topic": "vector score ordering",
+      "files_in_patch": 21,
+      "package_files": 7
+    },
+    {
+      "number": 456,
+      "head": "6a9bd051327ade1b0262968dd2dd581f61198960",
+      "draft": false,
+      "topic": "island inspirations",
+      "files_in_patch": 1,
+      "package_files": 1
+    },
+    {
+      "number": 455,
+      "head": "a91e49f47e474d9f9a09d759fd0a2b7541a27829",
+      "draft": false,
+      "topic": "stream mode",
+      "files_in_patch": 1,
+      "package_files": 1
+    },
+    {
+      "number": 451,
+      "head": "b7c0fbec71a090f66bf7fddbad86abac7115aef8",
+      "draft": false,
+      "topic": "example configuration",
+      "files_in_patch": 1,
+      "package_files": 0
+    },
+    {
+      "number": 448,
+      "head": "c7b1dd93cd94680996ec85ef62680aa44e616a88",
+      "draft": false,
+      "topic": "provider options",
+      "files_in_patch": 4,
+      "package_files": 2
+    },
+    {
+      "number": 446,
+      "head": "44bc69085d1dfca8c51c1a4b112bd7c7126738de",
+      "draft": false,
+      "topic": "timeout score handling",
+      "files_in_patch": 5,
+      "package_files": 3
+    },
+    {
+      "number": 443,
+      "head": "86c91a3a62bb7088e62aae9471ac9f630b30e019",
+      "draft": false,
+      "topic": "evaluator repair loop",
+      "files_in_patch": 15,
+      "package_files": 10
+    },
+    {
+      "number": 440,
+      "head": "91fdadd7ad9e3f0a11d043482921086b803e36f2",
+      "draft": false,
+      "topic": "dynamic configuration",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 438,
+      "head": "679f5cc8685feff2b5c27e37d612589bfaa5fc92",
+      "draft": false,
+      "topic": "examples",
+      "files_in_patch": 5,
+      "package_files": 0
+    },
+    {
+      "number": 433,
+      "head": "cf0046c0e1d426248ed09094aabad06698e98c07",
+      "draft": false,
+      "topic": "instructions",
+      "files_in_patch": 1,
+      "package_files": 0
+    },
+    {
+      "number": 431,
+      "head": "6eb0c060efe2ba866f68fbc656acff5a9fd96e4d",
+      "draft": false,
+      "topic": "empty change summary",
+      "files_in_patch": 1,
+      "package_files": 1
+    },
+    {
+      "number": 430,
+      "head": "8ce71c14e300603dbb348c96c39ef132e1615579",
+      "draft": false,
+      "topic": "worker recovery",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 429,
+      "head": "b188af22fae8aa9cd869e3ffddd8c44772bdafc1",
+      "draft": false,
+      "topic": "embedding endpoints",
+      "files_in_patch": 3,
+      "package_files": 3
+    },
+    {
+      "number": 424,
+      "head": "c2d143b419c1261ab47c413a56b07bacb73a97d1",
+      "draft": false,
+      "topic": "iterated games example",
+      "files_in_patch": 12,
+      "package_files": 0
+    },
+    {
+      "number": 421,
+      "head": "4dabfcce38ff6b0d5caf72bdde6aa047e69fb9ed",
+      "draft": false,
+      "topic": "local checks",
+      "files_in_patch": 2,
+      "package_files": 0
+    },
+    {
+      "number": 420,
+      "head": "3bdb0712a96cae93e7a8c5b0a171c5f85cb9de4c",
+      "draft": false,
+      "topic": "provider fallback",
+      "files_in_patch": 3,
+      "package_files": 2
+    },
+    {
+      "number": 419,
+      "head": "4f06f62ef43b2bd2c5007375b228e2e866a4f052",
+      "draft": false,
+      "topic": "pending work cancellation",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 418,
+      "head": "d5fa3501098ac6ff5f544bed65054a2b2204a86f",
+      "draft": false,
+      "topic": "stuck result requeue",
+      "files_in_patch": 3,
+      "package_files": 2
+    },
+    {
+      "number": 416,
+      "head": "eae9d9f78f991d78f3a7ee54ad780b03310d6150",
+      "draft": false,
+      "topic": "distance based archive variants",
+      "files_in_patch": 5,
+      "package_files": 3
+    },
+    {
+      "number": 403,
+      "head": "39fd7b6bb128a9256346c1ff7fe23e1e914206d9",
+      "draft": false,
+      "topic": "generator tracking",
+      "files_in_patch": 6,
+      "package_files": 4
+    },
+    {
+      "number": 396,
+      "head": "e7ea9524030f0cfce63ab9b308ca67701180c0cb",
+      "draft": false,
+      "topic": "graph colouring example",
+      "files_in_patch": 39,
+      "package_files": 0
+    },
+    {
+      "number": 394,
+      "head": "90dc9c065a61424cf4ba9eca07c4d90800f0f05d",
+      "draft": false,
+      "topic": "visualiser retry behaviour",
+      "files_in_patch": 1,
+      "package_files": 0
+    },
+    {
+      "number": 393,
+      "head": "62a4a99dc6cf129398beb55a388d5b2fc729c9cf",
+      "draft": false,
+      "topic": "prompt evolution",
+      "files_in_patch": 7,
+      "package_files": 5
+    },
+    {
+      "number": 371,
+      "head": "40df76a9af13542ae364c12f12067500f750b47d",
+      "draft": false,
+      "topic": "visualiser ancestry",
+      "files_in_patch": 4,
+      "package_files": 0
+    },
+    {
+      "number": 369,
+      "head": "c4a72e473786608a791959d62d7cecd319efee8b",
+      "draft": false,
+      "topic": "provider options",
+      "files_in_patch": 8,
+      "package_files": 7
+    },
+    {
+      "number": 333,
+      "head": "79f8579bc4b543d3c0643e19272ebd1955d62017",
+      "draft": false,
+      "topic": "documentation",
+      "files_in_patch": 1,
+      "package_files": 0
+    },
+    {
+      "number": 301,
+      "head": "8daac8245074a64997643a8485b9e97facdfe2e7",
+      "draft": false,
+      "topic": "encoding and routing example",
+      "files_in_patch": 89,
+      "package_files": 7
+    },
+    {
+      "number": 198,
+      "head": "c082b15151851cfe3274d1cb782a315505012535",
+      "draft": false,
+      "topic": "failure scores",
+      "files_in_patch": 1,
+      "package_files": 1
+    },
+    {
+      "number": 164,
+      "head": "2527a834d1e6ab4b95e07e12d428fd94cc307f3e",
+      "draft": false,
+      "topic": "temperature handling",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 126,
+      "head": "176849fff8f97a9e5410c6dc67be83810958ec9a",
+      "draft": true,
+      "topic": "multiple seeds",
+      "files_in_patch": 5,
+      "package_files": 2
+    },
+    {
+      "number": 99,
+      "head": "831df4297c98fbf488a449fdefb7ef898f24a0b9",
+      "draft": false,
+      "topic": "trading example",
+      "files_in_patch": 5,
+      "package_files": 1
+    },
+    {
+      "number": 80,
+      "head": "b717b085be896929e7892ba6f8bbd225e9b6352b",
+      "draft": false,
+      "topic": "stale parent handling",
+      "files_in_patch": 2,
+      "package_files": 1
+    },
+    {
+      "number": 39,
+      "head": "adf8be50abe95cffb6e06b35b5e14dd6f6ee10ca",
+      "draft": false,
+      "topic": "documentation",
+      "files_in_patch": 1,
+      "package_files": 0
+    },
+    {
+      "number": 38,
+      "head": "d492df20495a92347a66b6a8eaa903823df89676",
+      "draft": false,
+      "topic": "provider adapter",
+      "files_in_patch": 6,
+      "package_files": 4
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+ℹ [3/5] Built CascadeProofs (1.2s)
+info: CascadeProofs.lean:344:0: 'CascadeProofs.coversRefl' does not depend on any axioms
+info: CascadeProofs.lean:345:0: 'CascadeProofs.coversTrans' does not depend on any axioms
+info: CascadeProofs.lean:346:0: 'CascadeProofs.retainSpec' does not depend on any axioms
+info: CascadeProofs.lean:347:0: 'CascadeProofs.newCovered' does not depend on any axioms
+info: CascadeProofs.lean:348:0: 'CascadeProofs.oldCovered' does not depend on any axioms
+info: CascadeProofs.lean:349:0: 'CascadeProofs.frontOrigin' does not depend on any axioms
+info: CascadeProofs.lean:350:0: 'CascadeProofs.frontAntichain' does not depend on any axioms
+info: CascadeProofs.lean:351:0: 'CascadeProofs.growthRefl' does not depend on any axioms
+info: CascadeProofs.lean:352:0: 'CascadeProofs.growthTrans' does not depend on any axioms
+info: CascadeProofs.lean:353:0: 'CascadeProofs.insertCovers' does not depend on any axioms
+info: CascadeProofs.lean:354:0: 'CascadeProofs.insertMonotone' does not depend on any axioms
+info: CascadeProofs.lean:355:0: 'CascadeProofs.migrationMonotone' does not depend on any axioms
+info: CascadeProofs.lean:356:0: 'CascadeProofs.migrationCovers' does not depend on any axioms
+info: CascadeProofs.lean:357:0: 'CascadeProofs.guardSpec' does not depend on any axioms
+info: CascadeProofs.lean:358:0: 'CascadeProofs.cascadeSound' does not depend on any axioms
+info: CascadeProofs.lean:359:0: 'CascadeProofs.earlyRejection' does not depend on any axioms
+info: CascadeProofs.lean:360:0: 'CascadeProofs.anyStagePreserves' does not depend on any axioms
+info: CascadeProofs.lean:361:0: 'CascadeProofs.finiteCounterexample' does not depend on any axioms
+info: CascadeProofs.lean:417:0: 'QuantWitness.checkedScreen' does not depend on any axioms
+Build completed successfully (5 jobs).
+replaying CascadeProofs with --fresh

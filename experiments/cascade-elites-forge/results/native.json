@@ -1,0 +1,18 @@
+[
+  {
+    "bits": 3,
+    "coordinates": 262144,
+    "digest": "a77fcc468c99b70c0cef00d52813a95f587a33848b97fb2ed4d58e1f5513c57b",
+    "python_ns": 290084254,
+    "cpp_ns": 4064525,
+    "ratio": 71.37
+  },
+  {
+    "bits": 4,
+    "coordinates": 262144,
+    "digest": "f88eae6959d4d54eaae108b05ae05f320f0e0f1304799b7aed9a7eb406dad460",
+    "python_ns": 296783485,
+    "cpp_ns": 5770715,
+    "ratio": 51.429
+  }
+]

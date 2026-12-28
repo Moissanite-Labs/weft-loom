@@ -1,0 +1,356 @@
+{
+  "all_primary_passed": true,
+  "matmul": {
+    "chain": {
+      "at_177": 2,
+      "comparison": {
+        "difference": 96,
+        "losses": 0,
+        "one_sided": "1/16777216",
+        "passed": true,
+        "ties": 8,
+        "wins": 24
+      },
+      "failures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_niches": 6,
+      "migrations": 0,
+      "min_niches": 4,
+      "min_per_island": 4,
+      "minimum": 177,
+      "proposals": 32768,
+      "total": 5811
+    },
+    "elites": {
+      "at_177": 17,
+      "failures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_niches": 8,
+      "migrations": 1256,
+      "min_niches": 8,
+      "min_per_island": 7,
+      "minimum": 177,
+      "proposals": 32768,
+      "total": 5715
+    },
+    "passed": true,
+    "random": {
+      "at_177": 4,
+      "comparison": {
+        "difference": 89,
+        "losses": 3,
+        "one_sided": "73/4194304",
+        "passed": true,
+        "ties": 7,
+        "wins": 22
+      },
+      "failures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_niches": 8,
+      "migrations": 0,
+      "min_niches": 8,
+      "min_per_island": 8,
+      "minimum": 177,
+      "proposals": 32768,
+      "total": 5804
+    }
+  },
+  "q3": {
+    "chain": {
+      "comparison": {
+        "difference": 8620498250,
+        "losses": 4,
+        "one_sided": "1/16384",
+        "passed": true,
+        "ties": 14,
+        "wins": 14
+      },
+      "energy": 2474605298100,
+      "failures": [
+        0,
+        557,
+        1,
+        0
+      ],
+      "max_niches": 16,
+      "migrations": 0,
+      "min_niches": 4,
+      "min_per_island": 4,
+      "minimum": 2147356055,
+      "proposals": 24576,
+      "proxy": 1572864,
+      "saved": 1711104,
+      "total": 80332787665
+    },
+    "elites": {
+      "energy": 2474605298100,
+      "failures": [
+        0,
+        755,
+        52,
+        0
+      ],
+      "max_niches": 43,
+      "migrations": 177,
+      "min_niches": 23,
+      "min_per_island": 11,
+      "minimum": 2096924700,
+      "proposals": 24576,
+      "proxy": 1572864,
+      "saved": 2319360,
+      "total": 71712289415
+    },
+    "passed": true,
+    "random": {
+      "comparison": {
+        "difference": 29858860265,
+        "losses": 0,
+        "one_sided": "1/4294967296",
+        "passed": true,
+        "ties": 0,
+        "wins": 32
+      },
+      "energy": 2474605298100,
+      "failures": [
+        0,
+        9139,
+        622,
+        0
+      ],
+      "max_niches": 27,
+      "migrations": 0,
+      "min_niches": 23,
+      "min_per_island": 23,
+      "minimum": 2834618540,
+      "proposals": 24576,
+      "proxy": 1572864,
+      "saved": 28075008,
+      "total": 101571149680
+    }
+  },
+  "q3_quota": {
+    "chain": {
+      "cap": 77070336,
+      "comparison": {
+        "difference": 8620498250,
+        "losses": 4,
+        "one_sided": "1/16384",
+        "passed": true,
+        "ties": 14,
+        "wins": 14
+      },
+      "failures": [
+        0,
+        1518,
+        1,
+        0
+      ],
+      "max_niches": 16,
+      "migrations": 0,
+      "min_niches": 4,
+      "min_per_island": 4,
+      "minimum": 2147356055,
+      "proposals": 26055,
+      "total": 80332787665,
+      "used": 77045184
+    },
+    "elites": {
+      "cap": 77070336,
+      "failures": [
+        0,
+        793,
+        54,
+        0
+      ],
+      "max_niches": 44,
+      "migrations": 177,
+      "min_niches": 24,
+      "min_per_island": 11,
+      "minimum": 2096924700,
+      "proposals": 25332,
+      "total": 71712289415,
+      "used": 77005056
+    },
+    "passed": true,
+    "random": {
+      "cap": 77070336,
+      "comparison": {
+        "difference": 27637652185,
+        "losses": 0,
+        "one_sided": "1/4294967296",
+        "passed": true,
+        "ties": 0,
+        "wins": 32
+      },
+      "failures": [
+        0,
+        14865,
+        1045,
+        0
+      ],
+      "max_niches": 27,
+      "migrations": 0,
+      "min_niches": 23,
+      "min_per_island": 23,
+      "minimum": 2812321525,
+      "proposals": 39124,
+      "total": 99349941600,
+      "used": 77027584
+    }
+  },
+  "q4": {
+    "chain": {
+      "comparison": {
+        "difference": 1880886345,
+        "losses": 12,
+        "one_sided": "151713/268435456",
+        "passed": true,
+        "ties": 2,
+        "wins": 18
+      },
+      "energy": 2474605298100,
+      "failures": [
+        0,
+        919,
+        204,
+        0
+      ],
+      "max_niches": 14,
+      "migrations": 0,
+      "min_niches": 4,
+      "min_per_island": 4,
+      "minimum": 621227100,
+      "proposals": 24576,
+      "proxy": 1572864,
+      "saved": 2823168,
+      "total": 26540260240
+    },
+    "elites": {
+      "energy": 2474605298100,
+      "failures": [
+        0,
+        2264,
+        306,
+        0
+      ],
+      "max_niches": 32,
+      "migrations": 267,
+      "min_niches": 6,
+      "min_per_island": 2,
+      "minimum": 621227100,
+      "proposals": 24576,
+      "proxy": 1572864,
+      "saved": 6955008,
+      "total": 24659373895
+    },
+    "passed": true,
+    "random": {
+      "comparison": {
+        "difference": 12635441845,
+        "losses": 0,
+        "one_sided": "1/4294967296",
+        "passed": true,
+        "ties": 0,
+        "wins": 32
+      },
+      "energy": 2474605298100,
+      "failures": [
+        0,
+        16878,
+        1859,
+        0
+      ],
+      "max_niches": 36,
+      "migrations": 0,
+      "min_niches": 4,
+      "min_per_island": 4,
+      "minimum": 887730480,
+      "proposals": 24576,
+      "proxy": 1572864,
+      "saved": 51849216,
+      "total": 37294815740
+    }
+  },
+  "q4_quota": {
+    "chain": {
+      "cap": 77070336,
+      "comparison": {
+        "difference": 2203749080,
+        "losses": 12,
+        "one_sided": "423431/1073741824",
+        "passed": true,
+        "ties": 2,
+        "wins": 18
+      },
+      "failures": [
+        0,
+        1387,
+        416,
+        0
+      ],
+      "max_niches": 14,
+      "migrations": 0,
+      "min_niches": 4,
+      "min_per_island": 4,
+      "minimum": 621227100,
+      "proposals": 25911,
+      "total": 26505272365,
+      "used": 76996032
+    },
+    "elites": {
+      "cap": 77070336,
+      "failures": [
+        0,
+        2955,
+        433,
+        0
+      ],
+      "max_niches": 32,
+      "migrations": 277,
+      "min_niches": 10,
+      "min_per_island": 6,
+      "minimum": 621227100,
+      "proposals": 27458,
+      "total": 24301523285,
+      "used": 77030528
+    },
+    "passed": true,
+    "random": {
+      "cap": 77070336,
+      "comparison": {
+        "difference": 10004231705,
+        "losses": 1,
+        "one_sided": "5/536870912",
+        "passed": true,
+        "ties": 0,
+        "wins": 31
+      },
+      "failures": [
+        0,
+        80206,
+        5201,
+        0
+      ],
+      "max_niches": 37,
+      "migrations": 0,
+      "min_niches": 21,
+      "min_per_island": 21,
+      "minimum": 888928885,
+      "proposals": 103125,
+      "total": 34305754990,
+      "used": 77007168
+    }
+  }
+}
