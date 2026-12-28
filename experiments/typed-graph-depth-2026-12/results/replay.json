@@ -1,0 +1,72 @@
+{
+  "replayed": 1248,
+  "core_histories": 2560,
+  "telemetry_windows": 29,
+  "codebooks": 202,
+  "decisions": {
+    "accuracy": "PASS",
+    "auroc": "PASS",
+    "throughput": "PARTIAL",
+    "efficiency": "PARTIAL",
+    "residency": "PASS",
+    "null_gap": "PASS",
+    "rank": "PASS",
+    "alphabet": "KILLED"
+  },
+  "core_run_changes": {
+    "A": {
+      "pred": 0,
+      "choice": 0,
+      "passes": 0,
+      "dispatch": 0
+    },
+    "B": {
+      "pred": 0,
+      "choice": 0,
+      "passes": 0,
+      "dispatch": 0
+    },
+    "D": {
+      "pred": 0,
+      "choice": 0,
+      "passes": 0,
+      "dispatch": 0
+    },
+    "five": {
+      "pred": 0,
+      "choice": 0,
+      "passes": 0,
+      "dispatch": 0
+    },
+    "S1": {
+      "pred": 0,
+      "choice": 0,
+      "passes": 0,
+      "dispatch": 0
+    },
+    "S2": {
+      "pred": 0,
+      "choice": 0,
+      "passes": 0,
+      "dispatch": 0
+    },
+    "S3": {
+      "pred": 0,
+      "choice": 0,
+      "passes": 0,
+      "dispatch": 0
+    },
+    "S4": {
+      "pred": 0,
+      "choice": 0,
+      "passes": 0,
+      "dispatch": 0
+    },
+    "S5": {
+      "pred": 0,
+      "choice": 0,
+      "passes": 0,
+      "dispatch": 0
+    }
+  }
+}

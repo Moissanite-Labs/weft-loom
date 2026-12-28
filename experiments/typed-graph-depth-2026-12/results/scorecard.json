@@ -1,0 +1,2013 @@
+{
+  "mixed": {
+    "A": {
+      "metrics": {
+        "start": 187174.918579676,
+        "end": 187274.671963215,
+        "tokens": 685,
+        "tok_s": 6.866934992058179,
+        "max_sample_gap_ms": 12.228223989950493,
+        "peak_mib": 4280.9375,
+        "allocator_peak_bytes": 3792517120,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.99999132345617,
+        "sample_count": 9975,
+        "max_sample_gap_s": 0.012228223989950493,
+        "nvml_avg_power_w": 79.8143359576365,
+        "energy_j_per_tok": 11.622992798088845,
+        "energy_tok_per_j": 0.0860363606320421,
+        "energy_wh_run": 2.211597240747461,
+        "gpu_temp_c": 77.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "contradiction": {
+        "auroc": 0.5694444444444444,
+        "f1": 0.6666666666666666,
+        "tp": 24,
+        "fp": 24,
+        "fn": 0,
+        "tn": 0
+      },
+      "audit": {
+        "n": 48,
+        "accuracy": 0.5,
+        "neural": 0.5,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "post": {
+        "n": 8,
+        "accuracy": 0.25,
+        "neural": 0.25,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "prose_wall_s": 17.842783028027043,
+      "prose_tokens": 541,
+      "router_ns": 601.9166666666666,
+      "blocks": 0,
+      "accepted": 0,
+      "dispatches": 0,
+      "orders": [
+        {
+          "n": 16,
+          "accuracy": 0.625,
+          "neural": 0.625,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.3125,
+          "neural": 0.3125,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.25,
+          "neural": 0.25,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.3125,
+          "neural": 0.3125,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.1875,
+          "neural": 0.1875,
+          "dispatched": 0,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 64,
+        "accuracy": 0.265625,
+        "neural": 0.265625,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "hard": {
+        "n": 32,
+        "accuracy": 0.28125,
+        "neural": 0.28125,
+        "dispatched": 0,
+        "abstained": 0
+      }
+    },
+    "B": {
+      "metrics": {
+        "start": 186964.035628242,
+        "end": 187063.858354288,
+        "tokens": 685,
+        "tok_s": 6.862164830925978,
+        "max_sample_gap_ms": 10.148264991585165,
+        "peak_mib": 4280.9375,
+        "allocator_peak_bytes": 3792517120,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 100.00001179240577,
+        "sample_count": 9982,
+        "max_sample_gap_s": 0.010148264991585165,
+        "nvml_avg_power_w": 79.7545574413558,
+        "energy_j_per_tok": 11.62236107793898,
+        "energy_tok_per_j": 0.08604103704006866,
+        "energy_wh_run": 2.2114770384411666,
+        "gpu_temp_c": 77.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "contradiction": {
+        "auroc": 0.5694444444444444,
+        "f1": 0.6666666666666666,
+        "tp": 24,
+        "fp": 24,
+        "fn": 0,
+        "tn": 0
+      },
+      "audit": {
+        "n": 48,
+        "accuracy": 0.5,
+        "neural": 0.5,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "post": {
+        "n": 8,
+        "accuracy": 0.25,
+        "neural": 0.25,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "prose_wall_s": 17.639577736961655,
+      "prose_tokens": 541,
+      "router_ns": 561.5833333333334,
+      "blocks": 14,
+      "accepted": 48,
+      "dispatches": 0,
+      "orders": [
+        {
+          "n": 16,
+          "accuracy": 0.625,
+          "neural": 0.625,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.3125,
+          "neural": 0.3125,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.25,
+          "neural": 0.25,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.3125,
+          "neural": 0.3125,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.1875,
+          "neural": 0.1875,
+          "dispatched": 0,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 64,
+        "accuracy": 0.265625,
+        "neural": 0.265625,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "hard": {
+        "n": 32,
+        "accuracy": 0.28125,
+        "neural": 0.28125,
+        "dispatched": 0,
+        "abstained": 0
+      }
+    },
+    "C": {
+      "metrics": {
+        "start": 186852.952382977,
+        "end": 186964.010516927,
+        "tokens": 685,
+        "tok_s": 6.167940839960904,
+        "max_sample_gap_ms": 12.012926017632708,
+        "peak_mib": 4280.9375,
+        "allocator_peak_bytes": 3806084096,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.999952552927,
+        "sample_count": 11106,
+        "max_sample_gap_s": 0.012012926017632708,
+        "nvml_avg_power_w": 79.68556102377379,
+        "energy_j_per_tok": 12.919313445340842,
+        "energy_tok_per_j": 0.0774034939419041,
+        "energy_wh_run": 2.458258252794021,
+        "gpu_temp_c": 79.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "contradiction": {
+        "auroc": 0.6293402777777778,
+        "f1": 0.6666666666666666,
+        "tp": 24,
+        "fp": 24,
+        "fn": 0,
+        "tn": 0
+      },
+      "audit": {
+        "n": 48,
+        "accuracy": 0.5,
+        "neural": 0.5,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "post": {
+        "n": 8,
+        "accuracy": 0.25,
+        "neural": 0.25,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "prose_wall_s": 17.625399748940254,
+      "prose_tokens": 541,
+      "router_ns": 541.4166666666666,
+      "blocks": 14,
+      "accepted": 48,
+      "dispatches": 0,
+      "orders": [
+        {
+          "n": 16,
+          "accuracy": 0.875,
+          "neural": 0.875,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.5,
+          "neural": 0.5,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.3125,
+          "neural": 0.3125,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.125,
+          "neural": 0.125,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.0625,
+          "neural": 0.0625,
+          "dispatched": 0,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 64,
+        "accuracy": 0.25,
+        "neural": 0.25,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "hard": {
+        "n": 32,
+        "accuracy": 0.21875,
+        "neural": 0.21875,
+        "dispatched": 0,
+        "abstained": 0
+      }
+    },
+    "D": {
+      "metrics": {
+        "start": 187063.889131939,
+        "end": 187174.886374107,
+        "tokens": 685,
+        "tok_s": 6.171324499785504,
+        "max_sample_gap_ms": 11.097793001681566,
+        "peak_mib": 4280.9375,
+        "allocator_peak_bytes": 3806084096,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.9999631128901,
+        "sample_count": 11100,
+        "max_sample_gap_s": 0.011097793001681566,
+        "nvml_avg_power_w": 79.71480702224808,
+        "energy_j_per_tok": 12.916968962662509,
+        "energy_tok_per_j": 0.07741754299252224,
+        "energy_wh_run": 2.4578121498399494,
+        "gpu_temp_c": 77.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "contradiction": {
+        "auroc": 1.0,
+        "f1": 1.0,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24
+      },
+      "audit": {
+        "n": 48,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "post": {
+        "n": 8,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "prose_wall_s": 17.61688855700777,
+      "prose_tokens": 541,
+      "router_ns": 2117.25,
+      "blocks": 14,
+      "accepted": 48,
+      "dispatches": 144,
+      "orders": [
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 64,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "hard": {
+        "n": 32,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 0
+      }
+    },
+    "rename": {
+      "metrics": {
+        "start": 187274.698752169,
+        "end": 187385.724965015,
+        "tokens": 685,
+        "tok_s": 6.16971418227347,
+        "max_sample_gap_ms": 10.42382197920233,
+        "peak_mib": 4280.9375,
+        "allocator_peak_bytes": 3806084096,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 100.0000060890072,
+        "sample_count": 11103,
+        "max_sample_gap_s": 0.01042382197920233,
+        "nvml_avg_power_w": 79.73806480443672,
+        "energy_j_per_tok": 12.924110007159868,
+        "energy_tok_per_j": 0.07737476696236777,
+        "energy_wh_run": 2.4591709319179196,
+        "gpu_temp_c": 77.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "contradiction": {
+        "auroc": 1.0,
+        "f1": 1.0,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24
+      },
+      "audit": {
+        "n": 48,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "post": {
+        "n": 8,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "prose_wall_s": 17.61678755597677,
+      "prose_tokens": 541,
+      "router_ns": 3306.6666666666665,
+      "blocks": 14,
+      "accepted": 48,
+      "dispatches": 144,
+      "orders": [
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 64,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "hard": {
+        "n": 32,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 0
+      }
+    },
+    "random": {
+      "metrics": {
+        "start": 187385.765043107,
+        "end": 187495.955457306,
+        "tokens": 685,
+        "tok_s": 6.216511708204934,
+        "max_sample_gap_ms": 10.168208013055846,
+        "peak_mib": 4280.9375,
+        "allocator_peak_bytes": 3806084096,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.99993735527882,
+        "sample_count": 11019,
+        "max_sample_gap_s": 0.010168208013055846,
+        "nvml_avg_power_w": 79.73192253132883,
+        "energy_j_per_tok": 12.8258300271668,
+        "energy_tok_per_j": 0.07796766352601493,
+        "energy_wh_run": 2.440470435724794,
+        "gpu_temp_c": 77.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "contradiction": {
+        "auroc": 1.0,
+        "f1": 0.96,
+        "tp": 24,
+        "fp": 2,
+        "fn": 0,
+        "tn": 22
+      },
+      "audit": {
+        "n": 48,
+        "accuracy": 0.9583333333333334,
+        "neural": 0.9583333333333334,
+        "dispatched": 0.9375,
+        "abstained": 0
+      },
+      "post": {
+        "n": 8,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "prose_wall_s": 17.632803729065927,
+      "prose_tokens": 541,
+      "router_ns": 615.0833333333334,
+      "blocks": 14,
+      "accepted": 48,
+      "dispatches": 144,
+      "orders": [
+        {
+          "n": 16,
+          "accuracy": 0.9375,
+          "neural": 0.9375,
+          "dispatched": 0.9375,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0.9375,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0.875,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 0.875,
+          "neural": 0.875,
+          "dispatched": 0.875,
+          "abstained": 0
+        },
+        {
+          "n": 16,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0.9375,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 64,
+        "accuracy": 0.96875,
+        "neural": 0.96875,
+        "dispatched": 0.90625,
+        "abstained": 0
+      },
+      "hard": {
+        "n": 32,
+        "accuracy": 0.9375,
+        "neural": 0.9375,
+        "dispatched": 0.875,
+        "abstained": 0
+      }
+    },
+    "S1": {
+      "metrics": {
+        "start": 187495.990925984,
+        "end": 187606.917851315,
+        "tokens": 685,
+        "tok_s": 6.175236516796679,
+        "max_sample_gap_ms": 10.719381010858342,
+        "peak_mib": 4280.9375,
+        "allocator_peak_bytes": 3806084096,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.99996494683516,
+        "sample_count": 11093,
+        "max_sample_gap_s": 0.010719381010858342,
+        "nvml_avg_power_w": 79.77649865113163,
+        "energy_j_per_tok": 12.918776217581154,
+        "energy_tok_per_j": 0.07740671276889993,
+        "energy_wh_run": 2.4581560302897474,
+        "gpu_temp_c": 78.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "contradiction": {
+        "auroc": 0.625,
+        "f1": 0.5,
+        "tp": 9,
+        "fp": 3,
+        "fn": 15,
+        "tn": 21
+      },
+      "audit": {
+        "n": 48,
+        "accuracy": 0.625,
+        "neural": 0.625,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "post": {
+        "n": 8,
+        "accuracy": 0,
+        "neural": 0.25,
+        "dispatched": 1,
+        "abstained": 8
+      },
+      "prose_wall_s": 17.617694665997988,
+      "prose_tokens": 541,
+      "router_ns": 3334.25,
+      "blocks": 14,
+      "accepted": 48,
+      "dispatches": 144,
+      "orders": [
+        {
+          "n": 16,
+          "accuracy": 0.0625,
+          "neural": 0.25,
+          "dispatched": 1,
+          "abstained": 8
+        },
+        {
+          "n": 16,
+          "accuracy": 0.0625,
+          "neural": 0.0625,
+          "dispatched": 1,
+          "abstained": 9
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.125,
+          "dispatched": 1,
+          "abstained": 12
+        },
+        {
+          "n": 16,
+          "accuracy": 0.0625,
+          "neural": 0.5,
+          "dispatched": 1,
+          "abstained": 15
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.25,
+          "dispatched": 1,
+          "abstained": 16
+        }
+      ],
+      "multi": {
+        "n": 64,
+        "accuracy": 0.03125,
+        "neural": 0.234375,
+        "dispatched": 1,
+        "abstained": 52
+      },
+      "hard": {
+        "n": 32,
+        "accuracy": 0.03125,
+        "neural": 0.3125,
+        "dispatched": 1,
+        "abstained": 27
+      }
+    },
+    "S2": {
+      "metrics": {
+        "start": 187606.956147039,
+        "end": 187718.040207413,
+        "tokens": 685,
+        "tok_s": 6.166501275643731,
+        "max_sample_gap_ms": 10.181057994486764,
+        "peak_mib": 4280.9375,
+        "allocator_peak_bytes": 3806084096,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 100.00001151525427,
+        "sample_count": 11108,
+        "max_sample_gap_s": 0.010181057994486764,
+        "nvml_avg_power_w": 79.7236617694627,
+        "energy_j_per_tok": 12.92850811275316,
+        "energy_tok_per_j": 0.07734844510122268,
+        "energy_wh_run": 2.460007793676643,
+        "gpu_temp_c": 78.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "contradiction": {
+        "auroc": 0.6666666666666666,
+        "f1": 0.5294117647058824,
+        "tp": 9,
+        "fp": 1,
+        "fn": 15,
+        "tn": 23
+      },
+      "audit": {
+        "n": 48,
+        "accuracy": 0.6666666666666666,
+        "neural": 0.6666666666666666,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "post": {
+        "n": 8,
+        "accuracy": 0,
+        "neural": 0.25,
+        "dispatched": 1,
+        "abstained": 6
+      },
+      "prose_wall_s": 17.632334880996495,
+      "prose_tokens": 541,
+      "router_ns": 3596.4166666666665,
+      "blocks": 14,
+      "accepted": 48,
+      "dispatches": 144,
+      "orders": [
+        {
+          "n": 16,
+          "accuracy": 0.0625,
+          "neural": 0.1875,
+          "dispatched": 1,
+          "abstained": 7
+        },
+        {
+          "n": 16,
+          "accuracy": 0.1875,
+          "neural": 0.25,
+          "dispatched": 1,
+          "abstained": 10
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.125,
+          "dispatched": 1,
+          "abstained": 13
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.5,
+          "dispatched": 1,
+          "abstained": 15
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.25,
+          "dispatched": 1,
+          "abstained": 16
+        }
+      ],
+      "multi": {
+        "n": 64,
+        "accuracy": 0.046875,
+        "neural": 0.28125,
+        "dispatched": 1,
+        "abstained": 54
+      },
+      "hard": {
+        "n": 32,
+        "accuracy": 0,
+        "neural": 0.3125,
+        "dispatched": 1,
+        "abstained": 28
+      }
+    },
+    "S3": {
+      "metrics": {
+        "start": 187718.07355308,
+        "end": 187829.122365316,
+        "tokens": 685,
+        "tok_s": 6.168458592283407,
+        "max_sample_gap_ms": 10.162127000512555,
+        "peak_mib": 4280.9375,
+        "allocator_peak_bytes": 3806084096,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.9999383609799,
+        "sample_count": 11105,
+        "max_sample_gap_s": 0.010162127000512555,
+        "nvml_avg_power_w": 79.71690784700364,
+        "energy_j_per_tok": 12.923310848957883,
+        "energy_tok_per_j": 0.07737955170215832,
+        "energy_wh_run": 2.459018869871153,
+        "gpu_temp_c": 78.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "contradiction": {
+        "auroc": 0.5833333333333334,
+        "f1": 0.4444444444444444,
+        "tp": 8,
+        "fp": 4,
+        "fn": 16,
+        "tn": 20
+      },
+      "audit": {
+        "n": 48,
+        "accuracy": 0.5833333333333334,
+        "neural": 0.5833333333333334,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "post": {
+        "n": 8,
+        "accuracy": 0,
+        "neural": 0.25,
+        "dispatched": 1,
+        "abstained": 7
+      },
+      "prose_wall_s": 17.616426592925563,
+      "prose_tokens": 541,
+      "router_ns": 3467.8333333333335,
+      "blocks": 14,
+      "accepted": 48,
+      "dispatches": 144,
+      "orders": [
+        {
+          "n": 16,
+          "accuracy": 0.0625,
+          "neural": 0.125,
+          "dispatched": 1,
+          "abstained": 7
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.25,
+          "dispatched": 1,
+          "abstained": 11
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.1875,
+          "dispatched": 1,
+          "abstained": 13
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.4375,
+          "dispatched": 1,
+          "abstained": 14
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.25,
+          "dispatched": 1,
+          "abstained": 15
+        }
+      ],
+      "multi": {
+        "n": 64,
+        "accuracy": 0,
+        "neural": 0.28125,
+        "dispatched": 1,
+        "abstained": 53
+      },
+      "hard": {
+        "n": 32,
+        "accuracy": 0,
+        "neural": 0.3125,
+        "dispatched": 1,
+        "abstained": 27
+      }
+    },
+    "S4": {
+      "metrics": {
+        "start": 187829.158451066,
+        "end": 187940.271860457,
+        "tokens": 685,
+        "tok_s": 6.16487248257838,
+        "max_sample_gap_ms": 10.193277994403616,
+        "peak_mib": 4280.9375,
+        "allocator_peak_bytes": 3806084096,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.99998957694753,
+        "sample_count": 11111,
+        "max_sample_gap_s": 0.010193277994403616,
+        "nvml_avg_power_w": 79.7165433200081,
+        "energy_j_per_tok": 12.930769216278689,
+        "energy_tok_per_j": 0.07733491977732375,
+        "energy_wh_run": 2.4604380314308063,
+        "gpu_temp_c": 78.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "contradiction": {
+        "auroc": 0.625,
+        "f1": 0.4375,
+        "tp": 7,
+        "fp": 1,
+        "fn": 17,
+        "tn": 23
+      },
+      "audit": {
+        "n": 48,
+        "accuracy": 0.625,
+        "neural": 0.625,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "post": {
+        "n": 8,
+        "accuracy": 0,
+        "neural": 0.25,
+        "dispatched": 1,
+        "abstained": 8
+      },
+      "prose_wall_s": 17.63505324299331,
+      "prose_tokens": 541,
+      "router_ns": 3727.75,
+      "blocks": 14,
+      "accepted": 48,
+      "dispatches": 144,
+      "orders": [
+        {
+          "n": 16,
+          "accuracy": 0.0625,
+          "neural": 0.0625,
+          "dispatched": 1,
+          "abstained": 5
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.25,
+          "dispatched": 1,
+          "abstained": 11
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.125,
+          "dispatched": 1,
+          "abstained": 14
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.5,
+          "dispatched": 1,
+          "abstained": 16
+        },
+        {
+          "n": 16,
+          "accuracy": 0.0625,
+          "neural": 0.25,
+          "dispatched": 1,
+          "abstained": 14
+        }
+      ],
+      "multi": {
+        "n": 64,
+        "accuracy": 0.015625,
+        "neural": 0.28125,
+        "dispatched": 1,
+        "abstained": 55
+      },
+      "hard": {
+        "n": 32,
+        "accuracy": 0,
+        "neural": 0.3125,
+        "dispatched": 1,
+        "abstained": 30
+      }
+    },
+    "S5": {
+      "metrics": {
+        "start": 187940.307993064,
+        "end": 188051.43291445,
+        "tokens": 685,
+        "tok_s": 6.1642338321259285,
+        "max_sample_gap_ms": 10.432272014440969,
+        "peak_mib": 4280.9375,
+        "allocator_peak_bytes": 3806084096,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 100.00005857441973,
+        "sample_count": 11112,
+        "max_sample_gap_s": 0.010432272014440969,
+        "nvml_avg_power_w": 79.76631515510768,
+        "energy_j_per_tok": 12.940183212939179,
+        "energy_tok_per_j": 0.07727865854326371,
+        "energy_wh_run": 2.4622293057953715,
+        "gpu_temp_c": 77.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "contradiction": {
+        "auroc": 0.6041666666666666,
+        "f1": 0.45714285714285713,
+        "tp": 8,
+        "fp": 3,
+        "fn": 16,
+        "tn": 21
+      },
+      "audit": {
+        "n": 48,
+        "accuracy": 0.6041666666666666,
+        "neural": 0.6041666666666666,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "post": {
+        "n": 8,
+        "accuracy": 0,
+        "neural": 0.25,
+        "dispatched": 1,
+        "abstained": 8
+      },
+      "prose_wall_s": 17.63143247901462,
+      "prose_tokens": 541,
+      "router_ns": 3907.6666666666665,
+      "blocks": 14,
+      "accepted": 48,
+      "dispatches": 144,
+      "orders": [
+        {
+          "n": 16,
+          "accuracy": 0.0625,
+          "neural": 0.125,
+          "dispatched": 1,
+          "abstained": 5
+        },
+        {
+          "n": 16,
+          "accuracy": 0.125,
+          "neural": 0.3125,
+          "dispatched": 1,
+          "abstained": 12
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.0625,
+          "dispatched": 1,
+          "abstained": 12
+        },
+        {
+          "n": 16,
+          "accuracy": 0.0625,
+          "neural": 0.4375,
+          "dispatched": 1,
+          "abstained": 14
+        },
+        {
+          "n": 16,
+          "accuracy": 0,
+          "neural": 0.25,
+          "dispatched": 1,
+          "abstained": 15
+        }
+      ],
+      "multi": {
+        "n": 64,
+        "accuracy": 0.046875,
+        "neural": 0.265625,
+        "dispatched": 1,
+        "abstained": 53
+      },
+      "hard": {
+        "n": 32,
+        "accuracy": 0.03125,
+        "neural": 0.25,
+        "dispatched": 1,
+        "abstained": 26
+      }
+    },
+    "multi_null": {
+      "values": [
+        0.03125,
+        0.046875,
+        0,
+        0.015625,
+        0.046875
+      ],
+      "mean": 0.028125,
+      "sample_sd": 0.020372507516258277
+    },
+    "hard_null": {
+      "values": [
+        0.03125,
+        0,
+        0,
+        0,
+        0.03125
+      ],
+      "mean": 0.0125,
+      "sample_sd": 0.01711632992203644
+    },
+    "prose_changes": {
+      "A": 0,
+      "D": 0
+    }
+  },
+  "core": {
+    "A": {
+      "metrics": {
+        "start": 188119.440130436,
+        "end": 188126.536469301,
+        "tokens": 20480,
+        "repeats": 8,
+        "tok_s": 2885.9952138159183,
+        "max_sample_gap_ms": 10.112085001310334,
+        "peak_mib": 512.9375,
+        "allocator_peak_bytes": 71169536,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.99976572666716,
+        "sample_count": 710,
+        "max_sample_gap_s": 0.010112085001310334,
+        "nvml_avg_power_w": 77.0899828514595,
+        "energy_j_per_tok": 0.02671175006888859,
+        "energy_tok_per_j": 37.43670846803515,
+        "energy_wh_run": 0.1519601781696773,
+        "gpu_temp_c": 74.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "overall": {
+        "n": 2560,
+        "accuracy": 0.806640625,
+        "neural": 0.806640625,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "early": 0,
+      "dispatches": 0,
+      "orders": [
+        {
+          "n": 688,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 649,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 352,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 359,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 512,
+          "accuracy": 0.033203125,
+          "neural": 0.033203125,
+          "dispatched": 0,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 1872,
+        "accuracy": 0.7355769230769231,
+        "neural": 0.7355769230769231,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "hard": {
+        "n": 711,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 0,
+        "abstained": 0
+      }
+    },
+    "B": {
+      "metrics": {
+        "start": 188127.29122546,
+        "end": 188133.235767962,
+        "tokens": 20480,
+        "repeats": 8,
+        "tok_s": 3445.1768143851787,
+        "max_sample_gap_ms": 10.112317017046735,
+        "peak_mib": 512.9375,
+        "allocator_peak_bytes": 71169536,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.99908691089499,
+        "sample_count": 595,
+        "max_sample_gap_s": 0.010112317017046735,
+        "nvml_avg_power_w": 77.14147970630893,
+        "energy_j_per_tok": 0.022391152577193776,
+        "energy_tok_per_j": 44.66049688833514,
+        "energy_wh_run": 0.1273807791058135,
+        "gpu_temp_c": 76.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "overall": {
+        "n": 2560,
+        "accuracy": 0.806640625,
+        "neural": 0.806640625,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "early": 0.522265625,
+      "dispatches": 0,
+      "orders": [
+        {
+          "n": 688,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 649,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 352,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 359,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 512,
+          "accuracy": 0.033203125,
+          "neural": 0.033203125,
+          "dispatched": 0,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 1872,
+        "accuracy": 0.7355769230769231,
+        "neural": 0.7355769230769231,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "hard": {
+        "n": 711,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 0,
+        "abstained": 0
+      }
+    },
+    "D": {
+      "metrics": {
+        "start": 188134.698077256,
+        "end": 188143.229276574,
+        "tokens": 20480,
+        "repeats": 8,
+        "tok_s": 2400.600341943838,
+        "max_sample_gap_ms": 10.084551991894841,
+        "peak_mib": 512.9375,
+        "allocator_peak_bytes": 71497728,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 100.00050117606071,
+        "sample_count": 853,
+        "max_sample_gap_s": 0.010084551991894841,
+        "nvml_avg_power_w": 65.26669334521625,
+        "energy_j_per_tok": 0.02718765477320888,
+        "energy_tok_per_j": 36.78139980596689,
+        "energy_wh_run": 0.15466754715425496,
+        "gpu_temp_c": 77.0,
+        "throttle_mask": 1028,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "overall": {
+        "n": 2560,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 0.73125,
+        "abstained": 0
+      },
+      "early": 0.522265625,
+      "dispatches": 1872,
+      "orders": [
+        {
+          "n": 688,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 649,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        },
+        {
+          "n": 352,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        },
+        {
+          "n": 359,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        },
+        {
+          "n": 512,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 1872,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 0
+      },
+      "hard": {
+        "n": 711,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 0
+      }
+    },
+    "five": {
+      "metrics": {
+        "start": 188144.368907845,
+        "end": 188153.283739171,
+        "tokens": 20480,
+        "repeats": 8,
+        "tok_s": 2297.2952881659576,
+        "max_sample_gap_ms": 10.103256994625553,
+        "peak_mib": 512.9375,
+        "allocator_peak_bytes": 71169536,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 100.00009320238972,
+        "sample_count": 891,
+        "max_sample_gap_s": 0.010103256994625553,
+        "nvml_avg_power_w": 77.53052680230498,
+        "energy_j_per_tok": 0.033748611770409956,
+        "energy_tok_per_j": 29.630848427275993,
+        "energy_wh_run": 0.19199210251610999,
+        "gpu_temp_c": 78.0,
+        "throttle_mask": 4,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "overall": {
+        "n": 2560,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "early": 0,
+      "dispatches": 0,
+      "orders": [
+        {
+          "n": 688,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 649,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 352,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 359,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 512,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 1872,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 0,
+        "abstained": 0
+      },
+      "hard": {
+        "n": 711,
+        "accuracy": 1,
+        "neural": 1,
+        "dispatched": 0,
+        "abstained": 0
+      }
+    },
+    "S1": {
+      "metrics": {
+        "start": 188154.819737662,
+        "end": 188163.406369825,
+        "tokens": 20480,
+        "repeats": 8,
+        "tok_s": 2385.10275172194,
+        "max_sample_gap_ms": 10.139146004803479,
+        "peak_mib": 512.9375,
+        "allocator_peak_bytes": 71497728,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.99940574959463,
+        "sample_count": 859,
+        "max_sample_gap_s": 0.010139146004803479,
+        "nvml_avg_power_w": 65.23518939407242,
+        "energy_j_per_tok": 0.027351102314973834,
+        "energy_tok_per_j": 36.56159771858748,
+        "energy_wh_run": 0.1555973820585178,
+        "gpu_temp_c": 78.0,
+        "throttle_mask": 1100,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "overall": {
+        "n": 2560,
+        "accuracy": 0.37578125,
+        "neural": 1,
+        "dispatched": 0.73125,
+        "abstained": 1203
+      },
+      "early": 0.522265625,
+      "dispatches": 1872,
+      "orders": [
+        {
+          "n": 688,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 649,
+          "accuracy": 0.01694915254237288,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 556
+        },
+        {
+          "n": 352,
+          "accuracy": 0.011363636363636364,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 315
+        },
+        {
+          "n": 359,
+          "accuracy": 0.005571030640668524,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 332
+        },
+        {
+          "n": 512,
+          "accuracy": 0.501953125,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 1872,
+        "accuracy": 0.14636752136752137,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 1203
+      },
+      "hard": {
+        "n": 711,
+        "accuracy": 0.008438818565400843,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 647
+      }
+    },
+    "S2": {
+      "metrics": {
+        "start": 188164.861732243,
+        "end": 188173.278806026,
+        "tokens": 20480,
+        "repeats": 8,
+        "tok_s": 2433.1496346587587,
+        "max_sample_gap_ms": 10.105987021233886,
+        "peak_mib": 512.9375,
+        "allocator_peak_bytes": 71497728,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.9999618431556,
+        "sample_count": 842,
+        "max_sample_gap_s": 0.010105987021233886,
+        "nvml_avg_power_w": 65.88187519708421,
+        "energy_j_per_tok": 0.02707678732891573,
+        "energy_tok_per_j": 36.932003337489164,
+        "energy_wh_run": 0.15403683458227616,
+        "gpu_temp_c": 77.0,
+        "throttle_mask": 1028,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "overall": {
+        "n": 2560,
+        "accuracy": 0.371484375,
+        "neural": 1,
+        "dispatched": 0.73125,
+        "abstained": 1188
+      },
+      "early": 0.522265625,
+      "dispatches": 1872,
+      "orders": [
+        {
+          "n": 688,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 649,
+          "accuracy": 0.02157164869029276,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 554
+        },
+        {
+          "n": 352,
+          "accuracy": 0.011363636363636364,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 308
+        },
+        {
+          "n": 359,
+          "accuracy": 0.013927576601671309,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 326
+        },
+        {
+          "n": 512,
+          "accuracy": 0.46875,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 1872,
+        "accuracy": 0.140491452991453,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 1188
+      },
+      "hard": {
+        "n": 711,
+        "accuracy": 0.012658227848101266,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 634
+      }
+    },
+    "S3": {
+      "metrics": {
+        "start": 188174.728472351,
+        "end": 188183.144654371,
+        "tokens": 20480,
+        "repeats": 8,
+        "tok_s": 2433.4074466758207,
+        "max_sample_gap_ms": 10.090936004417017,
+        "peak_mib": 512.9375,
+        "allocator_peak_bytes": 71497728,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.99938283705788,
+        "sample_count": 841,
+        "max_sample_gap_s": 0.010090936004417017,
+        "nvml_avg_power_w": 65.40932300813687,
+        "energy_j_per_tok": 0.026879725011727855,
+        "energy_tok_per_j": 37.202761544758786,
+        "energy_wh_run": 0.15291576895560735,
+        "gpu_temp_c": 76.0,
+        "throttle_mask": 1100,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "overall": {
+        "n": 2560,
+        "accuracy": 0.376171875,
+        "neural": 1,
+        "dispatched": 0.73125,
+        "abstained": 1202
+      },
+      "early": 0.522265625,
+      "dispatches": 1872,
+      "orders": [
+        {
+          "n": 688,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 649,
+          "accuracy": 0.01694915254237288,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 569
+        },
+        {
+          "n": 352,
+          "accuracy": 0.02556818181818182,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 307
+        },
+        {
+          "n": 359,
+          "accuracy": 0.011142061281337047,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 326
+        },
+        {
+          "n": 512,
+          "accuracy": 0.490234375,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 1872,
+        "accuracy": 0.1469017094017094,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 1202
+      },
+      "hard": {
+        "n": 711,
+        "accuracy": 0.01828410689170183,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 633
+      }
+    },
+    "S4": {
+      "metrics": {
+        "start": 188184.566770737,
+        "end": 188192.951197154,
+        "tokens": 20480,
+        "repeats": 8,
+        "tok_s": 2442.6238577830427,
+        "max_sample_gap_ms": 10.09400500333868,
+        "peak_mib": 512.9375,
+        "allocator_peak_bytes": 71497728,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 100.00009308267634,
+        "sample_count": 838,
+        "max_sample_gap_s": 0.01009400500333868,
+        "nvml_avg_power_w": 65.50372414818568,
+        "energy_j_per_tok": 0.026816950935555722,
+        "energy_tok_per_j": 37.28984709720047,
+        "energy_wh_run": 0.15255865421116144,
+        "gpu_temp_c": 75.0,
+        "throttle_mask": 1028,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "overall": {
+        "n": 2560,
+        "accuracy": 0.376953125,
+        "neural": 1,
+        "dispatched": 0.73125,
+        "abstained": 1218
+      },
+      "early": 0.522265625,
+      "dispatches": 1872,
+      "orders": [
+        {
+          "n": 688,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 649,
+          "accuracy": 0.01386748844375963,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 585
+        },
+        {
+          "n": 352,
+          "accuracy": 0.02556818181818182,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 302
+        },
+        {
+          "n": 359,
+          "accuracy": 0.008356545961002786,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 331
+        },
+        {
+          "n": 512,
+          "accuracy": 0.5,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 1872,
+        "accuracy": 0.14797008547008547,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 1218
+      },
+      "hard": {
+        "n": 711,
+        "accuracy": 0.016877637130801686,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 633
+      }
+    },
+    "S5": {
+      "metrics": {
+        "start": 188194.370020976,
+        "end": 188202.720298911,
+        "tokens": 20480,
+        "repeats": 8,
+        "tok_s": 2452.612974010834,
+        "max_sample_gap_ms": 10.109142982400954,
+        "peak_mib": 512.9375,
+        "allocator_peak_bytes": 71497728,
+        "source": "NVML",
+        "energy_power_status": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+        "disclaimer": "Uncontrolled laptop. Board only, excluding CPU and RAM. Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "target_hz": 100,
+        "measured_hz": 99.9999411150711,
+        "sample_count": 835,
+        "max_sample_gap_s": 0.010109142982400954,
+        "nvml_avg_power_w": 65.78838609820016,
+        "energy_j_per_tok": 0.026823794375765035,
+        "energy_tok_per_j": 37.28033349761611,
+        "energy_wh_run": 0.15259758578212998,
+        "gpu_temp_c": 75.0,
+        "throttle_mask": 1028,
+        "unknown_bits": 0,
+        "window": "timed interval"
+      },
+      "overall": {
+        "n": 2560,
+        "accuracy": 0.3828125,
+        "neural": 1,
+        "dispatched": 0.73125,
+        "abstained": 1230
+      },
+      "early": 0.522265625,
+      "dispatches": 1872,
+      "orders": [
+        {
+          "n": 688,
+          "accuracy": 1,
+          "neural": 1,
+          "dispatched": 0,
+          "abstained": 0
+        },
+        {
+          "n": 649,
+          "accuracy": 0.01078582434514638,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 581
+        },
+        {
+          "n": 352,
+          "accuracy": 0.011363636363636364,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 325
+        },
+        {
+          "n": 359,
+          "accuracy": 0.025069637883008356,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 324
+        },
+        {
+          "n": 512,
+          "accuracy": 0.53125,
+          "neural": 1,
+          "dispatched": 1,
+          "abstained": 0
+        }
+      ],
+      "multi": {
+        "n": 1872,
+        "accuracy": 0.15598290598290598,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 1230
+      },
+      "hard": {
+        "n": 711,
+        "accuracy": 0.01828410689170183,
+        "neural": 1,
+        "dispatched": 1,
+        "abstained": 649
+      }
+    },
+    "multi_null": {
+      "values": [
+        0.14636752136752137,
+        0.140491452991453,
+        0.1469017094017094,
+        0.14797008547008547,
+        0.15598290598290598
+      ],
+      "mean": 0.14754273504273505,
+      "sample_sd": 0.005543729194068208
+    },
+    "hard_null": {
+      "values": [
+        0.008438818565400843,
+        0.012658227848101266,
+        0.01828410689170183,
+        0.016877637130801686,
+        0.01828410689170183
+      ],
+      "mean": 0.01490857946554149,
+      "sample_sd": 0.004289156309979439
+    }
+  },
+  "inputs": {
+    "accuracy": 1,
+    "delta_pp": 71.875,
+    "auroc": 1.0,
+    "speed": 0.8993261823110051,
+    "efficiency": 0.8997746384259581,
+    "mib": 0.0,
+    "gap_pp": 97.1875,
+    "rank": 1.0,
+    "forbidden": 202
+  },
+  "decisions": {
+    "accuracy": "PASS",
+    "auroc": "PASS",
+    "throughput": "PARTIAL",
+    "efficiency": "PARTIAL",
+    "residency": "PASS",
+    "null_gap": "PASS",
+    "rank": "PASS",
+    "alphabet": "KILLED"
+  }
+}
