@@ -1,0 +1,1356 @@
+field,path,expected,observed,probe,original_result,altered_result
+other,/program/nodes/0/op,input,input_,stored term,input,input_
+other,/program/nodes/0/id,x,x_,stored term,x,x_
+other,/program/nodes/0/center/0,3,4,stored term,3,4
+other,/program/nodes/0/center/1,-1,0,stored term,-1,0
+other,/program/nodes/0/center/2,1,2,stored term,1,2
+other,/program/nodes/0/center/3,1,2,stored term,1,2
+other,/program/nodes/0/center/4,3,4,stored term,3,4
+other,/program/nodes/0/center/5,-1,0,stored term,-1,0
+other,/program/nodes/0/center/6,1,2,stored term,1,2
+other,/program/nodes/0/center/7,1,2,stored term,1,2
+other,/program/nodes/0/center/8,3,4,stored term,3,4
+other,/program/nodes/0/center/9,-1,0,stored term,-1,0
+other,/program/nodes/0/center/10,1,2,stored term,1,2
+other,/program/nodes/0/center/11,1,2,stored term,1,2
+other,/program/nodes/0/center/12,3,4,stored term,3,4
+other,/program/nodes/0/center/13,-1,0,stored term,-1,0
+other,/program/nodes/0/center/14,1,2,stored term,1,2
+other,/program/nodes/0/center/15,1,2,stored term,1,2
+other,/program/nodes/0/center/16,3,4,stored term,3,4
+other,/program/nodes/0/center/17,-1,0,stored term,-1,0
+other,/program/nodes/0/center/18,1,2,stored term,1,2
+other,/program/nodes/0/center/19,1,2,stored term,1,2
+other,/program/nodes/0/center/20,3,4,stored term,3,4
+other,/program/nodes/0/center/21,-1,0,stored term,-1,0
+other,/program/nodes/0/center/22,1,2,stored term,1,2
+other,/program/nodes/0/center/23,1,2,stored term,1,2
+other,/program/nodes/0/center/24,3,4,stored term,3,4
+other,/program/nodes/0/center/25,-1,0,stored term,-1,0
+other,/program/nodes/0/center/26,1,2,stored term,1,2
+other,/program/nodes/0/center/27,1,2,stored term,1,2
+other,/program/nodes/0/center/28,3,4,stored term,3,4
+other,/program/nodes/0/center/29,-1,0,stored term,-1,0
+other,/program/nodes/0/center/30,1,2,stored term,1,2
+other,/program/nodes/0/center/31,1,2,stored term,1,2
+other,/program/nodes/0/center/32,3,4,stored term,3,4
+other,/program/nodes/0/center/33,-1,0,stored term,-1,0
+other,/program/nodes/0/center/34,1,2,stored term,1,2
+other,/program/nodes/0/center/35,1,2,stored term,1,2
+other,/program/nodes/0/center/36,3,4,stored term,3,4
+other,/program/nodes/0/center/37,-1,0,stored term,-1,0
+other,/program/nodes/0/center/38,1,2,stored term,1,2
+other,/program/nodes/0/center/39,1,2,stored term,1,2
+other,/program/nodes/0/center/40,3,4,stored term,3,4
+other,/program/nodes/0/center/41,-1,0,stored term,-1,0
+other,/program/nodes/0/center/42,1,2,stored term,1,2
+other,/program/nodes/0/center/43,1,2,stored term,1,2
+other,/program/nodes/0/center/44,3,4,stored term,3,4
+other,/program/nodes/0/center/45,-1,0,stored term,-1,0
+other,/program/nodes/0/center/46,1,2,stored term,1,2
+other,/program/nodes/0/center/47,1,2,stored term,1,2
+other,/program/nodes/0/center/48,3,4,stored term,3,4
+other,/program/nodes/0/center/49,-1,0,stored term,-1,0
+other,/program/nodes/0/center/50,1,2,stored term,1,2
+other,/program/nodes/0/center/51,1,2,stored term,1,2
+other,/program/nodes/0/center/52,3,4,stored term,3,4
+other,/program/nodes/0/center/53,-1,0,stored term,-1,0
+other,/program/nodes/0/center/54,1,2,stored term,1,2
+other,/program/nodes/0/center/55,1,2,stored term,1,2
+other,/program/nodes/0/center/56,3,4,stored term,3,4
+other,/program/nodes/0/center/57,-1,0,stored term,-1,0
+other,/program/nodes/0/center/58,1,2,stored term,1,2
+other,/program/nodes/0/center/59,1,2,stored term,1,2
+other,/program/nodes/0/center/60,3,4,stored term,3,4
+other,/program/nodes/0/center/61,-1,0,stored term,-1,0
+other,/program/nodes/0/center/62,1,2,stored term,1,2
+other,/program/nodes/0/center/63,1,2,stored term,1,2
+radius,/program/nodes/0/radius/0,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/1,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/2,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/3,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/4,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/5,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/6,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/7,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/8,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/9,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/10,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/11,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/12,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/13,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/14,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/15,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/16,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/17,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/18,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/19,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/20,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/21,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/22,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/23,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/24,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/25,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/26,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/27,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/28,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/29,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/30,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/31,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/32,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/33,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/34,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/35,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/36,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/37,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/38,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/39,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/40,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/41,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/42,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/43,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/44,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/45,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/46,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/47,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/48,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/49,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/50,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/51,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/52,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/53,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/54,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/55,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/56,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/57,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/58,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/59,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/60,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/61,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/62,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/0/radius/63,1/8,65545/524296,stored term,1/8,65545/524296
+other,/program/nodes/1/op,loxo,loxo_,stored term,loxo,loxo_
+other,/program/nodes/1/id,pair,pair_,stored term,pair,pair_
+other,/program/nodes/1/src,x,x_,stored term,x,x_
+other,/program/nodes/1/decay,4/5,262153/327685,stored term,4/5,262153/327685
+other,/program/nodes/1/cos,3/5,196616/327685,stored term,3/5,196616/327685
+other,/program/nodes/1/sin,4/5,262153/327685,stored term,4/5,262153/327685
+other,/program/nodes/1/lag,-1,0,stored term,-1,0
+other,/program/nodes/2/op,affine,affine_,stored term,affine,affine_
+other,/program/nodes/2/id,dense,dense_,stored term,dense,dense_
+other,/program/nodes/2/src,pair,pair_,stored term,pair,pair_
+weight,/program/nodes/2/weight/0/0,16,17,row 0 on basis 0 minus bias,16,17
+weight,/program/nodes/2/weight/0/1,-39,-38,row 0 on basis 1 minus bias,-39,-38
+weight,/program/nodes/2/weight/0/2,18,19,row 0 on basis 2 minus bias,18,19
+weight,/program/nodes/2/weight/0/3,10,11,row 0 on basis 3 minus bias,10,11
+weight,/program/nodes/2/weight/0/4,30,31,row 0 on basis 4 minus bias,30,31
+weight,/program/nodes/2/weight/0/5,-60,-59,row 0 on basis 5 minus bias,-60,-59
+weight,/program/nodes/2/weight/0/6,12,13,row 0 on basis 6 minus bias,12,13
+weight,/program/nodes/2/weight/0/7,17,18,row 0 on basis 7 minus bias,17,18
+weight,/program/nodes/2/weight/0/8,18,19,row 0 on basis 8 minus bias,18,19
+weight,/program/nodes/2/weight/0/9,-42,-41,row 0 on basis 9 minus bias,-42,-41
+weight,/program/nodes/2/weight/0/10,19,20,row 0 on basis 10 minus bias,19,20
+weight,/program/nodes/2/weight/0/11,11,12,row 0 on basis 11 minus bias,11,12
+weight,/program/nodes/2/weight/0/12,32,33,row 0 on basis 12 minus bias,32,33
+weight,/program/nodes/2/weight/0/13,-24,-23,row 0 on basis 13 minus bias,-24,-23
+weight,/program/nodes/2/weight/0/14,13,14,row 0 on basis 14 minus bias,13,14
+weight,/program/nodes/2/weight/0/15,18,19,row 0 on basis 15 minus bias,18,19
+weight,/program/nodes/2/weight/0/16,20,21,row 0 on basis 16 minus bias,20,21
+weight,/program/nodes/2/weight/0/17,-45,-44,row 0 on basis 17 minus bias,-45,-44
+weight,/program/nodes/2/weight/0/18,20,21,row 0 on basis 18 minus bias,20,21
+weight,/program/nodes/2/weight/0/19,12,13,row 0 on basis 19 minus bias,12,13
+weight,/program/nodes/2/weight/0/20,34,35,row 0 on basis 20 minus bias,34,35
+weight,/program/nodes/2/weight/0/21,-27,-26,row 0 on basis 21 minus bias,-27,-26
+weight,/program/nodes/2/weight/0/22,14,15,row 0 on basis 22 minus bias,14,15
+weight,/program/nodes/2/weight/0/23,19,20,row 0 on basis 23 minus bias,19,20
+weight,/program/nodes/2/weight/0/24,22,23,row 0 on basis 24 minus bias,22,23
+weight,/program/nodes/2/weight/0/25,-48,-47,row 0 on basis 25 minus bias,-48,-47
+weight,/program/nodes/2/weight/0/26,8,9,row 0 on basis 26 minus bias,8,9
+weight,/program/nodes/2/weight/0/27,13,14,row 0 on basis 27 minus bias,13,14
+weight,/program/nodes/2/weight/0/28,36,37,row 0 on basis 28 minus bias,36,37
+weight,/program/nodes/2/weight/0/29,-30,-29,row 0 on basis 29 minus bias,-30,-29
+weight,/program/nodes/2/weight/0/30,15,16,row 0 on basis 30 minus bias,15,16
+weight,/program/nodes/2/weight/0/31,20,21,row 0 on basis 31 minus bias,20,21
+weight,/program/nodes/2/weight/0/32,24,25,row 0 on basis 32 minus bias,24,25
+weight,/program/nodes/2/weight/0/33,-51,-50,row 0 on basis 33 minus bias,-51,-50
+weight,/program/nodes/2/weight/0/34,9,10,row 0 on basis 34 minus bias,9,10
+weight,/program/nodes/2/weight/0/35,14,15,row 0 on basis 35 minus bias,14,15
+weight,/program/nodes/2/weight/0/36,38,39,row 0 on basis 36 minus bias,38,39
+weight,/program/nodes/2/weight/0/37,-33,-32,row 0 on basis 37 minus bias,-33,-32
+weight,/program/nodes/2/weight/0/38,16,17,row 0 on basis 38 minus bias,16,17
+weight,/program/nodes/2/weight/0/39,8,9,row 0 on basis 39 minus bias,8,9
+weight,/program/nodes/2/weight/0/40,26,27,row 0 on basis 40 minus bias,26,27
+weight,/program/nodes/2/weight/0/41,-54,-53,row 0 on basis 41 minus bias,-54,-53
+weight,/program/nodes/2/weight/0/42,10,11,row 0 on basis 42 minus bias,10,11
+weight,/program/nodes/2/weight/0/43,15,16,row 0 on basis 43 minus bias,15,16
+weight,/program/nodes/2/weight/0/44,40,41,row 0 on basis 44 minus bias,40,41
+weight,/program/nodes/2/weight/0/45,-36,-35,row 0 on basis 45 minus bias,-36,-35
+weight,/program/nodes/2/weight/0/46,17,18,row 0 on basis 46 minus bias,17,18
+weight,/program/nodes/2/weight/0/47,9,10,row 0 on basis 47 minus bias,9,10
+weight,/program/nodes/2/weight/0/48,28,29,row 0 on basis 48 minus bias,28,29
+weight,/program/nodes/2/weight/0/49,-57,-56,row 0 on basis 49 minus bias,-57,-56
+weight,/program/nodes/2/weight/0/50,11,12,row 0 on basis 50 minus bias,11,12
+weight,/program/nodes/2/weight/0/51,16,17,row 0 on basis 51 minus bias,16,17
+weight,/program/nodes/2/weight/0/52,16,17,row 0 on basis 52 minus bias,16,17
+weight,/program/nodes/2/weight/0/53,-39,-38,row 0 on basis 53 minus bias,-39,-38
+weight,/program/nodes/2/weight/0/54,18,19,row 0 on basis 54 minus bias,18,19
+weight,/program/nodes/2/weight/0/55,10,11,row 0 on basis 55 minus bias,10,11
+weight,/program/nodes/2/weight/0/56,30,31,row 0 on basis 56 minus bias,30,31
+weight,/program/nodes/2/weight/0/57,-60,-59,row 0 on basis 57 minus bias,-60,-59
+weight,/program/nodes/2/weight/0/58,12,13,row 0 on basis 58 minus bias,12,13
+weight,/program/nodes/2/weight/0/59,17,18,row 0 on basis 59 minus bias,17,18
+weight,/program/nodes/2/weight/0/60,18,19,row 0 on basis 60 minus bias,18,19
+weight,/program/nodes/2/weight/0/61,-42,-41,row 0 on basis 61 minus bias,-42,-41
+weight,/program/nodes/2/weight/0/62,19,20,row 0 on basis 62 minus bias,19,20
+weight,/program/nodes/2/weight/0/63,11,12,row 0 on basis 63 minus bias,11,12
+weight,/program/nodes/2/weight/1/0,-16,-15,row 1 on basis 0 minus bias,-16,-15
+weight,/program/nodes/2/weight/1/1,39,40,row 1 on basis 1 minus bias,39,40
+weight,/program/nodes/2/weight/1/2,-18,-17,row 1 on basis 2 minus bias,-18,-17
+weight,/program/nodes/2/weight/1/3,-10,-9,row 1 on basis 3 minus bias,-10,-9
+weight,/program/nodes/2/weight/1/4,-30,-29,row 1 on basis 4 minus bias,-30,-29
+weight,/program/nodes/2/weight/1/5,60,61,row 1 on basis 5 minus bias,60,61
+weight,/program/nodes/2/weight/1/6,-12,-11,row 1 on basis 6 minus bias,-12,-11
+weight,/program/nodes/2/weight/1/7,-17,-16,row 1 on basis 7 minus bias,-17,-16
+weight,/program/nodes/2/weight/1/8,-18,-17,row 1 on basis 8 minus bias,-18,-17
+weight,/program/nodes/2/weight/1/9,42,43,row 1 on basis 9 minus bias,42,43
+weight,/program/nodes/2/weight/1/10,-19,-18,row 1 on basis 10 minus bias,-19,-18
+weight,/program/nodes/2/weight/1/11,-11,-10,row 1 on basis 11 minus bias,-11,-10
+weight,/program/nodes/2/weight/1/12,-32,-31,row 1 on basis 12 minus bias,-32,-31
+weight,/program/nodes/2/weight/1/13,24,25,row 1 on basis 13 minus bias,24,25
+weight,/program/nodes/2/weight/1/14,-13,-12,row 1 on basis 14 minus bias,-13,-12
+weight,/program/nodes/2/weight/1/15,-18,-17,row 1 on basis 15 minus bias,-18,-17
+weight,/program/nodes/2/weight/1/16,-20,-19,row 1 on basis 16 minus bias,-20,-19
+weight,/program/nodes/2/weight/1/17,45,46,row 1 on basis 17 minus bias,45,46
+weight,/program/nodes/2/weight/1/18,-20,-19,row 1 on basis 18 minus bias,-20,-19
+weight,/program/nodes/2/weight/1/19,-12,-11,row 1 on basis 19 minus bias,-12,-11
+weight,/program/nodes/2/weight/1/20,-34,-33,row 1 on basis 20 minus bias,-34,-33
+weight,/program/nodes/2/weight/1/21,27,28,row 1 on basis 21 minus bias,27,28
+weight,/program/nodes/2/weight/1/22,-14,-13,row 1 on basis 22 minus bias,-14,-13
+weight,/program/nodes/2/weight/1/23,-19,-18,row 1 on basis 23 minus bias,-19,-18
+weight,/program/nodes/2/weight/1/24,-22,-21,row 1 on basis 24 minus bias,-22,-21
+weight,/program/nodes/2/weight/1/25,48,49,row 1 on basis 25 minus bias,48,49
+weight,/program/nodes/2/weight/1/26,-8,-7,row 1 on basis 26 minus bias,-8,-7
+weight,/program/nodes/2/weight/1/27,-13,-12,row 1 on basis 27 minus bias,-13,-12
+weight,/program/nodes/2/weight/1/28,-36,-35,row 1 on basis 28 minus bias,-36,-35
+weight,/program/nodes/2/weight/1/29,30,31,row 1 on basis 29 minus bias,30,31
+weight,/program/nodes/2/weight/1/30,-15,-14,row 1 on basis 30 minus bias,-15,-14
+weight,/program/nodes/2/weight/1/31,-20,-19,row 1 on basis 31 minus bias,-20,-19
+weight,/program/nodes/2/weight/1/32,-24,-23,row 1 on basis 32 minus bias,-24,-23
+weight,/program/nodes/2/weight/1/33,51,52,row 1 on basis 33 minus bias,51,52
+weight,/program/nodes/2/weight/1/34,-9,-8,row 1 on basis 34 minus bias,-9,-8
+weight,/program/nodes/2/weight/1/35,-14,-13,row 1 on basis 35 minus bias,-14,-13
+weight,/program/nodes/2/weight/1/36,-38,-37,row 1 on basis 36 minus bias,-38,-37
+weight,/program/nodes/2/weight/1/37,33,34,row 1 on basis 37 minus bias,33,34
+weight,/program/nodes/2/weight/1/38,-16,-15,row 1 on basis 38 minus bias,-16,-15
+weight,/program/nodes/2/weight/1/39,-8,-7,row 1 on basis 39 minus bias,-8,-7
+weight,/program/nodes/2/weight/1/40,-26,-25,row 1 on basis 40 minus bias,-26,-25
+weight,/program/nodes/2/weight/1/41,54,55,row 1 on basis 41 minus bias,54,55
+weight,/program/nodes/2/weight/1/42,-10,-9,row 1 on basis 42 minus bias,-10,-9
+weight,/program/nodes/2/weight/1/43,-15,-14,row 1 on basis 43 minus bias,-15,-14
+weight,/program/nodes/2/weight/1/44,-40,-39,row 1 on basis 44 minus bias,-40,-39
+weight,/program/nodes/2/weight/1/45,36,37,row 1 on basis 45 minus bias,36,37
+weight,/program/nodes/2/weight/1/46,-17,-16,row 1 on basis 46 minus bias,-17,-16
+weight,/program/nodes/2/weight/1/47,-9,-8,row 1 on basis 47 minus bias,-9,-8
+weight,/program/nodes/2/weight/1/48,-28,-27,row 1 on basis 48 minus bias,-28,-27
+weight,/program/nodes/2/weight/1/49,57,58,row 1 on basis 49 minus bias,57,58
+weight,/program/nodes/2/weight/1/50,-11,-10,row 1 on basis 50 minus bias,-11,-10
+weight,/program/nodes/2/weight/1/51,-16,-15,row 1 on basis 51 minus bias,-16,-15
+weight,/program/nodes/2/weight/1/52,-16,-15,row 1 on basis 52 minus bias,-16,-15
+weight,/program/nodes/2/weight/1/53,39,40,row 1 on basis 53 minus bias,39,40
+weight,/program/nodes/2/weight/1/54,-18,-17,row 1 on basis 54 minus bias,-18,-17
+weight,/program/nodes/2/weight/1/55,-10,-9,row 1 on basis 55 minus bias,-10,-9
+weight,/program/nodes/2/weight/1/56,-30,-29,row 1 on basis 56 minus bias,-30,-29
+weight,/program/nodes/2/weight/1/57,60,61,row 1 on basis 57 minus bias,60,61
+weight,/program/nodes/2/weight/1/58,-12,-11,row 1 on basis 58 minus bias,-12,-11
+weight,/program/nodes/2/weight/1/59,-17,-16,row 1 on basis 59 minus bias,-17,-16
+weight,/program/nodes/2/weight/1/60,-18,-17,row 1 on basis 60 minus bias,-18,-17
+weight,/program/nodes/2/weight/1/61,42,43,row 1 on basis 61 minus bias,42,43
+weight,/program/nodes/2/weight/1/62,-19,-18,row 1 on basis 62 minus bias,-19,-18
+weight,/program/nodes/2/weight/1/63,-11,-10,row 1 on basis 63 minus bias,-11,-10
+weight,/program/nodes/2/weight/2/0,8,9,row 2 on basis 0 minus bias,8,9
+weight,/program/nodes/2/weight/2/1,-13,-12,row 2 on basis 1 minus bias,-13,-12
+weight,/program/nodes/2/weight/2/2,18,19,row 2 on basis 2 minus bias,18,19
+weight,/program/nodes/2/weight/2/3,10,11,row 2 on basis 3 minus bias,10,11
+weight,/program/nodes/2/weight/2/4,15,16,row 2 on basis 4 minus bias,15,16
+weight,/program/nodes/2/weight/2/5,-20,-19,row 2 on basis 5 minus bias,-20,-19
+weight,/program/nodes/2/weight/2/6,12,13,row 2 on basis 6 minus bias,12,13
+weight,/program/nodes/2/weight/2/7,17,18,row 2 on basis 7 minus bias,17,18
+weight,/program/nodes/2/weight/2/8,9,10,row 2 on basis 8 minus bias,9,10
+weight,/program/nodes/2/weight/2/9,-14,-13,row 2 on basis 9 minus bias,-14,-13
+weight,/program/nodes/2/weight/2/10,19,20,row 2 on basis 10 minus bias,19,20
+weight,/program/nodes/2/weight/2/11,11,12,row 2 on basis 11 minus bias,11,12
+weight,/program/nodes/2/weight/2/12,16,17,row 2 on basis 12 minus bias,16,17
+weight,/program/nodes/2/weight/2/13,-8,-7,row 2 on basis 13 minus bias,-8,-7
+weight,/program/nodes/2/weight/2/14,13,14,row 2 on basis 14 minus bias,13,14
+weight,/program/nodes/2/weight/2/15,18,19,row 2 on basis 15 minus bias,18,19
+weight,/program/nodes/2/weight/2/16,10,11,row 2 on basis 16 minus bias,10,11
+weight,/program/nodes/2/weight/2/17,-15,-14,row 2 on basis 17 minus bias,-15,-14
+weight,/program/nodes/2/weight/2/18,20,21,row 2 on basis 18 minus bias,20,21
+weight,/program/nodes/2/weight/2/19,12,13,row 2 on basis 19 minus bias,12,13
+weight,/program/nodes/2/weight/2/20,17,18,row 2 on basis 20 minus bias,17,18
+weight,/program/nodes/2/weight/2/21,-9,-8,row 2 on basis 21 minus bias,-9,-8
+weight,/program/nodes/2/weight/2/22,14,15,row 2 on basis 22 minus bias,14,15
+weight,/program/nodes/2/weight/2/23,19,20,row 2 on basis 23 minus bias,19,20
+weight,/program/nodes/2/weight/2/24,11,12,row 2 on basis 24 minus bias,11,12
+weight,/program/nodes/2/weight/2/25,-16,-15,row 2 on basis 25 minus bias,-16,-15
+weight,/program/nodes/2/weight/2/26,8,9,row 2 on basis 26 minus bias,8,9
+weight,/program/nodes/2/weight/2/27,13,14,row 2 on basis 27 minus bias,13,14
+weight,/program/nodes/2/weight/2/28,18,19,row 2 on basis 28 minus bias,18,19
+weight,/program/nodes/2/weight/2/29,-10,-9,row 2 on basis 29 minus bias,-10,-9
+weight,/program/nodes/2/weight/2/30,15,16,row 2 on basis 30 minus bias,15,16
+weight,/program/nodes/2/weight/2/31,20,21,row 2 on basis 31 minus bias,20,21
+weight,/program/nodes/2/weight/2/32,12,13,row 2 on basis 32 minus bias,12,13
+weight,/program/nodes/2/weight/2/33,-17,-16,row 2 on basis 33 minus bias,-17,-16
+weight,/program/nodes/2/weight/2/34,9,10,row 2 on basis 34 minus bias,9,10
+weight,/program/nodes/2/weight/2/35,14,15,row 2 on basis 35 minus bias,14,15
+weight,/program/nodes/2/weight/2/36,19,20,row 2 on basis 36 minus bias,19,20
+weight,/program/nodes/2/weight/2/37,-11,-10,row 2 on basis 37 minus bias,-11,-10
+weight,/program/nodes/2/weight/2/38,16,17,row 2 on basis 38 minus bias,16,17
+weight,/program/nodes/2/weight/2/39,8,9,row 2 on basis 39 minus bias,8,9
+weight,/program/nodes/2/weight/2/40,13,14,row 2 on basis 40 minus bias,13,14
+weight,/program/nodes/2/weight/2/41,-18,-17,row 2 on basis 41 minus bias,-18,-17
+weight,/program/nodes/2/weight/2/42,10,11,row 2 on basis 42 minus bias,10,11
+weight,/program/nodes/2/weight/2/43,15,16,row 2 on basis 43 minus bias,15,16
+weight,/program/nodes/2/weight/2/44,20,21,row 2 on basis 44 minus bias,20,21
+weight,/program/nodes/2/weight/2/45,-12,-11,row 2 on basis 45 minus bias,-12,-11
+weight,/program/nodes/2/weight/2/46,17,18,row 2 on basis 46 minus bias,17,18
+weight,/program/nodes/2/weight/2/47,9,10,row 2 on basis 47 minus bias,9,10
+weight,/program/nodes/2/weight/2/48,14,15,row 2 on basis 48 minus bias,14,15
+weight,/program/nodes/2/weight/2/49,-19,-18,row 2 on basis 49 minus bias,-19,-18
+weight,/program/nodes/2/weight/2/50,11,12,row 2 on basis 50 minus bias,11,12
+weight,/program/nodes/2/weight/2/51,16,17,row 2 on basis 51 minus bias,16,17
+weight,/program/nodes/2/weight/2/52,8,9,row 2 on basis 52 minus bias,8,9
+weight,/program/nodes/2/weight/2/53,-13,-12,row 2 on basis 53 minus bias,-13,-12
+weight,/program/nodes/2/weight/2/54,18,19,row 2 on basis 54 minus bias,18,19
+weight,/program/nodes/2/weight/2/55,10,11,row 2 on basis 55 minus bias,10,11
+weight,/program/nodes/2/weight/2/56,15,16,row 2 on basis 56 minus bias,15,16
+weight,/program/nodes/2/weight/2/57,-20,-19,row 2 on basis 57 minus bias,-20,-19
+weight,/program/nodes/2/weight/2/58,12,13,row 2 on basis 58 minus bias,12,13
+weight,/program/nodes/2/weight/2/59,17,18,row 2 on basis 59 minus bias,17,18
+weight,/program/nodes/2/weight/2/60,9,10,row 2 on basis 60 minus bias,9,10
+weight,/program/nodes/2/weight/2/61,-14,-13,row 2 on basis 61 minus bias,-14,-13
+weight,/program/nodes/2/weight/2/62,19,20,row 2 on basis 62 minus bias,19,20
+weight,/program/nodes/2/weight/2/63,11,12,row 2 on basis 63 minus bias,11,12
+bias,/program/nodes/2/bias/0,0,1,stored term,0,1
+bias,/program/nodes/2/bias/1,0,1,stored term,0,1
+bias,/program/nodes/2/bias/2,0,1,stored term,0,1
+other,/program/nodes/3/op,loop,loop_,stored term,loop,loop_
+other,/program/nodes/3/id,iterref,iterref_,stored term,iterref,iterref_
+other,/program/nodes/3/src,dense,dense_,stored term,dense,dense_
+other,/program/nodes/3/steps,4,5,stored term,4,5
+weight,/program/nodes/3/weight/0/0,1/4,65541/262148,row 0 on basis 0 minus bias,1/4,65541/262148
+weight,/program/nodes/3/weight/0/1,1/8,65545/524296,row 0 on basis 1 minus bias,1/8,65545/524296
+weight,/program/nodes/3/weight/0/2,0,1,row 0 on basis 2 minus bias,0,1
+weight,/program/nodes/3/weight/1/0,0,1,row 1 on basis 0 minus bias,0,1
+weight,/program/nodes/3/weight/1/1,1/4,65541/262148,row 1 on basis 1 minus bias,1/4,65541/262148
+weight,/program/nodes/3/weight/1/2,-1/8,-65529/524296,row 1 on basis 2 minus bias,-1/8,-65529/524296
+weight,/program/nodes/3/weight/2/0,1/8,65545/524296,row 2 on basis 0 minus bias,1/8,65545/524296
+weight,/program/nodes/3/weight/2/1,0,1,row 2 on basis 1 minus bias,0,1
+weight,/program/nodes/3/weight/2/2,1/4,65541/262148,row 2 on basis 2 minus bias,1/4,65541/262148
+other,/program/nodes/4/op,clock,clock_,stored term,clock,clock_
+other,/program/nodes/4/id,outref,outref_,stored term,outref,outref_
+other,/program/nodes/4/src,iterref,iterref_,stored term,iterref,iterref_
+other,/program/nodes/5/op,lut,lut_,stored term,lut,lut_
+other,/program/nodes/5/id,lut5,lut5_,stored term,lut5,lut5_
+other,/program/nodes/5/src,pair,pair_,stored term,pair,pair_
+other,/program/nodes/5/bits,5,6,stored term,5,6
+other,/program/nodes/5/group,64,65,stored term,64,65
+lut,/program/nodes/5/lut/0,-1,-65536/65537,lookup 0 at unit gain,-1,-65536/65537
+lut,/program/nodes/5/lut/1,-19/20,-1245183/1310740,lookup 1 at unit gain,-19/20,-1245183/1310740
+lut,/program/nodes/5/lut/2,-7/8,-458751/524296,lookup 2 at unit gain,-7/8,-458751/524296
+lut,/program/nodes/5/lut/3,-4/5,-262143/327685,lookup 3 at unit gain,-4/5,-262143/327685
+lut,/program/nodes/5/lut/4,-3/4,-196607/262148,lookup 4 at unit gain,-3/4,-196607/262148
+lut,/program/nodes/5/lut/5,-31/45,-2031602/2949165,lookup 5 at unit gain,-31/45,-2031602/2949165
+lut,/program/nodes/5/lut/6,-47/75,-3080164/4915275,lookup 6 at unit gain,-47/75,-3080164/4915275
+lut,/program/nodes/5/lut/7,-11/20,-720887/1310740,lookup 7 at unit gain,-11/20,-720887/1310740
+lut,/program/nodes/5/lut/8,-1/2,-65535/131074,lookup 8 at unit gain,-1/2,-65535/131074
+lut,/program/nodes/5/lut/9,-9/20,-589813/1310740,lookup 9 at unit gain,-9/20,-589813/1310740
+lut,/program/nodes/5/lut/10,-7/18,-458741/1179666,lookup 10 at unit gain,-7/18,-458741/1179666
+lut,/program/nodes/5/lut/11,-443/1440,-29031451/94373280,lookup 11 at unit gain,-443/1440,-29031451/94373280
+lut,/program/nodes/5/lut/12,-151/600,-9895487/39322200,lookup 12 at unit gain,-151/600,-9895487/39322200
+lut,/program/nodes/5/lut/13,-37/186,-2424683/12189882,lookup 13 at unit gain,-37/186,-2424683/12189882
+lut,/program/nodes/5/lut/14,-1/6,-65531/393222,lookup 14 at unit gain,-1/6,-65531/393222
+lut,/program/nodes/5/lut/15,-17/120,-1114009/7864440,lookup 15 at unit gain,-17/120,-1114009/7864440
+lut,/program/nodes/5/lut/16,17/120,1114249/7864440,lookup 16 at unit gain,17/120,1114249/7864440
+lut,/program/nodes/5/lut/17,1/6,65543/393222,lookup 17 at unit gain,1/6,65543/393222
+lut,/program/nodes/5/lut/18,37/186,2425055/12189882,lookup 18 at unit gain,37/186,2425055/12189882
+lut,/program/nodes/5/lut/19,151/600,9896687/39322200,lookup 19 at unit gain,151/600,9896687/39322200
+lut,/program/nodes/5/lut/20,443/1440,29034331/94373280,lookup 20 at unit gain,443/1440,29034331/94373280
+lut,/program/nodes/5/lut/21,7/18,458777/1179666,lookup 21 at unit gain,7/18,458777/1179666
+lut,/program/nodes/5/lut/22,9/20,589853/1310740,lookup 22 at unit gain,9/20,589853/1310740
+lut,/program/nodes/5/lut/23,1/2,65539/131074,lookup 23 at unit gain,1/2,65539/131074
+lut,/program/nodes/5/lut/24,11/20,720927/1310740,lookup 24 at unit gain,11/20,720927/1310740
+lut,/program/nodes/5/lut/25,47/75,3080314/4915275,lookup 25 at unit gain,47/75,3080314/4915275
+lut,/program/nodes/5/lut/26,31/45,2031692/2949165,lookup 26 at unit gain,31/45,2031692/2949165
+lut,/program/nodes/5/lut/27,3/4,196615/262148,lookup 27 at unit gain,3/4,196615/262148
+lut,/program/nodes/5/lut/28,4/5,262153/327685,lookup 28 at unit gain,4/5,262153/327685
+lut,/program/nodes/5/lut/29,7/8,458767/524296,lookup 29 at unit gain,7/8,458767/524296
+lut,/program/nodes/5/lut/30,19/20,1245223/1310740,lookup 30 at unit gain,19/20,1245223/1310740
+lut,/program/nodes/5/lut/31,1,65538/65537,lookup 31 at unit gain,1,65538/65537
+codes,/program/nodes/5/codes/0/0,19,20,stored term,19,20
+codes,/program/nodes/5/codes/0/1,6,7,stored term,6,7
+codes,/program/nodes/5/codes/0/2,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/3,17,18,stored term,17,18
+codes,/program/nodes/5/codes/0/4,23,24,stored term,23,24
+codes,/program/nodes/5/codes/0/5,0,1,stored term,0,1
+codes,/program/nodes/5/codes/0/6,18,19,stored term,18,19
+codes,/program/nodes/5/codes/0/7,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/8,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/9,5,6,stored term,5,6
+codes,/program/nodes/5/codes/0/10,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/11,18,19,stored term,18,19
+codes,/program/nodes/5/codes/0/12,24,25,stored term,24,25
+codes,/program/nodes/5/codes/0/13,10,11,stored term,10,11
+codes,/program/nodes/5/codes/0/14,18,19,stored term,18,19
+codes,/program/nodes/5/codes/0/15,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/16,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/17,4,5,stored term,4,5
+codes,/program/nodes/5/codes/0/18,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/19,18,19,stored term,18,19
+codes,/program/nodes/5/codes/0/20,24,25,stored term,24,25
+codes,/program/nodes/5/codes/0/21,9,10,stored term,9,10
+codes,/program/nodes/5/codes/0/22,19,20,stored term,19,20
+codes,/program/nodes/5/codes/0/23,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/24,21,22,stored term,21,22
+codes,/program/nodes/5/codes/0/25,3,4,stored term,3,4
+codes,/program/nodes/5/codes/0/26,16,17,stored term,16,17
+codes,/program/nodes/5/codes/0/27,18,19,stored term,18,19
+codes,/program/nodes/5/codes/0/28,25,26,stored term,25,26
+codes,/program/nodes/5/codes/0/29,8,9,stored term,8,9
+codes,/program/nodes/5/codes/0/30,19,20,stored term,19,20
+codes,/program/nodes/5/codes/0/31,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/32,21,22,stored term,21,22
+codes,/program/nodes/5/codes/0/33,2,3,stored term,2,3
+codes,/program/nodes/5/codes/0/34,16,17,stored term,16,17
+codes,/program/nodes/5/codes/0/35,19,20,stored term,19,20
+codes,/program/nodes/5/codes/0/36,25,26,stored term,25,26
+codes,/program/nodes/5/codes/0/37,7,8,stored term,7,8
+codes,/program/nodes/5/codes/0/38,19,20,stored term,19,20
+codes,/program/nodes/5/codes/0/39,16,17,stored term,16,17
+codes,/program/nodes/5/codes/0/40,22,23,stored term,22,23
+codes,/program/nodes/5/codes/0/41,2,3,stored term,2,3
+codes,/program/nodes/5/codes/0/42,17,18,stored term,17,18
+codes,/program/nodes/5/codes/0/43,19,20,stored term,19,20
+codes,/program/nodes/5/codes/0/44,26,27,stored term,26,27
+codes,/program/nodes/5/codes/0/45,6,7,stored term,6,7
+codes,/program/nodes/5/codes/0/46,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/47,16,17,stored term,16,17
+codes,/program/nodes/5/codes/0/48,22,23,stored term,22,23
+codes,/program/nodes/5/codes/0/49,1,2,stored term,1,2
+codes,/program/nodes/5/codes/0/50,18,19,stored term,18,19
+codes,/program/nodes/5/codes/0/51,19,20,stored term,19,20
+codes,/program/nodes/5/codes/0/52,19,20,stored term,19,20
+codes,/program/nodes/5/codes/0/53,6,7,stored term,6,7
+codes,/program/nodes/5/codes/0/54,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/55,17,18,stored term,17,18
+codes,/program/nodes/5/codes/0/56,23,24,stored term,23,24
+codes,/program/nodes/5/codes/0/57,0,1,stored term,0,1
+codes,/program/nodes/5/codes/0/58,18,19,stored term,18,19
+codes,/program/nodes/5/codes/0/59,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/60,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/61,5,6,stored term,5,6
+codes,/program/nodes/5/codes/0/62,20,21,stored term,20,21
+codes,/program/nodes/5/codes/0/63,18,19,stored term,18,19
+codes,/program/nodes/5/codes/1/0,12,13,stored term,12,13
+codes,/program/nodes/5/codes/1/1,25,26,stored term,25,26
+codes,/program/nodes/5/codes/1/2,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/3,14,15,stored term,14,15
+codes,/program/nodes/5/codes/1/4,8,9,stored term,8,9
+codes,/program/nodes/5/codes/1/5,31,32,stored term,31,32
+codes,/program/nodes/5/codes/1/6,13,14,stored term,13,14
+codes,/program/nodes/5/codes/1/7,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/8,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/9,26,27,stored term,26,27
+codes,/program/nodes/5/codes/1/10,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/11,13,14,stored term,13,14
+codes,/program/nodes/5/codes/1/12,7,8,stored term,7,8
+codes,/program/nodes/5/codes/1/13,21,22,stored term,21,22
+codes,/program/nodes/5/codes/1/14,13,14,stored term,13,14
+codes,/program/nodes/5/codes/1/15,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/16,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/17,27,28,stored term,27,28
+codes,/program/nodes/5/codes/1/18,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/19,13,14,stored term,13,14
+codes,/program/nodes/5/codes/1/20,7,8,stored term,7,8
+codes,/program/nodes/5/codes/1/21,22,23,stored term,22,23
+codes,/program/nodes/5/codes/1/22,12,13,stored term,12,13
+codes,/program/nodes/5/codes/1/23,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/24,10,11,stored term,10,11
+codes,/program/nodes/5/codes/1/25,28,29,stored term,28,29
+codes,/program/nodes/5/codes/1/26,15,16,stored term,15,16
+codes,/program/nodes/5/codes/1/27,13,14,stored term,13,14
+codes,/program/nodes/5/codes/1/28,6,7,stored term,6,7
+codes,/program/nodes/5/codes/1/29,23,24,stored term,23,24
+codes,/program/nodes/5/codes/1/30,12,13,stored term,12,13
+codes,/program/nodes/5/codes/1/31,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/32,10,11,stored term,10,11
+codes,/program/nodes/5/codes/1/33,29,30,stored term,29,30
+codes,/program/nodes/5/codes/1/34,15,16,stored term,15,16
+codes,/program/nodes/5/codes/1/35,12,13,stored term,12,13
+codes,/program/nodes/5/codes/1/36,6,7,stored term,6,7
+codes,/program/nodes/5/codes/1/37,24,25,stored term,24,25
+codes,/program/nodes/5/codes/1/38,12,13,stored term,12,13
+codes,/program/nodes/5/codes/1/39,15,16,stored term,15,16
+codes,/program/nodes/5/codes/1/40,9,10,stored term,9,10
+codes,/program/nodes/5/codes/1/41,29,30,stored term,29,30
+codes,/program/nodes/5/codes/1/42,14,15,stored term,14,15
+codes,/program/nodes/5/codes/1/43,12,13,stored term,12,13
+codes,/program/nodes/5/codes/1/44,5,6,stored term,5,6
+codes,/program/nodes/5/codes/1/45,25,26,stored term,25,26
+codes,/program/nodes/5/codes/1/46,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/47,15,16,stored term,15,16
+codes,/program/nodes/5/codes/1/48,9,10,stored term,9,10
+codes,/program/nodes/5/codes/1/49,30,31,stored term,30,31
+codes,/program/nodes/5/codes/1/50,13,14,stored term,13,14
+codes,/program/nodes/5/codes/1/51,12,13,stored term,12,13
+codes,/program/nodes/5/codes/1/52,12,13,stored term,12,13
+codes,/program/nodes/5/codes/1/53,25,26,stored term,25,26
+codes,/program/nodes/5/codes/1/54,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/55,14,15,stored term,14,15
+codes,/program/nodes/5/codes/1/56,8,9,stored term,8,9
+codes,/program/nodes/5/codes/1/57,31,32,stored term,31,32
+codes,/program/nodes/5/codes/1/58,13,14,stored term,13,14
+codes,/program/nodes/5/codes/1/59,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/60,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/61,26,27,stored term,26,27
+codes,/program/nodes/5/codes/1/62,11,12,stored term,11,12
+codes,/program/nodes/5/codes/1/63,13,14,stored term,13,14
+codes,/program/nodes/5/codes/2/0,16,17,stored term,16,17
+codes,/program/nodes/5/codes/2/1,13,14,stored term,13,14
+codes,/program/nodes/5/codes/2/2,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/3,17,18,stored term,17,18
+codes,/program/nodes/5/codes/2/4,19,20,stored term,19,20
+codes,/program/nodes/5/codes/2/5,11,12,stored term,11,12
+codes,/program/nodes/5/codes/2/6,18,19,stored term,18,19
+codes,/program/nodes/5/codes/2/7,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/8,16,17,stored term,16,17
+codes,/program/nodes/5/codes/2/9,12,13,stored term,12,13
+codes,/program/nodes/5/codes/2/10,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/11,18,19,stored term,18,19
+codes,/program/nodes/5/codes/2/12,19,20,stored term,19,20
+codes,/program/nodes/5/codes/2/13,15,16,stored term,15,16
+codes,/program/nodes/5/codes/2/14,18,19,stored term,18,19
+codes,/program/nodes/5/codes/2/15,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/16,17,18,stored term,17,18
+codes,/program/nodes/5/codes/2/17,12,13,stored term,12,13
+codes,/program/nodes/5/codes/2/18,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/19,18,19,stored term,18,19
+codes,/program/nodes/5/codes/2/20,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/21,15,16,stored term,15,16
+codes,/program/nodes/5/codes/2/22,19,20,stored term,19,20
+codes,/program/nodes/5/codes/2/23,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/24,18,19,stored term,18,19
+codes,/program/nodes/5/codes/2/25,12,13,stored term,12,13
+codes,/program/nodes/5/codes/2/26,16,17,stored term,16,17
+codes,/program/nodes/5/codes/2/27,18,19,stored term,18,19
+codes,/program/nodes/5/codes/2/28,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/29,14,15,stored term,14,15
+codes,/program/nodes/5/codes/2/30,19,20,stored term,19,20
+codes,/program/nodes/5/codes/2/31,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/32,18,19,stored term,18,19
+codes,/program/nodes/5/codes/2/33,11,12,stored term,11,12
+codes,/program/nodes/5/codes/2/34,16,17,stored term,16,17
+codes,/program/nodes/5/codes/2/35,19,20,stored term,19,20
+codes,/program/nodes/5/codes/2/36,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/37,13,14,stored term,13,14
+codes,/program/nodes/5/codes/2/38,19,20,stored term,19,20
+codes,/program/nodes/5/codes/2/39,16,17,stored term,16,17
+codes,/program/nodes/5/codes/2/40,18,19,stored term,18,19
+codes,/program/nodes/5/codes/2/41,11,12,stored term,11,12
+codes,/program/nodes/5/codes/2/42,17,18,stored term,17,18
+codes,/program/nodes/5/codes/2/43,19,20,stored term,19,20
+codes,/program/nodes/5/codes/2/44,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/45,13,14,stored term,13,14
+codes,/program/nodes/5/codes/2/46,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/47,16,17,stored term,16,17
+codes,/program/nodes/5/codes/2/48,19,20,stored term,19,20
+codes,/program/nodes/5/codes/2/49,11,12,stored term,11,12
+codes,/program/nodes/5/codes/2/50,18,19,stored term,18,19
+codes,/program/nodes/5/codes/2/51,19,20,stored term,19,20
+codes,/program/nodes/5/codes/2/52,16,17,stored term,16,17
+codes,/program/nodes/5/codes/2/53,13,14,stored term,13,14
+codes,/program/nodes/5/codes/2/54,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/55,17,18,stored term,17,18
+codes,/program/nodes/5/codes/2/56,19,20,stored term,19,20
+codes,/program/nodes/5/codes/2/57,11,12,stored term,11,12
+codes,/program/nodes/5/codes/2/58,18,19,stored term,18,19
+codes,/program/nodes/5/codes/2/59,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/60,16,17,stored term,16,17
+codes,/program/nodes/5/codes/2/61,12,13,stored term,12,13
+codes,/program/nodes/5/codes/2/62,20,21,stored term,20,21
+codes,/program/nodes/5/codes/2/63,18,19,stored term,18,19
+scales,/program/nodes/5/scales/0/0,60,3932221/65537,row 0 group 0 lookup 0,-60,-3932221/65537
+scales,/program/nodes/5/scales/1/0,60,3932221/65537,row 1 group 0 lookup 0,-60,-3932221/65537
+scales,/program/nodes/5/scales/2/0,60,3932221/65537,row 2 group 0 lookup 0,-60,-3932221/65537
+tolerance,/program/nodes/5/tolerance/0/0,15/8,983063/524296,stored term,15/8,983063/524296
+tolerance,/program/nodes/5/tolerance/1/0,15/8,983063/524296,stored term,15/8,983063/524296
+tolerance,/program/nodes/5/tolerance/2/0,15/8,983063/524296,stored term,15/8,983063/524296
+bias,/program/nodes/5/bias/0,0,1,stored term,0,1
+bias,/program/nodes/5/bias/1,0,1,stored term,0,1
+bias,/program/nodes/5/bias/2,0,1,stored term,0,1
+other,/program/nodes/6/op,error,error_,stored term,error,error_
+other,/program/nodes/6/id,noisy5,noisy5_,stored term,noisy5,noisy5_
+other,/program/nodes/6/src,lut5,lut5_,stored term,lut5,lut5_
+radius,/program/nodes/6/radius/0,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/6/radius/1,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/6/radius/2,1/8,65545/524296,stored term,1/8,65545/524296
+other,/program/nodes/7/op,loop,loop_,stored term,loop,loop_
+other,/program/nodes/7/id,iter5,iter5_,stored term,iter5,iter5_
+other,/program/nodes/7/src,noisy5,noisy5_,stored term,noisy5,noisy5_
+other,/program/nodes/7/steps,4,5,stored term,4,5
+weight,/program/nodes/7/weight/0/0,1/4,65541/262148,row 0 on basis 0 minus bias,1/4,65541/262148
+weight,/program/nodes/7/weight/0/1,1/8,65545/524296,row 0 on basis 1 minus bias,1/8,65545/524296
+weight,/program/nodes/7/weight/0/2,0,1,row 0 on basis 2 minus bias,0,1
+weight,/program/nodes/7/weight/1/0,0,1,row 1 on basis 0 minus bias,0,1
+weight,/program/nodes/7/weight/1/1,1/4,65541/262148,row 1 on basis 1 minus bias,1/4,65541/262148
+weight,/program/nodes/7/weight/1/2,-1/8,-65529/524296,row 1 on basis 2 minus bias,-1/8,-65529/524296
+weight,/program/nodes/7/weight/2/0,1/8,65545/524296,row 2 on basis 0 minus bias,1/8,65545/524296
+weight,/program/nodes/7/weight/2/1,0,1,row 2 on basis 1 minus bias,0,1
+weight,/program/nodes/7/weight/2/2,1/4,65541/262148,row 2 on basis 2 minus bias,1/4,65541/262148
+other,/program/nodes/8/op,clock,clock_,stored term,clock,clock_
+other,/program/nodes/8/id,out5,out5_,stored term,out5,out5_
+other,/program/nodes/8/src,iter5,iter5_,stored term,iter5,iter5_
+other,/program/nodes/9/op,lut,lut_,stored term,lut,lut_
+other,/program/nodes/9/id,lut4,lut4_,stored term,lut4,lut4_
+other,/program/nodes/9/src,pair,pair_,stored term,pair,pair_
+other,/program/nodes/9/bits,4,5,stored term,4,5
+other,/program/nodes/9/group,64,65,stored term,64,65
+lut,/program/nodes/9/lut/0,-1399/512,-91685751/33554944,lookup 0 at unit gain,-1399/512,-91685751/33554944
+lut,/program/nodes/9/lut/1,-1059/512,-69403171/33554944,lookup 1 at unit gain,-1059/512,-69403171/33554944
+lut,/program/nodes/9/lut/2,-1657/1024,-108593785/67109888,lookup 2 at unit gain,-1657/1024,-108593785/67109888
+lut,/program/nodes/9/lut/3,-643/512,-42139779/33554944,lookup 3 at unit gain,-643/512,-42139779/33554944
+lut,/program/nodes/9/lut/4,-965/1024,-63242181/67109888,lookup 4 at unit gain,-965/1024,-63242181/67109888
+lut,/program/nodes/9/lut/5,-1345/2048,-88145217/134219776,lookup 5 at unit gain,-1345/2048,-88145217/134219776
+lut,/program/nodes/9/lut/6,-1589/4096,-104134197/268439552,lookup 6 at unit gain,-1589/4096,-104134197/268439552
+lut,/program/nodes/9/lut/7,-263/2048,-17234183/134219776,lookup 7 at unit gain,-263/2048,-17234183/134219776
+lut,/program/nodes/9/lut/8,263/2048,17238279/134219776,lookup 8 at unit gain,263/2048,17238279/134219776
+lut,/program/nodes/9/lut/9,1589/4096,104142389/268439552,lookup 9 at unit gain,1589/4096,104142389/268439552
+lut,/program/nodes/9/lut/10,1345/2048,88149313/134219776,lookup 10 at unit gain,1345/2048,88149313/134219776
+lut,/program/nodes/9/lut/11,965/1024,63244229/67109888,lookup 11 at unit gain,965/1024,63244229/67109888
+lut,/program/nodes/9/lut/12,643/512,42140803/33554944,lookup 12 at unit gain,643/512,42140803/33554944
+lut,/program/nodes/9/lut/13,1657/1024,108595833/67109888,lookup 13 at unit gain,1657/1024,108595833/67109888
+lut,/program/nodes/9/lut/14,1059/512,69404195/33554944,lookup 14 at unit gain,1059/512,69404195/33554944
+lut,/program/nodes/9/lut/15,1399/512,91686775/33554944,lookup 15 at unit gain,1399/512,91686775/33554944
+codes,/program/nodes/9/codes/0/0,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/1,2,3,stored term,2,3
+codes,/program/nodes/9/codes/0/2,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/3,9,10,stored term,9,10
+codes,/program/nodes/9/codes/0/4,12,13,stored term,12,13
+codes,/program/nodes/9/codes/0/5,0,1,stored term,0,1
+codes,/program/nodes/9/codes/0/6,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/7,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/8,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/9,1,2,stored term,1,2
+codes,/program/nodes/9/codes/0/10,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/11,9,10,stored term,9,10
+codes,/program/nodes/9/codes/0/12,12,13,stored term,12,13
+codes,/program/nodes/9/codes/0/13,3,4,stored term,3,4
+codes,/program/nodes/9/codes/0/14,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/15,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/16,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/17,1,2,stored term,1,2
+codes,/program/nodes/9/codes/0/18,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/19,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/20,13,14,stored term,13,14
+codes,/program/nodes/9/codes/0/21,3,4,stored term,3,4
+codes,/program/nodes/9/codes/0/22,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/23,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/24,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/25,1,2,stored term,1,2
+codes,/program/nodes/9/codes/0/26,9,10,stored term,9,10
+codes,/program/nodes/9/codes/0/27,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/28,13,14,stored term,13,14
+codes,/program/nodes/9/codes/0/29,3,4,stored term,3,4
+codes,/program/nodes/9/codes/0/30,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/31,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/32,12,13,stored term,12,13
+codes,/program/nodes/9/codes/0/33,0,1,stored term,0,1
+codes,/program/nodes/9/codes/0/34,9,10,stored term,9,10
+codes,/program/nodes/9/codes/0/35,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/36,13,14,stored term,13,14
+codes,/program/nodes/9/codes/0/37,2,3,stored term,2,3
+codes,/program/nodes/9/codes/0/38,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/39,9,10,stored term,9,10
+codes,/program/nodes/9/codes/0/40,12,13,stored term,12,13
+codes,/program/nodes/9/codes/0/41,0,1,stored term,0,1
+codes,/program/nodes/9/codes/0/42,9,10,stored term,9,10
+codes,/program/nodes/9/codes/0/43,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/44,13,14,stored term,13,14
+codes,/program/nodes/9/codes/0/45,2,3,stored term,2,3
+codes,/program/nodes/9/codes/0/46,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/47,9,10,stored term,9,10
+codes,/program/nodes/9/codes/0/48,12,13,stored term,12,13
+codes,/program/nodes/9/codes/0/49,0,1,stored term,0,1
+codes,/program/nodes/9/codes/0/50,9,10,stored term,9,10
+codes,/program/nodes/9/codes/0/51,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/52,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/53,2,3,stored term,2,3
+codes,/program/nodes/9/codes/0/54,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/55,9,10,stored term,9,10
+codes,/program/nodes/9/codes/0/56,12,13,stored term,12,13
+codes,/program/nodes/9/codes/0/57,0,1,stored term,0,1
+codes,/program/nodes/9/codes/0/58,10,11,stored term,10,11
+codes,/program/nodes/9/codes/0/59,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/60,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/61,1,2,stored term,1,2
+codes,/program/nodes/9/codes/0/62,11,12,stored term,11,12
+codes,/program/nodes/9/codes/0/63,9,10,stored term,9,10
+codes,/program/nodes/9/codes/1/0,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/1,13,14,stored term,13,14
+codes,/program/nodes/9/codes/1/2,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/3,6,7,stored term,6,7
+codes,/program/nodes/9/codes/1/4,3,4,stored term,3,4
+codes,/program/nodes/9/codes/1/5,15,16,stored term,15,16
+codes,/program/nodes/9/codes/1/6,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/7,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/8,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/9,14,15,stored term,14,15
+codes,/program/nodes/9/codes/1/10,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/11,6,7,stored term,6,7
+codes,/program/nodes/9/codes/1/12,3,4,stored term,3,4
+codes,/program/nodes/9/codes/1/13,12,13,stored term,12,13
+codes,/program/nodes/9/codes/1/14,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/15,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/16,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/17,14,15,stored term,14,15
+codes,/program/nodes/9/codes/1/18,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/19,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/20,2,3,stored term,2,3
+codes,/program/nodes/9/codes/1/21,12,13,stored term,12,13
+codes,/program/nodes/9/codes/1/22,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/23,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/24,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/25,14,15,stored term,14,15
+codes,/program/nodes/9/codes/1/26,6,7,stored term,6,7
+codes,/program/nodes/9/codes/1/27,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/28,2,3,stored term,2,3
+codes,/program/nodes/9/codes/1/29,12,13,stored term,12,13
+codes,/program/nodes/9/codes/1/30,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/31,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/32,3,4,stored term,3,4
+codes,/program/nodes/9/codes/1/33,15,16,stored term,15,16
+codes,/program/nodes/9/codes/1/34,6,7,stored term,6,7
+codes,/program/nodes/9/codes/1/35,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/36,2,3,stored term,2,3
+codes,/program/nodes/9/codes/1/37,13,14,stored term,13,14
+codes,/program/nodes/9/codes/1/38,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/39,6,7,stored term,6,7
+codes,/program/nodes/9/codes/1/40,3,4,stored term,3,4
+codes,/program/nodes/9/codes/1/41,15,16,stored term,15,16
+codes,/program/nodes/9/codes/1/42,6,7,stored term,6,7
+codes,/program/nodes/9/codes/1/43,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/44,2,3,stored term,2,3
+codes,/program/nodes/9/codes/1/45,13,14,stored term,13,14
+codes,/program/nodes/9/codes/1/46,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/47,6,7,stored term,6,7
+codes,/program/nodes/9/codes/1/48,3,4,stored term,3,4
+codes,/program/nodes/9/codes/1/49,15,16,stored term,15,16
+codes,/program/nodes/9/codes/1/50,6,7,stored term,6,7
+codes,/program/nodes/9/codes/1/51,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/52,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/53,13,14,stored term,13,14
+codes,/program/nodes/9/codes/1/54,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/55,6,7,stored term,6,7
+codes,/program/nodes/9/codes/1/56,3,4,stored term,3,4
+codes,/program/nodes/9/codes/1/57,15,16,stored term,15,16
+codes,/program/nodes/9/codes/1/58,5,6,stored term,5,6
+codes,/program/nodes/9/codes/1/59,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/60,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/61,14,15,stored term,14,15
+codes,/program/nodes/9/codes/1/62,4,5,stored term,4,5
+codes,/program/nodes/9/codes/1/63,6,7,stored term,6,7
+codes,/program/nodes/9/codes/2/0,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/1,1,2,stored term,1,2
+codes,/program/nodes/9/codes/2/2,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/3,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/4,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/5,0,1,stored term,0,1
+codes,/program/nodes/9/codes/2/6,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/7,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/8,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/9,1,2,stored term,1,2
+codes,/program/nodes/9/codes/2/10,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/11,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/12,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/13,3,4,stored term,3,4
+codes,/program/nodes/9/codes/2/14,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/15,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/16,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/17,1,2,stored term,1,2
+codes,/program/nodes/9/codes/2/18,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/19,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/20,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/21,3,4,stored term,3,4
+codes,/program/nodes/9/codes/2/22,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/23,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/24,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/25,1,2,stored term,1,2
+codes,/program/nodes/9/codes/2/26,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/27,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/28,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/29,3,4,stored term,3,4
+codes,/program/nodes/9/codes/2/30,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/31,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/32,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/33,0,1,stored term,0,1
+codes,/program/nodes/9/codes/2/34,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/35,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/36,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/37,3,4,stored term,3,4
+codes,/program/nodes/9/codes/2/38,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/39,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/40,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/41,0,1,stored term,0,1
+codes,/program/nodes/9/codes/2/42,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/43,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/44,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/45,1,2,stored term,1,2
+codes,/program/nodes/9/codes/2/46,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/47,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/48,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/49,0,1,stored term,0,1
+codes,/program/nodes/9/codes/2/50,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/51,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/52,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/53,1,2,stored term,1,2
+codes,/program/nodes/9/codes/2/54,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/55,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/56,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/57,0,1,stored term,0,1
+codes,/program/nodes/9/codes/2/58,14,15,stored term,14,15
+codes,/program/nodes/9/codes/2/59,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/60,12,13,stored term,12,13
+codes,/program/nodes/9/codes/2/61,1,2,stored term,1,2
+codes,/program/nodes/9/codes/2/62,15,16,stored term,15,16
+codes,/program/nodes/9/codes/2/63,12,13,stored term,12,13
+scales,/program/nodes/9/scales/0/0,683/32,44761803/2097184,row 0 group 0 lookup 0,-955517/16384,-62621762397/1073758208
+scales,/program/nodes/9/scales/1/0,683/32,44761803/2097184,row 1 group 0 lookup 0,-955517/16384,-62621762397/1073758208
+scales,/program/nodes/9/scales/2/0,441/64,28901881/4194368,row 2 group 0 lookup 0,-616959/32768,-40433731519/2147516416
+tolerance,/program/nodes/9/tolerance/0/0,683/1024,44762795/67109888,stored term,683/1024,44762795/67109888
+tolerance,/program/nodes/9/tolerance/1/0,683/1024,44762795/67109888,stored term,683/1024,44762795/67109888
+tolerance,/program/nodes/9/tolerance/2/0,441/2048,28903865/134219776,stored term,441/2048,28903865/134219776
+bias,/program/nodes/9/bias/0,0,1,stored term,0,1
+bias,/program/nodes/9/bias/1,0,1,stored term,0,1
+bias,/program/nodes/9/bias/2,0,1,stored term,0,1
+other,/program/nodes/10/op,error,error_,stored term,error,error_
+other,/program/nodes/10/id,noisy4,noisy4_,stored term,noisy4,noisy4_
+other,/program/nodes/10/src,lut4,lut4_,stored term,lut4,lut4_
+radius,/program/nodes/10/radius/0,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/10/radius/1,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/10/radius/2,1/8,65545/524296,stored term,1/8,65545/524296
+other,/program/nodes/11/op,loop,loop_,stored term,loop,loop_
+other,/program/nodes/11/id,iter4,iter4_,stored term,iter4,iter4_
+other,/program/nodes/11/src,noisy4,noisy4_,stored term,noisy4,noisy4_
+other,/program/nodes/11/steps,4,5,stored term,4,5
+weight,/program/nodes/11/weight/0/0,1/4,65541/262148,row 0 on basis 0 minus bias,1/4,65541/262148
+weight,/program/nodes/11/weight/0/1,1/8,65545/524296,row 0 on basis 1 minus bias,1/8,65545/524296
+weight,/program/nodes/11/weight/0/2,0,1,row 0 on basis 2 minus bias,0,1
+weight,/program/nodes/11/weight/1/0,0,1,row 1 on basis 0 minus bias,0,1
+weight,/program/nodes/11/weight/1/1,1/4,65541/262148,row 1 on basis 1 minus bias,1/4,65541/262148
+weight,/program/nodes/11/weight/1/2,-1/8,-65529/524296,row 1 on basis 2 minus bias,-1/8,-65529/524296
+weight,/program/nodes/11/weight/2/0,1/8,65545/524296,row 2 on basis 0 minus bias,1/8,65545/524296
+weight,/program/nodes/11/weight/2/1,0,1,row 2 on basis 1 minus bias,0,1
+weight,/program/nodes/11/weight/2/2,1/4,65541/262148,row 2 on basis 2 minus bias,1/4,65541/262148
+other,/program/nodes/12/op,clock,clock_,stored term,clock,clock_
+other,/program/nodes/12/id,out4,out4_,stored term,out4,out4_
+other,/program/nodes/12/src,iter4,iter4_,stored term,iter4,iter4_
+other,/program/nodes/13/op,lut,lut_,stored term,lut,lut_
+other,/program/nodes/13/id,lut3,lut3_,stored term,lut3,lut3_
+other,/program/nodes/13/src,pair,pair_,stored term,pair,pair_
+other,/program/nodes/13/bits,3,4,stored term,3,4
+other,/program/nodes/13/group,64,65,stored term,64,65
+lut,/program/nodes/13/lut/0,-4845750926320771/2251799813685248,-317573726658470683779/147576204389490098176,lookup 0 at unit gain,-4845750926320771/2251799813685248,-317573726658470683779/147576204389490098176
+lut,/program/nodes/13/lut/1,-756553666578469/562949953421312,-49581694696599701541/36894051097372524544,lookup 1 at unit gain,-756553666578469/562949953421312,-49581694696599701541/36894051097372524544
+lut,/program/nodes/13/lut/2,-6809490194596255/9007199254740992,-446264551684000022943/590304817557960392704,lookup 2 at unit gain,-6809490194596255/9007199254740992,-446264551684000022943/590304817557960392704
+lut,/program/nodes/13/lut/3,-4415224230874709/18014398509481984,-289342536020326321749/1180609635115920785408,lookup 3 at unit gain,-4415224230874709/18014398509481984,-289342536020326321749/1180609635115920785408
+lut,/program/nodes/13/lut/4,4415224230874709/18014398509481984,289378564817345285717/1180609635115920785408,lookup 4 at unit gain,4415224230874709/18014398509481984,289378564817345285717/1180609635115920785408
+lut,/program/nodes/13/lut/5,6809490194596255/9007199254740992,446282566082509504927/590304817557960392704,lookup 5 at unit gain,6809490194596255/9007199254740992,446282566082509504927/590304817557960392704
+lut,/program/nodes/13/lut/6,756553666578469/562949953421312,49582820596506544165/36894051097372524544,lookup 6 at unit gain,756553666578469/562949953421312,49582820596506544165/36894051097372524544
+lut,/program/nodes/13/lut/7,4845750926320771/2251799813685248,317578230258098054275/147576204389490098176,lookup 7 at unit gain,4845750926320771/2251799813685248,317578230258098054275/147576204389490098176
+codes,/program/nodes/13/codes/0/0,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/1,1,2,stored term,1,2
+codes,/program/nodes/13/codes/0/2,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/3,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/4,6,7,stored term,6,7
+codes,/program/nodes/13/codes/0/5,0,1,stored term,0,1
+codes,/program/nodes/13/codes/0/6,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/7,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/8,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/9,1,2,stored term,1,2
+codes,/program/nodes/13/codes/0/10,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/11,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/12,6,7,stored term,6,7
+codes,/program/nodes/13/codes/0/13,1,2,stored term,1,2
+codes,/program/nodes/13/codes/0/14,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/15,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/16,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/17,1,2,stored term,1,2
+codes,/program/nodes/13/codes/0/18,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/19,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/20,6,7,stored term,6,7
+codes,/program/nodes/13/codes/0/21,1,2,stored term,1,2
+codes,/program/nodes/13/codes/0/22,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/23,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/24,6,7,stored term,6,7
+codes,/program/nodes/13/codes/0/25,1,2,stored term,1,2
+codes,/program/nodes/13/codes/0/26,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/27,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/28,6,7,stored term,6,7
+codes,/program/nodes/13/codes/0/29,1,2,stored term,1,2
+codes,/program/nodes/13/codes/0/30,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/31,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/32,6,7,stored term,6,7
+codes,/program/nodes/13/codes/0/33,0,1,stored term,0,1
+codes,/program/nodes/13/codes/0/34,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/35,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/36,6,7,stored term,6,7
+codes,/program/nodes/13/codes/0/37,1,2,stored term,1,2
+codes,/program/nodes/13/codes/0/38,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/39,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/40,6,7,stored term,6,7
+codes,/program/nodes/13/codes/0/41,0,1,stored term,0,1
+codes,/program/nodes/13/codes/0/42,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/43,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/44,6,7,stored term,6,7
+codes,/program/nodes/13/codes/0/45,1,2,stored term,1,2
+codes,/program/nodes/13/codes/0/46,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/47,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/48,6,7,stored term,6,7
+codes,/program/nodes/13/codes/0/49,0,1,stored term,0,1
+codes,/program/nodes/13/codes/0/50,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/51,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/52,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/53,1,2,stored term,1,2
+codes,/program/nodes/13/codes/0/54,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/55,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/56,6,7,stored term,6,7
+codes,/program/nodes/13/codes/0/57,0,1,stored term,0,1
+codes,/program/nodes/13/codes/0/58,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/59,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/60,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/61,1,2,stored term,1,2
+codes,/program/nodes/13/codes/0/62,5,6,stored term,5,6
+codes,/program/nodes/13/codes/0/63,5,6,stored term,5,6
+codes,/program/nodes/13/codes/1/0,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/1,6,7,stored term,6,7
+codes,/program/nodes/13/codes/1/2,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/3,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/4,1,2,stored term,1,2
+codes,/program/nodes/13/codes/1/5,7,8,stored term,7,8
+codes,/program/nodes/13/codes/1/6,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/7,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/8,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/9,6,7,stored term,6,7
+codes,/program/nodes/13/codes/1/10,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/11,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/12,1,2,stored term,1,2
+codes,/program/nodes/13/codes/1/13,6,7,stored term,6,7
+codes,/program/nodes/13/codes/1/14,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/15,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/16,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/17,6,7,stored term,6,7
+codes,/program/nodes/13/codes/1/18,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/19,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/20,1,2,stored term,1,2
+codes,/program/nodes/13/codes/1/21,6,7,stored term,6,7
+codes,/program/nodes/13/codes/1/22,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/23,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/24,1,2,stored term,1,2
+codes,/program/nodes/13/codes/1/25,6,7,stored term,6,7
+codes,/program/nodes/13/codes/1/26,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/27,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/28,1,2,stored term,1,2
+codes,/program/nodes/13/codes/1/29,6,7,stored term,6,7
+codes,/program/nodes/13/codes/1/30,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/31,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/32,1,2,stored term,1,2
+codes,/program/nodes/13/codes/1/33,7,8,stored term,7,8
+codes,/program/nodes/13/codes/1/34,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/35,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/36,1,2,stored term,1,2
+codes,/program/nodes/13/codes/1/37,6,7,stored term,6,7
+codes,/program/nodes/13/codes/1/38,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/39,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/40,1,2,stored term,1,2
+codes,/program/nodes/13/codes/1/41,7,8,stored term,7,8
+codes,/program/nodes/13/codes/1/42,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/43,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/44,1,2,stored term,1,2
+codes,/program/nodes/13/codes/1/45,6,7,stored term,6,7
+codes,/program/nodes/13/codes/1/46,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/47,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/48,1,2,stored term,1,2
+codes,/program/nodes/13/codes/1/49,7,8,stored term,7,8
+codes,/program/nodes/13/codes/1/50,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/51,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/52,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/53,6,7,stored term,6,7
+codes,/program/nodes/13/codes/1/54,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/55,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/56,1,2,stored term,1,2
+codes,/program/nodes/13/codes/1/57,7,8,stored term,7,8
+codes,/program/nodes/13/codes/1/58,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/59,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/60,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/61,6,7,stored term,6,7
+codes,/program/nodes/13/codes/1/62,2,3,stored term,2,3
+codes,/program/nodes/13/codes/1/63,2,3,stored term,2,3
+codes,/program/nodes/13/codes/2/0,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/1,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/2,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/3,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/4,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/5,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/6,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/7,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/8,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/9,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/10,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/11,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/12,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/13,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/14,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/15,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/16,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/17,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/18,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/19,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/20,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/21,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/22,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/23,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/24,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/25,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/26,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/27,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/28,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/29,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/30,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/31,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/32,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/33,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/34,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/35,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/36,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/37,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/38,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/39,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/40,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/41,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/42,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/43,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/44,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/45,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/46,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/47,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/48,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/49,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/50,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/51,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/52,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/53,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/54,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/55,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/56,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/57,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/58,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/59,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/60,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/61,0,1,stored term,0,1
+codes,/program/nodes/13/codes/2/62,7,8,stored term,7,8
+codes,/program/nodes/13/codes/2/63,7,8,stored term,7,8
+scales,/program/nodes/13/scales/0/0,765/32,50135837/2097184,row 0 group 0 lookup 0,-3706999458635389815/72057594037927936,-242945778584617184570327/4722438540463683141632
+scales,/program/nodes/13/scales/1/0,765/32,50135837/2097184,row 1 group 0 lookup 0,-3706999458635389815/72057594037927936,-242945778584617184570327/4722438540463683141632
+scales,/program/nodes/13/scales/2/0,425/64,27853289/4194368,row 2 group 0 lookup 0,-2059444143686327675/144115188075855872,-134970100972830141365819/9444877080927366283264
+tolerance,/program/nodes/13/tolerance/0/0,765/1024,50136829/67109888,stored term,765/1024,50136829/67109888
+tolerance,/program/nodes/13/tolerance/1/0,765/1024,50136829/67109888,stored term,765/1024,50136829/67109888
+tolerance,/program/nodes/13/tolerance/2/0,425/2048,27855273/134219776,stored term,425/2048,27855273/134219776
+bias,/program/nodes/13/bias/0,0,1,stored term,0,1
+bias,/program/nodes/13/bias/1,0,1,stored term,0,1
+bias,/program/nodes/13/bias/2,0,1,stored term,0,1
+other,/program/nodes/14/op,error,error_,stored term,error,error_
+other,/program/nodes/14/id,noisy3,noisy3_,stored term,noisy3,noisy3_
+other,/program/nodes/14/src,lut3,lut3_,stored term,lut3,lut3_
+radius,/program/nodes/14/radius/0,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/14/radius/1,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/14/radius/2,1/8,65545/524296,stored term,1/8,65545/524296
+other,/program/nodes/15/op,loop,loop_,stored term,loop,loop_
+other,/program/nodes/15/id,iter3,iter3_,stored term,iter3,iter3_
+other,/program/nodes/15/src,noisy3,noisy3_,stored term,noisy3,noisy3_
+other,/program/nodes/15/steps,4,5,stored term,4,5
+weight,/program/nodes/15/weight/0/0,1/4,65541/262148,row 0 on basis 0 minus bias,1/4,65541/262148
+weight,/program/nodes/15/weight/0/1,1/8,65545/524296,row 0 on basis 1 minus bias,1/8,65545/524296
+weight,/program/nodes/15/weight/0/2,0,1,row 0 on basis 2 minus bias,0,1
+weight,/program/nodes/15/weight/1/0,0,1,row 1 on basis 0 minus bias,0,1
+weight,/program/nodes/15/weight/1/1,1/4,65541/262148,row 1 on basis 1 minus bias,1/4,65541/262148
+weight,/program/nodes/15/weight/1/2,-1/8,-65529/524296,row 1 on basis 2 minus bias,-1/8,-65529/524296
+weight,/program/nodes/15/weight/2/0,1/8,65545/524296,row 2 on basis 0 minus bias,1/8,65545/524296
+weight,/program/nodes/15/weight/2/1,0,1,row 2 on basis 1 minus bias,0,1
+weight,/program/nodes/15/weight/2/2,1/4,65541/262148,row 2 on basis 2 minus bias,1/4,65541/262148
+other,/program/nodes/16/op,clock,clock_,stored term,clock,clock_
+other,/program/nodes/16/id,out3,out3_,stored term,out3,out3_
+other,/program/nodes/16/src,iter3,iter3_,stored term,iter3,iter3_
+other,/program/nodes/17/op,lut,lut_,stored term,lut,lut_
+other,/program/nodes/17/id,lut2,lut2_,stored term,lut2,lut2_
+other,/program/nodes/17/src,pair,pair_,stored term,pair,pair_
+other,/program/nodes/17/bits,2,3,stored term,2,3
+other,/program/nodes/17/group,64,65,stored term,64,65
+lut,/program/nodes/17/lut/0,-1,-65536/65537,lookup 0 at unit gain,-1,-65536/65537
+lut,/program/nodes/17/lut/1,-32/87,-2097097/5701719,lookup 1 at unit gain,-32/87,-2097097/5701719
+lut,/program/nodes/17/lut/2,32/87,2097271/5701719,lookup 2 at unit gain,32/87,2097271/5701719
+lut,/program/nodes/17/lut/3,1,65538/65537,lookup 3 at unit gain,1,65538/65537
+codes,/program/nodes/17/codes/0/0,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/1,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/2,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/3,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/4,3,4,stored term,3,4
+codes,/program/nodes/17/codes/0/5,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/6,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/7,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/8,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/9,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/10,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/11,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/12,3,4,stored term,3,4
+codes,/program/nodes/17/codes/0/13,1,2,stored term,1,2
+codes,/program/nodes/17/codes/0/14,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/15,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/16,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/17,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/18,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/19,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/20,3,4,stored term,3,4
+codes,/program/nodes/17/codes/0/21,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/22,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/23,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/24,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/25,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/26,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/27,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/28,3,4,stored term,3,4
+codes,/program/nodes/17/codes/0/29,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/30,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/31,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/32,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/33,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/34,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/35,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/36,3,4,stored term,3,4
+codes,/program/nodes/17/codes/0/37,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/38,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/39,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/40,3,4,stored term,3,4
+codes,/program/nodes/17/codes/0/41,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/42,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/43,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/44,3,4,stored term,3,4
+codes,/program/nodes/17/codes/0/45,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/46,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/47,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/48,3,4,stored term,3,4
+codes,/program/nodes/17/codes/0/49,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/50,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/51,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/52,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/53,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/54,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/55,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/56,3,4,stored term,3,4
+codes,/program/nodes/17/codes/0/57,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/58,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/59,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/60,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/61,0,1,stored term,0,1
+codes,/program/nodes/17/codes/0/62,2,3,stored term,2,3
+codes,/program/nodes/17/codes/0/63,2,3,stored term,2,3
+codes,/program/nodes/17/codes/1/0,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/1,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/2,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/3,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/4,0,1,stored term,0,1
+codes,/program/nodes/17/codes/1/5,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/6,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/7,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/8,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/9,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/10,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/11,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/12,0,1,stored term,0,1
+codes,/program/nodes/17/codes/1/13,2,3,stored term,2,3
+codes,/program/nodes/17/codes/1/14,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/15,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/16,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/17,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/18,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/19,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/20,0,1,stored term,0,1
+codes,/program/nodes/17/codes/1/21,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/22,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/23,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/24,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/25,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/26,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/27,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/28,0,1,stored term,0,1
+codes,/program/nodes/17/codes/1/29,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/30,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/31,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/32,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/33,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/34,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/35,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/36,0,1,stored term,0,1
+codes,/program/nodes/17/codes/1/37,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/38,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/39,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/40,0,1,stored term,0,1
+codes,/program/nodes/17/codes/1/41,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/42,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/43,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/44,0,1,stored term,0,1
+codes,/program/nodes/17/codes/1/45,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/46,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/47,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/48,0,1,stored term,0,1
+codes,/program/nodes/17/codes/1/49,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/50,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/51,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/52,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/53,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/54,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/55,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/56,0,1,stored term,0,1
+codes,/program/nodes/17/codes/1/57,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/58,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/59,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/60,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/61,3,4,stored term,3,4
+codes,/program/nodes/17/codes/1/62,1,2,stored term,1,2
+codes,/program/nodes/17/codes/1/63,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/0,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/1,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/2,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/3,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/4,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/5,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/6,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/7,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/8,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/9,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/10,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/11,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/12,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/13,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/14,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/15,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/16,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/17,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/18,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/19,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/20,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/21,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/22,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/23,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/24,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/25,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/26,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/27,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/28,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/29,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/30,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/31,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/32,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/33,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/34,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/35,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/36,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/37,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/38,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/39,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/40,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/41,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/42,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/43,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/44,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/45,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/46,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/47,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/48,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/49,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/50,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/51,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/52,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/53,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/54,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/55,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/56,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/57,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/58,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/59,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/60,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/61,1,2,stored term,1,2
+codes,/program/nodes/17/codes/2/62,2,3,stored term,2,3
+codes,/program/nodes/17/codes/2/63,2,3,stored term,2,3
+scales,/program/nodes/17/scales/0/0,319/8,20906311/524296,row 0 group 0 lookup 0,-319/8,-20906311/524296
+scales,/program/nodes/17/scales/1/0,319/8,20906311/524296,row 1 group 0 lookup 0,-319/8,-20906311/524296
+scales,/program/nodes/17/scales/2/0,319/8,20906311/524296,row 2 group 0 lookup 0,-319/8,-20906311/524296
+tolerance,/program/nodes/17/tolerance/0/0,319/256,20906559/16777472,stored term,319/256,20906559/16777472
+tolerance,/program/nodes/17/tolerance/1/0,319/256,20906559/16777472,stored term,319/256,20906559/16777472
+tolerance,/program/nodes/17/tolerance/2/0,319/256,20906559/16777472,stored term,319/256,20906559/16777472
+bias,/program/nodes/17/bias/0,0,1,stored term,0,1
+bias,/program/nodes/17/bias/1,0,1,stored term,0,1
+bias,/program/nodes/17/bias/2,0,1,stored term,0,1
+other,/program/nodes/18/op,error,error_,stored term,error,error_
+other,/program/nodes/18/id,noisy2,noisy2_,stored term,noisy2,noisy2_
+other,/program/nodes/18/src,lut2,lut2_,stored term,lut2,lut2_
+radius,/program/nodes/18/radius/0,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/18/radius/1,1/8,65545/524296,stored term,1/8,65545/524296
+radius,/program/nodes/18/radius/2,1/8,65545/524296,stored term,1/8,65545/524296
+other,/program/nodes/19/op,loop,loop_,stored term,loop,loop_
+other,/program/nodes/19/id,iter2,iter2_,stored term,iter2,iter2_
+other,/program/nodes/19/src,noisy2,noisy2_,stored term,noisy2,noisy2_
+other,/program/nodes/19/steps,4,5,stored term,4,5
+weight,/program/nodes/19/weight/0/0,1/4,65541/262148,row 0 on basis 0 minus bias,1/4,65541/262148
+weight,/program/nodes/19/weight/0/1,1/8,65545/524296,row 0 on basis 1 minus bias,1/8,65545/524296
+weight,/program/nodes/19/weight/0/2,0,1,row 0 on basis 2 minus bias,0,1
+weight,/program/nodes/19/weight/1/0,0,1,row 1 on basis 0 minus bias,0,1
+weight,/program/nodes/19/weight/1/1,1/4,65541/262148,row 1 on basis 1 minus bias,1/4,65541/262148
+weight,/program/nodes/19/weight/1/2,-1/8,-65529/524296,row 1 on basis 2 minus bias,-1/8,-65529/524296
+weight,/program/nodes/19/weight/2/0,1/8,65545/524296,row 2 on basis 0 minus bias,1/8,65545/524296
+weight,/program/nodes/19/weight/2/1,0,1,row 2 on basis 1 minus bias,0,1
+weight,/program/nodes/19/weight/2/2,1/4,65541/262148,row 2 on basis 2 minus bias,1/4,65541/262148
+other,/program/nodes/20/op,clock,clock_,stored term,clock,clock_
+other,/program/nodes/20/id,out2,out2_,stored term,out2,out2_
+other,/program/nodes/20/src,iter2,iter2_,stored term,iter2,iter2_
+other,/program/outputs/0,outref,outref_,stored term,outref,outref_
+other,/program/outputs/1,out5,out5_,stored term,out5,out5_
+other,/program/outputs/2,out4,out4_,stored term,out4,out4_
+other,/program/outputs/3,out3,out3_,stored term,out3,out3_
+other,/program/outputs/4,out2,out2_,stored term,out2,out2_
+other,/program/max_lipschitz,8000,8001,stored term,8000,8001
+min_margin,/program/min_margin,100,101,exact margin term,100,101
+margins,/proof/guards/outref/margins/1,82987993/10240,5438784107481/671098880,exact margin term,82987993/10240,5438784107481/671098880
+margins,/proof/guards/outref/margins/2,19974531/20480,1309070858627/1342197760,exact margin term,19974531/20480,1309070858627/1342197760
+certified_margin,/proof/guards/outref/certified_margin,19974531/20480,1309070858627/1342197760,exact margin term,19974531/20480,1309070858627/1342197760
+lipschitz,/proof/guards/outref/lipschitz,21924/5,1436833193/327685,stored term,21924/5,1436833193/327685
+future_pair_budget,/proof/guards/outref/future_pair_budget,3211449/20480,210468753593/1342197760,stored term,3211449/20480,210468753593/1342197760
+margins,/proof/guards/out5/margins/1,9481590274721/1218969600,621394983053359777/79887610675200,exact margin term,9481590274721/1218969600,621394983053359777/79887610675200
+margins,/proof/guards/out5/margins/2,305763647687/406323200,20038832584786119/26629203558400,exact margin term,305763647687/406323200,20038832584786119/26629203558400
+certified_margin,/proof/guards/out5/certified_margin,305763647687/406323200,20038832584786119/26629203558400,exact margin term,305763647687/406323200,20038832584786119/26629203558400
+lipschitz,/proof/guards/out5/lipschitz,224239631/49600,14695992746447/3250635200,stored term,224239631/49600,14695992746447/3250635200
+future_pair_budget,/proof/guards/out5/future_pair_budget,130920704121/812646400,8580150998624377/53258407116800,stored term,130920704121/812646400,8580150998624377/53258407116800
+margins,/proof/guards/out4/margins/1,333746711548131/42949672960,21872758277679534307/2814792716779520,exact margin term,333746711548131/42949672960,21872758277679534307/2814792716779520
+margins,/proof/guards/out4/margins/2,63639414249007/85899345920,4170736377536517679/5629585433559040,exact margin term,63639414249007/85899345920,4170736377536517679/5629585433559040
+certified_margin,/proof/guards/out4/certified_margin,63639414249007/85899345920,4170736377536517679/5629585433559040,exact margin term,63639414249007/85899345920,4170736377536517679/5629585433559040
+lipschitz,/proof/guards/out4/lipschitz,5875624293/1310720,385070790601061/85900656640,stored term,5875624293/1310720,385070790601061/85900656640
+future_pair_budget,/proof/guards/out4/future_pair_budget,6928817345229/42949672960,454093945303945933/2814792716779520,stored term,6928817345229/42949672960,454093945303945933/2814792716779520
+margins,/proof/guards/out3/margins/1,559837629777803451810477305/75557863725914323419136,36690078818305768547217574556921/4951835715005247013919916032,exact margin term,559837629777803451810477305/75557863725914323419136,36690078818305768547217574556921/4951835715005247013919916032
+margins,/proof/guards/out3/margins/2,92210719882755210924301325/151115727451828646838272,6043214100071855710174582774797/9903671430010494027839832064,exact margin term,92210719882755210924301325/151115727451828646838272,6043214100071855710174582774797/9903671430010494027839832064
+certified_margin,/proof/guards/out3/certified_margin,92210719882755210924301325/151115727451828646838272,6043214100071855710174582774797/9903671430010494027839832064,exact margin term,92210719882755210924301325/151115727451828646838272,6043214100071855710174582774797/9903671430010494027839832064
+lipschitz,/proof/guards/out3/lipschitz,21742060977575627599449/4611686018427387904,1424909454899059924412477017/302236066589675721064448,stored term,21742060977575627599449/4611686018427387904,1424909454899059924412477017/302236066589675721064448
+future_pair_budget,/proof/guards/out3/future_pair_budget,11756570724968888795890287/75557863725914323419136,770490451160149790930585158255/4951835715005247013919916032,stored term,11756570724968888795890287/75557863725914323419136,770490451160149790930585158255/4951835715005247013919916032
+margins,/proof/guards/out2/margins/1,9553842923/1310720,626130204955371/85900656640,exact margin term,9553842923/1310720,626130204955371/85900656640
+margins,/proof/guards/out2/margins/2,1275397031/2621440,83585697842087/171801313280,exact margin term,1275397031/2621440,83585697842087/171801313280
+certified_margin,/proof/guards/out2/certified_margin,1275397031/2621440,83585697842087/171801313280,exact margin term,1275397031/2621440,83585697842087/171801313280
+lipschitz,/proof/guards/out2/lipschitz,356587/80,23369642299/5242960,stored term,356587/80,23369642299/5242960
+future_pair_budget,/proof/guards/out2/future_pair_budget,203578317/1310720,13341913471949/85900656640,stored term,203578317/1310720,13341913471949/85900656640

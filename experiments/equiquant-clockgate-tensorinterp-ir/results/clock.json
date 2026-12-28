@@ -1,0 +1,772 @@
+{
+  "depth": 22,
+  "initial_denominator": 16384,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "per_seed": {
+    "ordinary": 1200,
+    "near_tie": 128,
+    "kurtosis": 128,
+    "delayed": 128
+  },
+  "q": "3/4",
+  "entropy_nats": "49/100",
+  "delta": "log(101/100)",
+  "kurtosis_of_absolute_anchor_margin": "6964437927014451787/220513416301350375",
+  "untimed_boundaries": {
+    "fixed_tie": {
+      "initial": [
+        8000,
+        8000,
+        384
+      ],
+      "anchor": [
+        8000,
+        8000,
+        384
+      ],
+      "full": [
+        0,
+        22
+      ],
+      "full_30": [
+        0,
+        30
+      ],
+      "l1": [
+        0,
+        22
+      ],
+      "fisher": [
+        0,
+        22
+      ]
+    },
+    "asymptotic_tie": {
+      "initial": [
+        8001,
+        7999,
+        384
+      ],
+      "anchor": [
+        8000,
+        8000,
+        384
+      ],
+      "full": [
+        0,
+        22
+      ],
+      "full_30": [
+        0,
+        30
+      ],
+      "l1": [
+        0,
+        22
+      ],
+      "fisher": [
+        0,
+        22
+      ]
+    },
+    "post_horizon_change": {
+      "initial": [
+        16382,
+        1,
+        1
+      ],
+      "anchor": [
+        8180,
+        8203,
+        1
+      ],
+      "full": [
+        0,
+        22
+      ],
+      "full_30": [
+        1,
+        30
+      ],
+      "l1": [
+        0,
+        22
+      ],
+      "fisher": [
+        0,
+        22
+      ]
+    },
+    "penultimate_certificate": {
+      "initial": [
+        12892,
+        3491,
+        1
+      ],
+      "anchor": [
+        8168,
+        8215,
+        1
+      ],
+      "full": [
+        1,
+        22
+      ],
+      "full_30": [
+        1,
+        30
+      ],
+      "l1": [
+        1,
+        21
+      ],
+      "fisher": [
+        1,
+        21
+      ]
+    }
+  },
+  "totals": {
+    "python": {
+      "full": {
+        "sequences": 15840,
+        "steps": 348480,
+        "early": 0,
+        "flips": 0,
+        "unstable": 0,
+        "median_ns": 493051981,
+        "reduction": "0",
+        "saved_percent": 0.0,
+        "flip_rate": "0",
+        "speedup": 1.0
+      },
+      "l1": {
+        "sequences": 15840,
+        "steps": 77018,
+        "early": 15840,
+        "flips": 0,
+        "unstable": 0,
+        "median_ns": 230447052,
+        "reduction": "135731/174240",
+        "saved_percent": 77.898875,
+        "flip_rate": "0",
+        "speedup": 2.139546
+      },
+      "fisher": {
+        "sequences": 15840,
+        "steps": 75721,
+        "early": 15840,
+        "flips": 0,
+        "unstable": 0,
+        "median_ns": 294085809,
+        "reduction": "272759/348480",
+        "saved_percent": 78.271063,
+        "flip_rate": "0",
+        "speedup": 1.676558
+      },
+      "entropy": {
+        "sequences": 15840,
+        "steps": 309324,
+        "early": 2626,
+        "flips": 1280,
+        "unstable": 1280,
+        "median_ns": 738017134,
+        "reduction": "3263/29040",
+        "saved_percent": 11.236226,
+        "flip_rate": "8/99",
+        "speedup": 0.668077
+      },
+      "delta": {
+        "sequences": 15840,
+        "steps": 231992,
+        "early": 14686,
+        "flips": 1897,
+        "unstable": 1897,
+        "median_ns": 465077384,
+        "reduction": "14561/43560",
+        "saved_percent": 33.427456,
+        "flip_rate": "1897/15840",
+        "speedup": 1.06015
+      }
+    },
+    "cpp": {
+      "full": {
+        "sequences": 15840,
+        "steps": 348480,
+        "early": 0,
+        "flips": 0,
+        "unstable": 0,
+        "median_ns": 1978084,
+        "reduction": "0",
+        "saved_percent": 0.0,
+        "flip_rate": "0",
+        "speedup": 1.0
+      },
+      "l1": {
+        "sequences": 15840,
+        "steps": 77018,
+        "early": 15840,
+        "flips": 0,
+        "unstable": 0,
+        "median_ns": 1052960,
+        "reduction": "135731/174240",
+        "saved_percent": 77.898875,
+        "flip_rate": "0",
+        "speedup": 1.878594
+      },
+      "fisher": {
+        "sequences": 15840,
+        "steps": 75721,
+        "early": 15840,
+        "flips": 0,
+        "unstable": 0,
+        "median_ns": 1922300,
+        "reduction": "272759/348480",
+        "saved_percent": 78.271063,
+        "flip_rate": "0",
+        "speedup": 1.029019
+      },
+      "entropy": {
+        "sequences": 15840,
+        "steps": 309324,
+        "early": 2626,
+        "flips": 1280,
+        "unstable": 1280,
+        "median_ns": 8925458,
+        "reduction": "3263/29040",
+        "saved_percent": 11.236226,
+        "flip_rate": "8/99",
+        "speedup": 0.221623
+      },
+      "delta": {
+        "sequences": 15840,
+        "steps": 231992,
+        "early": 14686,
+        "flips": 1897,
+        "unstable": 1897,
+        "median_ns": 2533985,
+        "reduction": "14561/43560",
+        "saved_percent": 33.427456,
+        "flip_rate": "1897/15840",
+        "speedup": 0.780622
+      }
+    }
+  },
+  "by_family": {
+    "ordinary": {
+      "python": {
+        "full": {
+          "sequences": 12000,
+          "steps": 264000,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 388995548,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 1.0
+        },
+        "l1": {
+          "sequences": 12000,
+          "steps": 45689,
+          "early": 12000,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 144596544,
+          "reduction": "218311/264000",
+          "saved_percent": 82.693561,
+          "flip_rate": "0",
+          "speedup": 2.690213
+        },
+        "fisher": {
+          "sequences": 12000,
+          "steps": 44396,
+          "early": 12000,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 189228347,
+          "reduction": "4991/6000",
+          "saved_percent": 83.183333,
+          "flip_rate": "0",
+          "speedup": 2.055694
+        },
+        "entropy": {
+          "sequences": 12000,
+          "steps": 251724,
+          "early": 1346,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 613474777,
+          "reduction": "93/2000",
+          "saved_percent": 4.65,
+          "flip_rate": "0",
+          "speedup": 0.634086
+        },
+        "delta": {
+          "sequences": 12000,
+          "steps": 212502,
+          "early": 10846,
+          "flips": 1,
+          "unstable": 1,
+          "median_ns": 423972034,
+          "reduction": "8583/44000",
+          "saved_percent": 19.506818,
+          "flip_rate": "1/12000",
+          "speedup": 0.917503
+        }
+      },
+      "cpp": {
+        "full": {
+          "sequences": 12000,
+          "steps": 264000,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 1527834,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 1.0
+        },
+        "l1": {
+          "sequences": 12000,
+          "steps": 45689,
+          "early": 12000,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 652448,
+          "reduction": "218311/264000",
+          "saved_percent": 82.693561,
+          "flip_rate": "0",
+          "speedup": 2.341695
+        },
+        "fisher": {
+          "sequences": 12000,
+          "steps": 44396,
+          "early": 12000,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 1393192,
+          "reduction": "4991/6000",
+          "saved_percent": 83.183333,
+          "flip_rate": "0",
+          "speedup": 1.096643
+        },
+        "entropy": {
+          "sequences": 12000,
+          "steps": 251724,
+          "early": 1346,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 7313656,
+          "reduction": "93/2000",
+          "saved_percent": 4.65,
+          "flip_rate": "0",
+          "speedup": 0.208902
+        },
+        "delta": {
+          "sequences": 12000,
+          "steps": 212502,
+          "early": 10846,
+          "flips": 1,
+          "unstable": 1,
+          "median_ns": 2348372,
+          "reduction": "8583/44000",
+          "saved_percent": 19.506818,
+          "flip_rate": "1/12000",
+          "speedup": 0.650593
+        }
+      }
+    },
+    "near_tie": {
+      "python": {
+        "full": {
+          "sequences": 1280,
+          "steps": 28160,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 35471327,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 1.0
+        },
+        "l1": {
+          "sequences": 1280,
+          "steps": 11528,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 30716432,
+          "reduction": "189/320",
+          "saved_percent": 59.0625,
+          "flip_rate": "0",
+          "speedup": 1.1548
+        },
+        "fisher": {
+          "sequences": 1280,
+          "steps": 11528,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 37064655,
+          "reduction": "189/320",
+          "saved_percent": 59.0625,
+          "flip_rate": "0",
+          "speedup": 0.957012
+        },
+        "entropy": {
+          "sequences": 1280,
+          "steps": 28160,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 57735929,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 0.614372
+        },
+        "delta": {
+          "sequences": 1280,
+          "steps": 1280,
+          "early": 1280,
+          "flips": 1280,
+          "unstable": 1280,
+          "median_ns": 4979325,
+          "reduction": "21/22",
+          "saved_percent": 95.454545,
+          "flip_rate": "1",
+          "speedup": 7.123722
+        }
+      },
+      "cpp": {
+        "full": {
+          "sequences": 1280,
+          "steps": 28160,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 148860,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 1.0
+        },
+        "l1": {
+          "sequences": 1280,
+          "steps": 11528,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 149391,
+          "reduction": "189/320",
+          "saved_percent": 59.0625,
+          "flip_rate": "0",
+          "speedup": 0.996446
+        },
+        "fisher": {
+          "sequences": 1280,
+          "steps": 11528,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 190843,
+          "reduction": "189/320",
+          "saved_percent": 59.0625,
+          "flip_rate": "0",
+          "speedup": 0.780013
+        },
+        "entropy": {
+          "sequences": 1280,
+          "steps": 28160,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 805978,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 0.184695
+        },
+        "delta": {
+          "sequences": 1280,
+          "steps": 1280,
+          "early": 1280,
+          "flips": 1280,
+          "unstable": 1280,
+          "median_ns": 25025,
+          "reduction": "21/22",
+          "saved_percent": 95.454545,
+          "flip_rate": "1",
+          "speedup": 5.948452
+        }
+      }
+    },
+    "kurtosis": {
+      "python": {
+        "full": {
+          "sequences": 1280,
+          "steps": 28160,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 35006747,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 1.0
+        },
+        "l1": {
+          "sequences": 1280,
+          "steps": 4515,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 13247349,
+          "reduction": "4729/5632",
+          "saved_percent": 83.966619,
+          "flip_rate": "0",
+          "speedup": 2.642547
+        },
+        "fisher": {
+          "sequences": 1280,
+          "steps": 4515,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 18302136,
+          "reduction": "4729/5632",
+          "saved_percent": 83.966619,
+          "flip_rate": "0",
+          "speedup": 1.912714
+        },
+        "entropy": {
+          "sequences": 1280,
+          "steps": 28160,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 61572199,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 0.568548
+        },
+        "delta": {
+          "sequences": 1280,
+          "steps": 1570,
+          "early": 1280,
+          "flips": 616,
+          "unstable": 616,
+          "median_ns": 5824738,
+          "reduction": "2659/2816",
+          "saved_percent": 94.424716,
+          "flip_rate": "77/160",
+          "speedup": 6.010012
+        }
+      },
+      "cpp": {
+        "full": {
+          "sequences": 1280,
+          "steps": 28160,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 148045,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 1.0
+        },
+        "l1": {
+          "sequences": 1280,
+          "steps": 4515,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 69358,
+          "reduction": "4729/5632",
+          "saved_percent": 83.966619,
+          "flip_rate": "0",
+          "speedup": 2.134505
+        },
+        "fisher": {
+          "sequences": 1280,
+          "steps": 4515,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 107451,
+          "reduction": "4729/5632",
+          "saved_percent": 83.966619,
+          "flip_rate": "0",
+          "speedup": 1.377791
+        },
+        "entropy": {
+          "sequences": 1280,
+          "steps": 28160,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 764034,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 0.193768
+        },
+        "delta": {
+          "sequences": 1280,
+          "steps": 1570,
+          "early": 1280,
+          "flips": 616,
+          "unstable": 616,
+          "median_ns": 23350,
+          "reduction": "2659/2816",
+          "saved_percent": 94.424716,
+          "flip_rate": "77/160",
+          "speedup": 6.340257
+        }
+      }
+    },
+    "delayed": {
+      "python": {
+        "full": {
+          "sequences": 1280,
+          "steps": 28160,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 33578359,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 1.0
+        },
+        "l1": {
+          "sequences": 1280,
+          "steps": 15286,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 41886727,
+          "reduction": "6437/14080",
+          "saved_percent": 45.71733,
+          "flip_rate": "0",
+          "speedup": 0.801647
+        },
+        "fisher": {
+          "sequences": 1280,
+          "steps": 15282,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 49490671,
+          "reduction": "6439/14080",
+          "saved_percent": 45.731534,
+          "flip_rate": "0",
+          "speedup": 0.678479
+        },
+        "entropy": {
+          "sequences": 1280,
+          "steps": 1280,
+          "early": 1280,
+          "flips": 1280,
+          "unstable": 1280,
+          "median_ns": 5234229,
+          "reduction": "21/22",
+          "saved_percent": 95.454545,
+          "flip_rate": "1",
+          "speedup": 6.415149
+        },
+        "delta": {
+          "sequences": 1280,
+          "steps": 16640,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 30301287,
+          "reduction": "9/22",
+          "saved_percent": 40.909091,
+          "flip_rate": "0",
+          "speedup": 1.10815
+        }
+      },
+      "cpp": {
+        "full": {
+          "sequences": 1280,
+          "steps": 28160,
+          "early": 0,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 153345,
+          "reduction": "0",
+          "saved_percent": 0.0,
+          "flip_rate": "0",
+          "speedup": 1.0
+        },
+        "l1": {
+          "sequences": 1280,
+          "steps": 15286,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 181763,
+          "reduction": "6437/14080",
+          "saved_percent": 45.71733,
+          "flip_rate": "0",
+          "speedup": 0.843654
+        },
+        "fisher": {
+          "sequences": 1280,
+          "steps": 15282,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 230814,
+          "reduction": "6439/14080",
+          "saved_percent": 45.731534,
+          "flip_rate": "0",
+          "speedup": 0.664366
+        },
+        "entropy": {
+          "sequences": 1280,
+          "steps": 1280,
+          "early": 1280,
+          "flips": 1280,
+          "unstable": 1280,
+          "median_ns": 41790,
+          "reduction": "21/22",
+          "saved_percent": 95.454545,
+          "flip_rate": "1",
+          "speedup": 3.669419
+        },
+        "delta": {
+          "sequences": 1280,
+          "steps": 16640,
+          "early": 1280,
+          "flips": 0,
+          "unstable": 0,
+          "median_ns": 137238,
+          "reduction": "9/22",
+          "saved_percent": 40.909091,
+          "flip_rate": "0",
+          "speedup": 1.117365
+        }
+      }
+    }
+  }
+}

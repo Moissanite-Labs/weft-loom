@@ -1,0 +1,6 @@
+name = "DecisionBounds"
+version = "1.0.0"
+defaultTargets = ["DecisionBounds"]
+
+[[lean_lib]]
+name = "DecisionBounds"
