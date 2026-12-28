@@ -1,0 +1,103 @@
+./reproduce.sh | CPU | clean project copy
+g++ -O3 -std=c++17 -Wall -Wextra -Werror -ffp-contract=off
+g++ -O1 -g -std=c++17 -Wall -Wextra -Werror -ffp-contract=off -D_GLIBCXX_ASSERTIONS -fno-omit-frame-pointer -fno-sanitize-recover=all -fsanitize=address,undefined -no-pie
+lake build --wfail
+lake env "$HOME/.local/bin/leanchecker" --fresh -v SiliForge
+verify_apros_gate.py <file> --dupes --strict
+
+Python 3.12.16 NumPy 2.5.5
+g++ (GCC) 16.2.1 20260810
+test_all_orders (test_braid.BraidTests.test_all_orders) ... ok
+test_exact_clash (test_braid.BraidTests.test_exact_clash) ... ok
+test_native_corruption_and_routes (test_braid.BraidTests.test_native_corruption_and_routes) ... ok
+test_tail_and_replay (test_braid.BraidTests.test_tail_and_replay) ... ok
+test_walk_and_faults (test_braid.BraidTests.test_walk_and_faults) ... ok
+test_discrete_transition (test_codec.CodecTests.test_discrete_transition) ... ok
+test_exact_band_edges (test_codec.CodecTests.test_exact_band_edges) ... ok
+test_guard_and_schur (test_codec.CodecTests.test_guard_and_schur) ... ok
+test_integer_and_ieee_exact_moments (test_codec.CodecTests.test_integer_and_ieee_exact_moments) ... ok
+test_reject_corruption_and_illegal_codes (test_codec.CodecTests.test_reject_corruption_and_illegal_codes) ... ok
+test_residual_cannot_worsen (test_codec.CodecTests.test_residual_cannot_worsen) ... ok
+test_shapes_accounting_and_streaming (test_codec.CodecTests.test_shapes_accounting_and_streaming) ... ok
+test_sphere_v4_golden_planes (test_codec.CodecTests.test_sphere_v4_golden_planes) ... ok
+test_symmetry_search (test_codec.CodecTests.test_symmetry_search) ... ok
+test_bytes_and_invocation (test_forge.StoreTests.test_bytes_and_invocation) ... ok
+test_corrupt (test_forge.StoreTests.test_corrupt) ... ok
+test_fail_closed (test_forge.StoreTests.test_fail_closed) ... ok
+test_all_frozen_plans (test_planner.AllocationTests.test_all_frozen_plans) ... ok
+test_exhaustive (test_planner.AllocationTests.test_exhaustive) ... ok
+test_indivisible_upgrades (test_planner.AllocationTests.test_indivisible_upgrades) ... ok
+test_invalid (test_planner.AllocationTests.test_invalid) ... ok
+test_residency_frontier (test_planner.AllocationTests.test_residency_frontier) ... ok
+test_tamper (test_planner.AllocationTests.test_tamper) ... ok
+test_cache_and_cartridges (test_runtime.RuntimeTests.test_cache_and_cartridges) ... ok
+test_store_to_clock (test_runtime.RuntimeTests.test_store_to_clock) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 3.470s
+
+OK
+Synthetic store digest f4d623edd71215e3b92736d6b7a3e7a1bf6ed6e1d2751cb3b911307ab81878fc
+Paired early clashes 5
+Multipliers 1.009296154894871 1.1634200821059624 1.2724222048080083 1.0237419528406029 floor 1.5295966191607466 full 2.9853025082287252 cold replay 1.8298125701609365
+arm naive_flips naive_graph_errors naive_wrong_owners guard_flips guard_early guard_retries guard_pair_speedup
+base 0 0 0 0 0 0 1.0
+A 48 0 0 0 0 246 1.23745
+B 0 0 0 0 1864 0 1.72713
+AB 48 0 0 0 1631 246 1.77902
+C 0 0 0 0 0 0 1.27242
+AC 982 1873 0 0 0 246 1.68346
+BC 0 0 0 0 1864 0 2.74049
+ABC 982 1873 0 0 1631 246 2.87348
+D 65 0 0 0 0 356 1.40294
+AD 74 0 0 0 0 587 1.56543
+BD 65 0 0 0 1515 356 1.80448
+ABD 74 0 0 0 1282 587 1.82126
+CD 199 0 943 0 0 356 2.00525
+ACD 998 1873 927 0 0 587 2.35458
+BCD 199 0 943 0 1515 356 2.9405
+ABCD 998 1873 927 0 1282 587 2.9853
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+✔ [3/5] Built SiliForge (363ms)
+Build completed successfully (5 jobs).
+replaying SiliForge with --fresh
+Fresh replay passed
+'SiliForge.mulAssoc' does not depend on any axioms
+'SiliForge.mulSwap' does not depend on any axioms
+'SiliForge.mulSpread' does not depend on any axioms
+'SiliForge.geometricIdentity' does not depend on any axioms
+'SiliForge.propagatedError' does not depend on any axioms
+'SiliForge.clockRadius' does not depend on any axioms
+'SiliForge.travelNumerator' does not depend on any axioms
+'SiliForge.quotientIdentity' does not depend on any axioms
+'SiliForge.transferFloor' does not depend on any axioms
+'SiliForge.quotientTail' does not depend on any axioms
+'SiliForge.composeDrift' does not depend on any axioms
+'SiliForge.marginStrict' does not depend on any axioms
+'SiliForge.marginWinner' does not depend on any axioms
+'SiliForge.sameWalk' does not depend on any axioms
+'SiliForge.braidedSoundness' does not depend on any axioms
+'SiliForge.domRefl' does not depend on any axioms
+'SiliForge.domTrans' does not depend on any axioms
+'SiliForge.extensionDominance' does not depend on any axioms
+'SiliForge.discreteConvexLoss' does not depend on any axioms
+'SiliForge.reserveSafe' does not depend on any axioms
+'SiliForge.extendMem' does not depend on any axioms
+'SiliForge.pairMem' does not depend on any axioms
+'SiliForge.hitWitness' does not depend on any axioms
+'SiliForge.thinValid' does not depend on any axioms
+'SiliForge.thinCovers' does not depend on any axioms
+'SiliForge.thinReduction' does not depend on any axioms
+'SiliForge.frontierValid' does not depend on any axioms
+'SiliForge.frontierDominance' does not depend on any axioms
+'SiliForge.menuPeak' does not depend on any axioms
+'SiliForge.allocationOptimality' does not depend on any axioms
+'SiliForge.boundaryTie' does not depend on any axioms
+'SiliForge.finiteClash' does not depend on any axioms
+PASS BRAID_INTERFERENCE_REPORT.md
+summary: 0 failure(s), 0 warning(s)
+PASS FORGE_RUNBOOK.md
+summary: 0 failure(s), 0 warning(s)
+PASS README.md
+summary: 0 failure(s), 0 warning(s)
+All CPU checks passed
