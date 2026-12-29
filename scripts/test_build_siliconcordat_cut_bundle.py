@@ -135,6 +135,17 @@ class DistIntegrationTest(unittest.TestCase):
         issues = build.find_unversioned_asset_refs(self.dist, self.version)
         self.assertEqual(issues, [])
 
+    def test_research_index_links_in_the_built_pages(self):
+        landing = (self.dist / "index.html").read_text(encoding="utf-8")
+        lab = (self.dist / "ml" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="/ml#research"', landing)
+        self.assertIn('id="research"', lab)
+        self.assertIn('href="/weft"', lab)
+        self.assertIn('href="https://github.com/siliconcordat"', lab)
+        for path in (".github/stack", "quant", "kernels", "interp", "diffusion", "hone"):
+            with self.subTest(path=path):
+                self.assertIn(f'href="https://moissanite-labs.github.io/{path}/"', lab)
+
     def test_papers_js_versions_condense_import(self):
         papers = (self.dist / "weft" / "assets" / "js" / "papers.js").read_text(encoding="utf-8")
         self.assertIn(f'from "./condense.js?v={self.version}"', papers)

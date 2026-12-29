@@ -596,3 +596,19 @@ A new `<p class="meta subhead">Notes</p>` block sits between the "Research" tabl
 - `N-01` Notes from the colony → `/ml/notes-from-the-colony/`. Tag: `Note 01 · process note`.
 - `N-02` The Alignment Question → `/ml/the-alignment-question/`. Tag: `Note 02 · essay`.
 - The `/ml` index meta line becomes "5 directions · 1 program · 2 research entries · 2 notes · 1 aspiration".
+
+## 18. December 2026 research index for review
+
+The ecosystem chapter links to the existing lab index at `/ml#research`. The
+proposal, six principles and direction cards retain their roles. Koinos is
+the protocol name. Synmerit is the project that implements it.
+
+On `/ml`, the five direction rows describe current maturity. The research
+index retains R-01 and R-02 and adds R-03 through R-08 for Stack, Quant,
+Kernels, Interp, Diffusion and Hone. These rows link to public Moissanite
+Labs Pages. The separate Siliconcordat organization has its own projects,
+including a different Exo and Weft. Keep the lab’s Weft link local and
+its mirror pinned independently of the lab’s research and release updates.
+
+Both pages use the existing siliconcordat.org share origin for canonical
+URLs. The site continues to use its existing host profiles and routes.
