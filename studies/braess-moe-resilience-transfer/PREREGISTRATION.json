@@ -1,0 +1,55 @@
+{
+  "title": "Network limits in small routing, serving and learning systems",
+  "scope": "Local precommitment before sweeps. Synthetic interventions only. The seed is the independent unit. No benchmark or hardware claims.",
+  "seeds": [17011,17021,17027,17033,17041,17047,17053,17077,17093,17099,17107,17117,17123,17137,17159,17167],
+  "analysis": {
+    "alpha": "1/20",
+    "method": "For each contrast below, one signed difference per seed. Positive favours the registered claim. Drop exact ties, n=positive+negative. Two-sided p=min(1,2*sum(comb(n,j) for j=0..min(positive,negative))/2^n), p=1 if n=0. Sort by (p,id), Holm adjusted p is cumulative maximum of min(1,(m-rank+1)*p), one family including ties and reversals. Require adjusted p<=1/20 AND positive majority. Report reversals separately. No exclusions, retuning, resampling, subgroup promotion or extra confirmatory endpoints. All rates over a grid are equal-cell means. Store pairs.",
+    "primary": {
+      "A01": "Wardrop central top1 attempted p99 delay, open minus closed",
+      "A02": "Wardrop central top1 dropped share, open minus closed",
+      "A03": "Wardrop central open auxiliary dropped share minus priced",
+      "A04": "Wardrop central open soft hot dropped share minus priced",
+      "A05": "Thermal central top1 dropped share, open minus closed",
+      "B01": "Full reserve served fraction, guided minus uniform",
+      "B02": "Full reserve served fraction, guided minus naive",
+      "B03": "Tight reserve served fraction, shed minus guided",
+      "B04": "Full reserve blackout fraction, uniform minus guided",
+      "C01": "Spectral mistakes minus resistance mistakes",
+      "C02": "Frobenius mistakes minus resistance mistakes",
+      "D01": "Clean linear drift grid, heavy ball both-pass fraction minus shuffled-resource prediction (joint wall pass fraction)",
+      "D02": "Noisy drift grid, clipped heavy ball both-pass fraction minus heavy ball",
+      "D03": "Noisy drift grid, Adam both-pass fraction minus heavy ball",
+      "D04": "Noisy drift grid, RMSProp both-pass fraction minus heavy ball",
+      "D05": "Clean zero damping integral grid, midpoint both-pass fraction minus explicit symplectic both-pass fraction"
+    }
+  },
+  "routing": {
+    "units": "300 tokens per flow unit. Each token picks one composite expert from routes (0,2),(1,3),(0,4,3). Closed masks the third route. Identical physical slots including idle bridge in all arms. Two expert stages, bridge is a skip or transfer. No retries. FIFO on a common random token permutation, reserve all slots atomically or drop once. Nearest-rank attempted p99 at offered batch loads before rejection, tolls excluded. Record mean and total attempted cost too.",
+    "wardrop": "Affine edge delays (f,1,1,f,0), limits (225,330,330,225,330) slots. Central N=270+integer uniform [-12,12]. Additional fixed N=150,200,210,300,360,450,600,630 and burst N=270+integer uniform [-135,135]. Window 200<N<600 is for continuum mean only. At N=270 even the open social optimum can lower mean. Compare with the same demand closed.",
+    "thermal": "Delays (f/2,f,f,f/2,f/2), 330 slots each. Central N=600+integer uniform [-15,15]. Also 540,550,600,660,680.",
+    "arms": "Top1 minimises the finite congestion potential (sum of successive private delays), hence no profitable single switch. Auxiliary adds the frozen frequency gradient of alpha*E*dot(frequency,mean_probability) in probability space at post-choice frequencies with alpha=.01, E active routes. Use the discrete potential for this response, also alpha=1. Priced uses exact successive increments of total cost. Oracle maximises admitted count under capacities then minimises total cost. Symmetry permits balanced outer routes at fixed shortcut count. Soft cold and hot sample from the symmetric mean-field logit fixed point at temperatures .03 and 2, common uniforms. Also random balanced quotas. Secondary direct training check on central batches uses 48 steps of gate bias descent on expected private cost plus the frozen-frequency auxiliary, softmax probabilities, top1 dispatch, rate .5, initial biases zero, fixed token logits uniform [-.1,.1]. Compare coefficients 0,.01,1. No matching of solver time."
+  },
+  "outages": {
+    "encoding": "Edges are bidirectional workers with dedicated integer KV slots, one net tensor stream, demand scale 1000 slots per unit, unit conductances. Five endpoints and edges 01 02 04 12 13 23 24 34, net batch [4,1,-1,-1,-3]. Eight adds 25 56 67 74 57 and injections [1,-1,0]. For each seed and size independently perturb all but last injection by integer uniform [-60,60] slots, rebalance last. Test every single link loss. Average within size then equally over sizes. Static exact five-node witness separately with limits [1,2,3,1,1.5,1,1,1]. Verify bridge by reachability, include a pendant link negative control.",
+    "capacity": "Per edge floor max(250,ceil(1.5*abs(intact flow))). Target max(floor,ceil(worst absolute surviving flow over every outage from LODF)). Extra budget full=sum(target-floor), tight=floor(2*full/5). Same floor plus exact same extra integer slots for all arms per seed,size,tier. Largest remainder with edge index tie. Guided weights target-floor, uniform weights 1, naive weights floor, shed uses uniform. No topology changes across arms.",
+    "policy": "Naive, uniform, guided use unit local potential differences after each failure (linear diffusive failover). Trip every overloaded worker together, repeat. Any unbalanceable cut aborts synchronous batch. Shed largest multiple of 1/1000 feasible on uniform slots after initial outage, before trips. Additional greedy comparator with naive slots detours failed flows on shortest remaining paths in edge order, no rebalancing. Blackout means zero served. No mixed treatment of greedy and diffusive routing."
+  },
+  "heads": {
+    "graphs": "Three heads on a path and six on a cycle with chord 1-4. Add inhibition 0 to last on path or 0 to 3 on cycle. Draw positive couplings independently uniform integers [20,140]/100. Sweep inhibitory magnitude .1,.2,.28,.3,.4,.6,.8,1,1.4 plus .95,1,1.05 times 1/R. Same states per cell. Unit triangle at 44/25 and impossible 9/5 separately.",
+    "decisions": "Truth via exact positive definiteness of grounded signed Laplacian by elimination. One mistake per false safe or clipped strictly safe cell. Resistance accepts iff 1+kR>0. Spectral and Frobenius clip the symmetric two-entry inhibitory block at .3 and .5 respectively with no change at equality. Measure residual failures and lost safe weight after clipping. Resistance clips to .99/R only if unsafe. Secondary threshold sweep .1,.2,.4,.6,1. Iterate unmodified and clipped linear residual consensus for 256 steps at .1 from common random centred features. Keep neutral cases separate. Nonlinear phase test at both triangle injections, 2000 steps of .05 from small random angles, final max residual <1e-5."
+  },
+  "shock": {
+    "data": "One scalar online parameter from rest, pre-shift zero gradient, 512 post-shift gradients per method. P uniform integer [80,120]/100 per seed. Linear sample loss -p*x with coupled quadratic decay D*x^2/2. Clean p=P or shared noisy p=P+uniform[-.15,.15]. R=1/8, W=1/2. M=4,6,8,10,16 and D=1,2,3,4 full grid. No tuning by method. Nominal step 1/M, equal sample budget. First difference is measured on parameters, record raw gradient separately. Drift both-pass means max absolute step<=R and absolute mean of final 64 parameters<=W. Tolerance 1e-9 on floating thresholds.",
+    "drift": "Ordinary gradient, heavy ball beta=.8, same with total gradient clipped at .4, Adam (.9,.999,bias corrected), RMSProp (.99,uncorrected), epsilon 1e-8. D01 comparator is the fraction of the very same grid with P<=M*R and P<=D*W (no permutation). Record final excess regularised loss. Also test a curved loss adding x^2/2 as a secondary mismatch control.",
+    "integral": "Same M,P,R,W,h=1,horizon, k=.5, damping 0,1,2. Clean integral state x accumulates output w. M*w'=P-k*x-D*w. Compare midpoint (include initial instantaneous P/M and sampled RHS rates) with kick then drift (peak output difference and initial rate). Both-pass requires peak absolute w<=W and peak rate<=R. Explicit update is heavy ball on a quadratic with beta=1-D/M, whose output here is velocity. Also run direct parameter PI with extra beta=.8 on w to test invalid identification. No adaptive mass interpretation."
+  },
+  "kill_gates": [
+    "Stop for digest mismatch, incomplete pairing, capacity mismatch, intact utilisation above 2/3, failed exact reference, direct solve versus LODF disagreement or inconsistent mode replay.",
+    "Do not claim strict central price rescue unless A01,A02,A03 pass, no central priced drop increase and no central priced mean increase, and auxiliary drops on at least 12/16. A04 tests superiority to hot noise. Any price-only thermal overflow refutes a universal slot guarantee. Never infer a p99 or overflow window from the mean theorem.",
+    "Full guidance requires B01,B02,B04 and zero guided blackouts. B03 tests shedding advantage under scarcity. Reject transfer of the exact three rounds to greedy if the unperturbed trace differs.",
+    "Resistance prediction requires zero mismatches including equality and both C tests. Any unsafe norm acceptance or clipping a safe weight invalidates that fixed norm threshold. Finite phase failure alone cannot prove impossibility.",
+    "A single clean mismatch refutes an exact parameter wall for that optimiser. D01 tests improvement, not equivalence. Count both safe cells outside and failures inside. D02-D04 test remedies. Reject universal time discretisation if any clean integral pass differs from the undamped formula at zero damping. D05 tests midpoint advantage. No claim of necessity at positive damping.",
+    "N0 covers known ingredients. N1 covers integration and verification only. No higher novelty, deployment or training-scale inference."
+  ]
+}

@@ -1,0 +1,8 @@
+name = "transfer"
+defaultTargets = ["Transfer"]
+
+[[lean_lib]]
+name = "GridResilience"
+
+[[lean_lib]]
+name = "Transfer"
