@@ -1,0 +1,67 @@
+{
+  "title": "Alternating updates, skew momentum and allocation under fixed budgets",
+  "status": "Frozen before simulations. The local digest records contents, with no independent timestamp service.",
+  "test_seeds": [101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179],
+  "validation_seeds": [211,223,227,229],
+  "design": "Synthetic problems only. All methods see identical problems per seed. Gaussian draws from a local seeded generator. Each method gets 12 candidates per tuned cell, selected by minimum arithmetic mean validation loss, first in order breaks ties. No held-out tuning. Every candidate and evaluation uses the full budget, including after convergence. No learned coefficients beyond the same decision coordinates. Match oracle calls and coordinate counts, report auxiliary state and additional arithmetic separately. No claim of equal elapsed time.",
+  "regression": {
+    "kappa": [16,64,256],
+    "horizon": 512,
+    "coordinates": "Five eigenvalues kappa^(-i/4), i=0..4, each repeated twice. Full diagonal least squares, decision starts at zero. One gradient per tick. All methods know the Hessian. At most two decision vectors of evolving state.",
+    "data": "Start target with independent unit normal entries. Stationary uses exact observations. Tracking adds independent Gaussian target increments of standard deviation .03 each tick and Gaussian observation noise of standard deviation .2. Score mean true squared parameter error per coordinate after each update over all ticks. Also record last and peak errors and mean Hessian-weighted risk.",
+    "scale": [1,0.25,0.5,0.75,0.85,0.9,0.95,0.98,0.995,0.125,0.0625,0.03125],
+    "methods": {
+      "Pair": "Apply scaled A then scaled B alternately to the current error relative to observation, from inverse diagonal times gradient. A rows (1.5,1),(0,.5), B rows (.5,0),(-1,1.5). Scale common to both in listed order.",
+      "Diagonal": "Static diagonal innovation filter with gain scale on the same reconstructed observation. Includes exact inverse, and gains near the steady scalar Kalman gain.",
+      "GD": "Step scale times 2/(1+1/kappa).",
+      "Cycle": "Two reciprocal Chebyshev roots on [1/kappa,1] smaller step first, both times scale. Repeat.",
+      "Chebyshev": "Stable three-term minimax residual recurrence on [1/kappa,1], restarted every 512,256,128,64,32,16,8,6,4,3,2,1 ticks respectively. Includes full horizon.",
+      "Polyak": "q=(sqrt(kappa)-1)/(sqrt(kappa)+1). Step 4/(1+1/sqrt(kappa))^2 times s, velocity coefficient q^2 times b.",
+      "Nesterov": "Lookahead with coefficient q times b, step s."
+    },
+    "momentum_pairs_s_b": [[1,1],[0.98,1],[0.95,0.95],[0.9,0.9],[0.8,0.8],[0.65,0.65],[0.5,0.5],[0.25,0.25],[0.125,0.125],[0.5,1],[0.25,0.9],[0.125,0.75]],
+    "edge": "Stationary targets, same 512 ticks and all tuned comparators. Also test fixed unit scale Pair against repeated A and repeated B, and steps 3 then 1 against repeated 3 and minimax GD. Verify period contraction and record peaks. Distinguish a stability rescue from a lower error. Check commuting counterexample and focusing window separately."
+  },
+  "games": {
+    "field": "Independent complex planes, error z from unknown unit Gaussian centre per real coordinate, decision starts at zero, F=(-k+i c)z. At most two complex evolving states per plane. Known slopes for every method. Measure mean squared distance per real coordinate over final quarter of updates. Also record endpoint, peak, early loss and clean spectral radii.",
+    "cells_k_c_g_d": {
+      "bilinear": [[0,2,2,2]],
+      "indefinite": [[1,0.75,3,0.5]],
+      "mixed": [[0,0.5,2,2],[0,2,2,2]]
+    },
+    "noise_sd": [0,0.1],
+    "budgets": {"calls": "128 oracle units", "steps": "64 updates"},
+    "noise": "Independent Gaussian additive noise per real coordinate and forward evaluation, paired by plane and oracle slot. An exact adjoint product occupies one slot. Equal updates intentionally allow 2x calls. No warm start call.",
+    "methods": {
+      "Turn": "v'=-F-(d+i g)v, z'=v. Implicit midpoint using known slope and one fresh F at current decision. w=-c/d. h from steps_turn.",
+      "GDA": "One forward gradient. Step t/L, L=max slope magnitude.",
+      "Decay": "GDA plus isotropic decay on the decision, with (t, decay/L) from decay_grid. One call.",
+      "EG": "Extragradient with two fresh forward calls. Step t/L.",
+      "OGDA": "One new gradient plus saved previous gradient, initialise previous to first. Step t/L.",
+      "HGD": "Gradient of half squared field norm, one forward plus one adjoint. Step t/L^2. Include one-step optimum and interval minimax.",
+      "Average": "Additional diagnostic. Average successive direct block solves using the known slope, one call each. Fixed rule outside search."
+    },
+    "steps_turn": [1,1.4142135623730951,0.125,0.25,0.5,0.75,1.25,1.75,2,3,4,6],
+    "steps_t": [0.001,0.01,0.025,0.05,0.1,0.2,0.3,0.4,0.5,0.5773502691896257,0.7071067811865476,1],
+    "hgd_t": [1,"2/(1+(min/L)^2)",0.01,0.025,0.05,0.075,0.1,0.15,0.2,0.3,0.5,0.75],
+    "decay_grid": [[0.01,0.1],[0.025,0.2],[0.05,0.2],[0.1,0.25],[0.2,0.5],[0.4,0.5],[0.5,1],[0.25,1],[0.1,1],[0.1,2],[0.25,2],[0.05,4]],
+    "control": "Separate homogeneous oscillator k=1,g=3,h=1/2, Gaussian positions from rest. 256 updates. Compare (d,w)=(0,0),(.01,0),(.1,0),(.5,0),(.5,-1.5),(.5,-.25). Include a position penalty -0.5 z with d=0. Record full state energy ratios, peaks and radii. Distinguish velocity friction from position decay. Derive boundary vs optimally tuned EG, OGDA and HGD for the single bilinear plane at both budgets, independent of tuning data."
+  },
+  "allocation": {
+    "budget": "120 queries. Uniform level 1, or shuffled 0 and 3. Each seed draws integer quadratic coefficient 1..9, linear and offset -5..5. Also test level histograms via random triples of levels 0..3 summing to 3.",
+    "raw": "120 units total. Compare mean quadratic cost, mean concave utility b/(1+b), threshold completions b>=3 and linear output. Peak 3.",
+    "charged": "Alternative synthetic operation tariff 12 b/(1+b), peak 3, budget 720 operations. Compare optimal on/off with uniform, and random triples restricted to that charge. Prove general upper bound under this tariff.",
+    "training": "Two exact gradients, quadratic x^2/2, random nonzero integer start 1..100 and sign. Steps (1/2,1/2) vs (0,1) and (1/4,3/4). Compare terminal loss. Any strict improvement refutes the universal training claim."
+  },
+  "primary": {
+    "metric": "Lower loss wins. Per seed use arithmetic mean across the three condition numbers or across the three games. Use the calls panel for all game tests. Pair or Turn minus comparator. Exact numeric ties removed, no tolerance. No rounding before inference.",
+    "family": {
+      "tracking": ["Pair-GD","Pair-Cycle","Pair-Nesterov","Pair-Polyak","Pair-Chebyshev","Pair-Diagonal"],
+      "stationary": ["Pair-Polyak","Pair-Chebyshev","Pair-Diagonal","Cycle-Polyak"],
+      "clean": ["Turn-EG","Turn-OGDA","Turn-HGD"],
+      "noisy": ["Turn-EG","Turn-OGDA","Turn-HGD"]
+    },
+    "test": "16 two-sided exact paired sign tests. p=min(1,2 times lower Binomial(n,1/2) tail through smaller sign count), p=1 for no differences. Holm step-down across all 16 at .05. No extra inferential families. Deterministic inequalities, per-cell metrics, equal steps, other controls and allocation are descriptive.",
+    "kill_gates": "A comparative win requires adjusted p<=.05 and a majority of favourable signs. Reverse rejection is a loss. Otherwise unresolved, including all ties. Claim group superiority only if every named primary comparator in group loses. A single counterexample kills a universal claim. Any budget mismatch, missing seed, nonfinite observation, digest drift, oracle discrepancy, failed proof or inconsistent replay blocks release until repaired without changing this plan."
+  }
+}

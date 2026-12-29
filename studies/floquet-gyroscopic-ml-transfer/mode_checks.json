@@ -1,0 +1,86 @@
+{
+  "all_tables_byte_identical": true,
+  "runs": {
+    "check_modes.py": [
+      {
+        "code": 0,
+        "flags": "-I -B",
+        "stderr_bytes": 0,
+        "stdout_bytes": 645,
+        "stdout_sha256": "429706a575091d376fc68bd73aaf47f70e7edc194f0d9ffb6ba3fdf91d56564f"
+      },
+      {
+        "code": 0,
+        "flags": "-I -O -B",
+        "stderr_bytes": 0,
+        "stdout_bytes": 645,
+        "stdout_sha256": "429706a575091d376fc68bd73aaf47f70e7edc194f0d9ffb6ba3fdf91d56564f"
+      },
+      {
+        "code": 0,
+        "flags": "-I -B -W error",
+        "stderr_bytes": 0,
+        "stdout_bytes": 645,
+        "stdout_sha256": "429706a575091d376fc68bd73aaf47f70e7edc194f0d9ffb6ba3fdf91d56564f"
+      }
+    ],
+    "study.py": [
+      {
+        "code": 0,
+        "flags": "-I -B",
+        "stderr_bytes": 0,
+        "stdout_bytes": 95,
+        "stdout_sha256": "4900ffb0edbab8e9d463f89af6f320900f3df849db56a043a951a58a68f28194"
+      },
+      {
+        "code": 0,
+        "flags": "-I -O -B",
+        "stderr_bytes": 0,
+        "stdout_bytes": 95,
+        "stdout_sha256": "4900ffb0edbab8e9d463f89af6f320900f3df849db56a043a951a58a68f28194"
+      },
+      {
+        "code": 0,
+        "flags": "-I -B -W error",
+        "stderr_bytes": 0,
+        "stdout_bytes": 95,
+        "stdout_sha256": "4900ffb0edbab8e9d463f89af6f320900f3df849db56a043a951a58a68f28194"
+      }
+    ],
+    "verify_exact_oracle.py": [
+      {
+        "code": 0,
+        "flags": "-I -B",
+        "stderr_bytes": 0,
+        "stdout_bytes": 1271,
+        "stdout_sha256": "28662cd4541eaaed77563aef28bb62d8d01ea3394571e11005cc01e3f7ca223d"
+      },
+      {
+        "code": 0,
+        "flags": "-I -O -B",
+        "stderr_bytes": 0,
+        "stdout_bytes": 1271,
+        "stdout_sha256": "28662cd4541eaaed77563aef28bb62d8d01ea3394571e11005cc01e3f7ca223d"
+      },
+      {
+        "code": 0,
+        "flags": "-I -B -W error",
+        "stderr_bytes": 0,
+        "stdout_bytes": 1271,
+        "stdout_sha256": "28662cd4541eaaed77563aef28bb62d8d01ea3394571e11005cc01e3f7ca223d"
+      }
+    ]
+  },
+  "stdout_identical_within_script": true,
+  "tables": {
+    "allocation.csv": "f984b356b5b38885752f6ea8bd4a9c86681f2ce5b1cf07d6e5d4472b8ee2ef30",
+    "calibration.csv": "8c7cf1368cbed0b6d9d115b08ed07796fefdb06c1caf134536cf0294e49afbfc",
+    "fixed_controls.csv": "ad9d6f4e19998f27247090696543036fe9205cd337dc18a0b5f2e251e4802a2c",
+    "games.csv": "fe49734a64f6f76afc0ba457f5f2606ec29b8582ed7a55344933ca1f8c592a30",
+    "mixed_controls.csv": "2b54e3860ffbc0369d861c4e0a8f455dddc07fa1ca6a82b672287d1cd425f203",
+    "oscillator.csv": "e402d97aafe417fa22589fe89f724f324044603df9cc967a8e449e5a3b3069b7",
+    "primary.csv": "961f542ab59f80d9dbf81c635ef2203cc5034c84321b4e287286727b49ac2aec",
+    "regression.csv": "04d5e07cdaa7848edc42c7b795e38b1c4af7ac725cb4d69d97a9bebba317deba",
+    "training.csv": "eaec5e5726bf3c181621af1d77324f9fdb02f7790bb4676bed281987f1488aa6"
+  }
+}
