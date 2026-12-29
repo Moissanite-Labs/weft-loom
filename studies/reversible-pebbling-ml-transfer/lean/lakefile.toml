@@ -1,0 +1,9 @@
+name = "transfer"
+defaultTargets = ["Transfer"]
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Transfer"
+roots = ["PathCore", "Transfer"]

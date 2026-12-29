@@ -1,0 +1,39 @@
+Registration 227e3d4d4a77846bab7b2d0f530e8bb535a274128c2a241e9833dc241ae04ef3
+Primary outcomes {"loss": 9, "tie": 2, "unresolved": 5, "win": 7}
+AD accounting 5264
+Holm step down 23
+KV price 448
+Pascal marginal vs DP 1024
+activation rows 1
+adjacent test 203
+bank bound 4
+cache accounting 224
+clean capacity 1024
+clean cost DP 255
+clean length 22
+clean optimum BFS 42
+dirty construction 30
+dirty frontier BFS 9
+dirty reach trace 30
+drift search 480
+dual identity 3213
+exact signs 23
+family membership 23
+family size 1
+forward-mode derivatives 832
+grid prices 30
+grid size 1
+independent attention 96
+infeasible clean paths 976
+interval charge 5120
+interval minimizers 80
+minimum erasures BFS 105
+packed row equality 8192
+paired source 368
+pairing 23
+rounding bound 124
+serial wall 625
+source scans 4
+trace certificates 59
+uniform price 7
+Passed 28985
