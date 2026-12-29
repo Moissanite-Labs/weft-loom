@@ -1,0 +1,48 @@
+✔ [3/5] Built Highway (526ms)
+Build completed successfully (5 jobs).
+'Highway.preserve' depends on axioms: [propext, Quot.sound]
+'Highway.preserveLoss' depends on axioms: [propext, Quot.sound]
+'Highway.energyExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.squarePositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.energyNonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.activeChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.strictInterference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.strictSquaredError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.meanMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.targetAloneInsufficient' does not depend on any axioms
+'Highway.decodeCue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.syntaxChance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.noAdditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.noWeightedBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.noAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.decodeEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.exactComposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.supportBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.allOff' depends on axioms: [propext]
+'Highway.onePulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.shallowFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.checkedIff' depends on axioms: [propext, Quot.sound]
+'Highway.propagate' depends on axioms: [propext, Quot.sound]
+'Highway.rejectCycle' depends on axioms: [propext, Quot.sound]
+'Highway.pathIndependent' depends on axioms: [propext, Quot.sound]
+'Highway.rejectPartial' does not depend on any axioms
+'Highway.forcedZero' depends on axioms: [propext, Quot.sound]
+'Highway.fallback' depends on axioms: [propext, Quot.sound]
+'Highway.fallbackBound' depends on axioms: [propext, Quot.sound]
+'Highway.kernelCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.downstreamCollision' does not depend on any axioms
+'Highway.splitDistinct' does not depend on any axioms
+'Highway.quantisedCollision' does not depend on any axioms
+'Highway.scalingCanSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.varianceIncrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.nonnegativeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.strictSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.damagedMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.joinWalk' does not depend on any axioms
+'Highway.reverseWalk' does not depend on any axioms
+'Highway.uniqueTransport' does not depend on any axioms
+'Highway.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.sameRoots' depends on axioms: [propext, Quot.sound]
+'Highway.completeCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.certificateCharacterisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+45 named theorems checked

@@ -1,0 +1,104 @@
+{
+  "title": "A discrete graph layer between two attention blocks",
+  "status": "Locked before any split 3 generation or scoring. Local hash commitment, no trusted timestamp.",
+  "seed_ids": [
+    731,
+    732,
+    733,
+    734,
+    735,
+    736,
+    737,
+    738,
+    739,
+    740,
+    741,
+    742,
+    743,
+    744,
+    745,
+    746
+  ],
+  "pairing": "Same data, bank initialisation and order within seed. Independent seed differences in test hits are the units of inference. Use all seeds without replacement or stopping.",
+  "splits": {
+    "generator": "Independent normalised four-dimensional Gaussian axes per seed. Stream 10000*seed+split. No test selection, resampling or label balancing. Require no shared test packets with any fitting split in the seed.",
+    "0": "Train all backbone weights on A64 B64 C72 for six passes. Save the pass four checkpoint separately.",
+    "1": "72 C for inverse temperature selection by edge Brier score at each checkpoint.",
+    "2": "A64 B64 C72 for unit ridge readouts and six rounds of prototype fitting.",
+    "3": "Sealed A64 B64 C72 D64. No D training."
+  },
+  "tasks": {
+    "A": "Sixteen each of modular path sum in {1,4} mod 5, measured cycle product, and alias binding on 12 or 24 records after training on 6. Sums and loops train length 3 to 5 and test length 4 to 12 before closure.",
+    "B": "Shuffled lexical clutter. Target sign of a latent linear mix of the four query features plus independent noise of deviation 0.35.",
+    "C": "Two shuffled disjoint chains. Both have length k. Edge sign times the first latent unit axis plus independent Gaussian noise of deviation 0.41 in every coordinate. Target is the product on the queried path times the B bit. Train k in 4..6, test eight each at 4..12.",
+    "D": "Same query law as B. Sixteen each of parallel contradiction, frustrated triangle, incomplete final edge and disconnected frustrated triangle. No valid graph answer. All D graph writes count as false fires."
+  },
+  "parameters": {
+    "count": 480,
+    "sequence": "48 by 4 byte table, two width 4 single rotary head blocks with width 8 tanh expansions, three four-vector heads and one temperature. Joint training with auxiliary query and edge labels. Nineteen ridge coefficients per arm.",
+    "graph": "Literal program plus 60 fitted prototypes of seven summary coordinates and one vote each. No sequence encoder. Raw unknown edges use coordinate zero. Also report the parameter-free literal program separately.",
+    "pricing": "Match inference arithmetic per packet in the primary panel. Also charge graph work separately. Secondary panel matches arithmetic plus logical events exactly, allocating surplus to masked ridge averages or kernel votes. No claim of equal training cost, hardware latency or equal algorithmic priors."
+  },
+  "arms": {
+    "dense": "Two-block byte sequence network. Common ridge residual.",
+    "graph": "Deterministic symbolic route with independently fitted prototype votes.",
+    "add": "Fixed unit raw program addition to statistical score, no rejection.",
+    "gate": "Post-hoc additive branch with a learned bounded coefficient. No decoded signs or regime switch.",
+    "hidden": "Use decoded signs and the same certificate, inject the signed transverse query bias before block two, refit quadratic readout, no separate graph coordinate.",
+    "blind": "Split routing, ignore syntax and consistency rejection.",
+    "split": "Full six-pass bank. Sign read from the first block, exact graph and certificate, signed regime before block two, protected graph anchor on A. Fallback is the dense arm.",
+    "frozen": "Insert the same layer in a four-pass checkpoint. Freeze through adapter fitting and evaluation, compare little-endian binary64 hashes per seed."
+  },
+  "primary": {
+    "panel": "flops",
+    "contrasts": [
+      [
+        "B",
+        "dense"
+      ],
+      [
+        "B",
+        "add"
+      ],
+      [
+        "C",
+        "dense"
+      ],
+      [
+        "C",
+        "graph"
+      ],
+      [
+        "C",
+        "add"
+      ],
+      [
+        "C",
+        "gate"
+      ],
+      [
+        "C",
+        "hidden"
+      ],
+      [
+        "D",
+        "blind"
+      ]
+    ],
+    "reference": "split",
+    "test": "Exact two-sided paired sign test. Discard zero differences. All ties give one. Double smaller fair-binomial tail and cap at one. Holm step down on all eight with running maximum at 1/20.",
+    "win": "More pooled hits, more seed wins than losses and Holm p at most 1/20. No substitute endpoints.",
+    "G1": "All B split logits byte identical to dense, zero fires, no significant loss to dense and win against add.",
+    "G2": "Win all five C contrasts. A tie or loss to any comparator fails strict dominance. Report PARTIAL for some wins and FAILED for no wins. Also flag any secondary C tie or loss against blind or frozen as a limit on overall dominance.",
+    "G3": "Reject all algebraic D contradictions as conflicts and all incomplete records as syntax. Zero false fires, all D split logits byte identical to dense and win over blind.",
+    "overall": "Require G1 G2 G3, at least 99 percent on A for split and graph and no C tie or loss against any of the seven other arms for a strict overall pass. Any partial outcome must identify the failed condition."
+  },
+  "secondary": "All remaining unordered within-suite, within-panel pairs in one separate Holm family of 216. Descriptive splits by subtype, depth, graph writes, calibration, path errors, frozen hashes, C cut controls and inference frontiers have no significance claim.",
+  "falsification": "Record first shuffled sign times query, literal route times query, query alone, and decoded route alone on C. Test disconnected constraints, malformed inputs, exact small graphs, order and naming, sign test arithmetic and analytic gradients independently. Never tune laws, weights, gate rules or endpoints on held-out results.",
+  "implementation_sha256": {
+    "arms.py": "72df7801a68c8b2d7d59e039e2a3780e94b2698c61d0ec98237eb7f3f3862e19",
+    "data.py": "025bf5214874a7b418792926cad51db68736d268a8231a7a3442891286ee6975",
+    "graph.py": "4cf9bf8e0cec4683e0b7f187e842a3e1ded7decb15e95c483b85d241ea6adec9",
+    "sequence.py": "d3789844c442aaf731e811e2fecf15cd219f74c1344181cc306ca72fe1b38c07"
+  }
+}

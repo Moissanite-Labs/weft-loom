@@ -1,0 +1,18 @@
+results.json 679ff728a7d2009c742b4afa931fda71aba71f9914d6bad494a4dc246bc4d7c3
+pareto.csv 356213a7f32ee69657e73829697c0e657e7d877178adee6a66dfadabfec35662
+locked 5a77bc169da463746a75bd127ec4cf7851076e5af17696956f18f98886b96e7c
+16 paired seeds, 480 parameters, 8 primary and 216 secondary tests
+audit {"gradients": 71, "loops": 2044, "modular_paths": 3125, "negative_fixtures": 7, "signed_graphs": 1783}
+hits {"A": {"add": 881, "blind": 1024, "dense": 519, "frozen": 1024, "gate": 877, "graph": 1024, "hidden": 642, "split": 1024}, "B": {"add": 809, "blind": 502, "dense": 867, "frozen": 884, "gate": 859, "graph": 672, "hidden": 862, "split": 867}, "C": {"add": 562, "blind": 913, "dense": 575, "frozen": 923, "gate": 570, "graph": 545, "hidden": 577, "split": 913}, "D": {"add": 782, "blind": 499, "dense": 854, "frozen": 866, "gate": 844, "graph": 575, "hidden": 848, "split": 854}}
+fallback {"B": {"blind_fires": 1024, "exact_fallback": 1024, "fires": 0, "n": 1024, "work_equal": 562}, "D": {"blind_fires": 1024, "conflicts": 768, "exact_fallback": 1024, "fires": 0, "n": 1024, "syntax": 256, "work_equal": 491}}
+composition {"brier": 0.00914874, "calibration_gap": 0.0032826, "cuts": {"bypass": 557, "literal": 555, "no_extraction": 615, "no_graph": 574, "no_readout": 606}, "edges": 18432, "edges_correct": 18221, "n": 1152, "paths_correct": 1046}
+verdicts {"A_minimum": true, "C_ties_or_better": ["blind", "frozen"], "G1": "PASS", "G2": "PASS", "G3": "PASS", "overall": "PARTIAL"}
+flops/B/split/dense 0 0 16 1 1
+flops/B/split/add 14 1 1 1/1024 1/512
+flops/C/split/dense 16 0 0 1/32768 1/4096
+flops/C/split/graph 16 0 0 1/32768 1/4096
+flops/C/split/add 16 0 0 1/32768 1/4096
+flops/C/split/gate 16 0 0 1/32768 1/4096
+flops/C/split/hidden 16 0 0 1/32768 1/4096
+flops/D/split/blind 16 0 0 1/32768 1/4096
+Frozen hashes agree before fitting, after fitting and after inference in all 16 seeds.
