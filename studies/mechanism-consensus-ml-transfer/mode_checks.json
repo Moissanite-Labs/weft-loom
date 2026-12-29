@@ -1,0 +1,56 @@
+{
+  "bare_assertions": 0,
+  "byte_identical": true,
+  "csv_count": 8,
+  "modes": {
+    "python3 -I -B": {
+      "exit_code": 0,
+      "sha256": {
+        "boundaries.csv": "5ca68e5c49d987ac26e60e66fddf1bb03278fcad9ea6db67deaeb6a4a65b603f",
+        "contrasts.csv": "b4f234d20ef68295c87c9503379433b4deff501e27b029885a7cb89c1e0e23a9",
+        "dispatch.csv": "26a731ba91e2ca2c40dd8aa27392f1bf0b891bdaaedd2987ee630731b742d508",
+        "judges.csv": "46b08863f8c47d7669bd9bb4188387f65cbe49b8c33ab653bc6077e4cab15a3b",
+        "oracle_replay.txt": "5ddf2787008c135e89d51606c05350c7556481ed3a1415b328ad330319ff31bb",
+        "quorums.csv": "645f81aadf67e7bd26d4018d7ef0e97afdf7cee068c58d5c7be8861d2f37d338",
+        "seed_metrics.csv": "24f319b8706347d3de6d26058c0c3af970e8f451fc45e31d92790b9f49cf7f48",
+        "slots.csv": "8caa022dc636508e3367259b6066fdca7b109dc277e85f520d304474581b8658",
+        "verifiers.csv": "982904efa941afc7aa6b532bae4361b538484a3ad845fe311df793a89e607960"
+      }
+    },
+    "python3 -I -B -W error": {
+      "exit_code": 0,
+      "sha256": {
+        "boundaries.csv": "5ca68e5c49d987ac26e60e66fddf1bb03278fcad9ea6db67deaeb6a4a65b603f",
+        "contrasts.csv": "b4f234d20ef68295c87c9503379433b4deff501e27b029885a7cb89c1e0e23a9",
+        "dispatch.csv": "26a731ba91e2ca2c40dd8aa27392f1bf0b891bdaaedd2987ee630731b742d508",
+        "judges.csv": "46b08863f8c47d7669bd9bb4188387f65cbe49b8c33ab653bc6077e4cab15a3b",
+        "oracle_replay.txt": "5ddf2787008c135e89d51606c05350c7556481ed3a1415b328ad330319ff31bb",
+        "quorums.csv": "645f81aadf67e7bd26d4018d7ef0e97afdf7cee068c58d5c7be8861d2f37d338",
+        "seed_metrics.csv": "24f319b8706347d3de6d26058c0c3af970e8f451fc45e31d92790b9f49cf7f48",
+        "slots.csv": "8caa022dc636508e3367259b6066fdca7b109dc277e85f520d304474581b8658",
+        "verifiers.csv": "982904efa941afc7aa6b532bae4361b538484a3ad845fe311df793a89e607960"
+      }
+    },
+    "python3 -I -O -B": {
+      "exit_code": 0,
+      "sha256": {
+        "boundaries.csv": "5ca68e5c49d987ac26e60e66fddf1bb03278fcad9ea6db67deaeb6a4a65b603f",
+        "contrasts.csv": "b4f234d20ef68295c87c9503379433b4deff501e27b029885a7cb89c1e0e23a9",
+        "dispatch.csv": "26a731ba91e2ca2c40dd8aa27392f1bf0b891bdaaedd2987ee630731b742d508",
+        "judges.csv": "46b08863f8c47d7669bd9bb4188387f65cbe49b8c33ab653bc6077e4cab15a3b",
+        "oracle_replay.txt": "5ddf2787008c135e89d51606c05350c7556481ed3a1415b328ad330319ff31bb",
+        "quorums.csv": "645f81aadf67e7bd26d4018d7ef0e97afdf7cee068c58d5c7be8861d2f37d338",
+        "seed_metrics.csv": "24f319b8706347d3de6d26058c0c3af970e8f451fc45e31d92790b9f49cf7f48",
+        "slots.csv": "8caa022dc636508e3367259b6066fdca7b109dc277e85f520d304474581b8658",
+        "verifiers.csv": "982904efa941afc7aa6b532bae4361b538484a3ad845fe311df793a89e607960"
+      }
+    }
+  },
+  "python": "3.14.8",
+  "scripts": {
+    "check_modes.py": "fc3dcf0d3650883726f114eeac7d23324d35726f4cfc754514f05cfc34b29d87",
+    "replay.py": "5994d4735a97e84aa50675a781d5712eb469df02a0307f7a8ead449a78f9a402",
+    "study.py": "4ad57243b88d2e63e2fdde6afd5129dae16a75327d7aa258e68f8912a005512d",
+    "verify_exact_oracle.py": "47bebfe7f20734832efa3cc582c6ef45b80aa2ab0b361678a6b55d7b39e54727"
+  }
+}

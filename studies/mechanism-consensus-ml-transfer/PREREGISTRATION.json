@@ -1,0 +1,57 @@
+{
+  "title": "Stage 2. Rankings, slot payments, two-sided dispatch and verifier commits",
+  "source_manifest_sha256": "3b5443e6fb7b885d1a41198f0a3803ed15a7d7a5fe3793fd8f3736cf1e29cfa3",
+  "design": "Synthetic finite inputs only. One matched block per seed. No tuning, exclusions, interim analyses, model runs or additional inferential endpoints. Fixed examples and complete grids are checks outside the sign tests.",
+  "seeds": [42101,42102,42103,42104,42105,42106,42107,42108,42109,42110,42111,42112,42113,42114,42115,42116],
+  "cases_per_seed_per_pillar": 64,
+  "generator": "Python random.Random(10*seed+pillar), pillars 1 through 4. Each case draws in the listed order with randrange(stop), zero based. Lexicographic permutations. All methods in a case use the same draws.",
+  "judges": {
+    "draws": "Five integers in [0,12). Each u selects a three-response permutation by u mod 6, a single-peaked permutation by u mod 4 in the lexicographic subset on axis 0,1,2, and a binary vote against/abstain/favor by u mod 3. Even drops the fifth peak ballot.",
+    "rules": "Plurality first counts, Borda 2/1/0, repeated runoff deleting the least first votes. Record unresolved score or elimination ties separately. Complete score ties by lowest ID, elimination ties by deleting highest tied ID. Strict Condorcet if present, otherwise completed plurality. Median of reported tops. Binary majority with neutral ties and indifferent abstainers.",
+    "metrics": "Profile fraction with at least one strictly profitable unilateral lie under true order, exhaustive over all judges and all permutations (all three votes for binary). Also log judge masks, strict winner availability, odd median agreement, single-peaked rule controls, and peak-preserving-domain deviations. Missing means no strict Condorcet winner."
+  },
+  "slots": {
+    "draws": "Three independent values in [0,9). One exclusive slot, largest bid, low ID ties. Also use these values on two shared outcomes as (a,0),(0,b),(0,c), first two vs all three. Low outcome ID wins ties.",
+    "rules": "Quasilinear utility. Clarke externality, first price, equal return of Clarke total and return proportional to fixed public compute weights 1:2:3. All unilateral integer reports 0 through 8. Gain endpoint is fraction of cases with some strictly profitable deviation. Record best gains per agent, truth payments, surplus (total charges), deficits and mean revenue in shared outcomes.",
+    "limits": "Measure imbalance as signed net charge. The unrestricted impossibility is not inferred from the slot grid. Do not infer group safety or revenue monotonicity from the exclusive slot."
+  },
+  "dispatch": {
+    "draws": "Three tasks then three workers, each draws one of six lists of length three. Even zero-based cases use complete lists. In odd cases then draw six prefix lengths in [0,4).",
+    "rules": "One-to-one mutual acceptability. Rank outside a list as its length. Task or worker proposes by deferred acceptance. Greedy traverses mutually acceptable edges by ascending task rank, task ID, worker ID. Count blocking pairs per case. Enumerate all partial injections for stable partners, matched sets and best/worst ranks.",
+    "metrics": "Under task proposals, fraction of agents with a profitable unilateral report among all ordered subsets including empty. Complete comparison restricts both denominators to receivers on even cases and compares full reports against all reports. Check gain iff two or more stable partners per receiver. Also check proposers with workers proposing."
+  },
+  "verifiers": {
+    "draws": "Draw f=1+randrange(3), n=3f+1+randrange(3), h=randrange(n-f+1) honest votes for zero, rest for one. Faulty IDs first. All f try zero then one in a single decision. Separately draw m=2*f+1+randrange(2*f+1) for feasibility.",
+    "rules": "Equivocators count on both sides. A shared write-once register for each identity and instance accepts one deterministic digest and rejects the second. Crash faults withhold both. No signature or hash alone implies this register. Conflict means two certificates. Fixed q=2f+1 vs least safe Byzantine q=floor((n+f)/2)+1. Capacity is 1/q certificates per serial vote check, ignoring other costs.",
+    "metrics": "Conflict rate on sampled splits. Feasibility rate at (m,f) for some safe and live threshold. Also enumerate every q=1..n at n=2..12 and f=0..min(n,3). For each mode count ordered q-subset pairs admitting conflict under at most f faults, and test honest quorum availability with up to f silent. This is conditional on aligned honest votes, not protocol termination."
+  },
+  "checks": [
+    "Two opposite binary peaks tie. Three ballots 3012,3120,3201 give a cycle below 3. Exhaustive binary majority including abstentions at five judges.",
+    "Equal return on 4 vs 2, loser reports 3. Shared outcomes (0,5),(2,0),(2,0) with both losers reporting 6. Revenue on (5,0),(0,6) before and after another (0,6). Small and larger auction domains with exact transfer and incentive certificate. Trade subsidy with values 1/2,1 and costs 1/4,2/3.",
+    "All complete 2 by 2 markets with and without report shortening, crossed truncation and the source complete 3 by 3 gain. Exact receiver equivalence uses all ordered subsets.",
+    "Include (5,1,3) split, safe (4,1,3), boundary q+f=n and minimum population difference for f=1,2,3. Fail on a theorem mismatch, never on a failed directional prediction."
+  ],
+  "inference": "Each row specifies name, left mean, right mean and role. Win if left > right, tie if equal, reversal otherwise, including stress directions and equality controls. For all 20 rows discard ties only for the exact two-sided sign test. With k non-ties use min(1,2*sum(comb(k,i), i=0..min(wins,reversals))/2^k), all ties p=1. Holm over all 20, order by raw p then listed order, capped running maximum of (20-zero_based_rank)*p. Reject at adjusted p <= 1/20. Use integers and fractions. No independence claim across contrasts. Interpret sign tests only relative to a fair independent sign null across seed blocks.",
+  "contrasts": [
+    ["plurality", "free_plurality", "peak_median", "direction"],
+    ["borda", "free_borda", "peak_median", "direction"],
+    ["runoff", "free_runoff", "peak_median", "direction"],
+    ["condorcet_completion", "free_condorcet", "peak_median", "stress"],
+    ["even_ties", "even_missing", "odd_missing", "stress"],
+    ["binary", "binary_gain", "peak_median", "equality"],
+    ["first_price", "first_gain", "pivot_gain", "direction"],
+    ["equal_return", "equal_gain", "pivot_gain", "direction"],
+    ["weighted_return", "weighted_gain", "pivot_gain", "direction"],
+    ["surplus", "pivot_net", "equal_net", "direction"],
+    ["entry_revenue", "shared_three", "shared_two", "stress"],
+    ["greedy", "greedy_blocks", "task_blocks", "direction"],
+    ["swap", "worker_blocks", "task_blocks", "equality"],
+    ["receivers", "receiver_gain", "proposer_gain", "direction"],
+    ["complete_only", "complete_gain", "any_gain_full_market", "stress"],
+    ["fixed_quorum", "fixed_conflict", "safe_conflict", "direction"],
+    ["one_commit", "fixed_conflict", "locked_conflict", "direction"],
+    ["equivocation", "locked_feasible", "byz_feasible", "direction"],
+    ["crash", "crash_feasible", "locked_feasible", "equality"],
+    ["capacity", "safe_capacity", "fixed_capacity", "stress"]
+  ]
+}
