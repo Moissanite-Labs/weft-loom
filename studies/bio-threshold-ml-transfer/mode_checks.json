@@ -1,0 +1,106 @@
+{
+  "all_byte_identical": true,
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "modes": [
+    {
+      "exit": 0,
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "sha256": {
+        "contrasts.csv": "15591cc6aff27d5ae4b3aad2e4ef14500ac52732a52ef027953a1bb1ee955346",
+        "drift.csv": "ec521676078434167b5e55a60565b44f34739f21c41a2010c1960cb2b4808e8b",
+        "groups.csv": "cc5de96d6e05db57207153141cbfde10fea15c417631228f8e063ab02004f697",
+        "modules.csv": "069f8b5dd94033b1a042e5741b2e40c5985ffc3c2790f60cfb18bded3270b906",
+        "oracle_replay.txt": "ac5d670b94d3032a879c005766112b9e20a57a1fbbf7eea417f0352471a83b94",
+        "pairs.csv": "f2a353848d8c0676a867f359a787e5b817134e50143fc1b549db482415c85b95",
+        "routing.csv": "6ad0dfb32a215aff4555f5a17219e620a804fa610f028e1e1dbaeb174944ce85",
+        "sequence.csv": "a3bdb7c0666d00483c45748a8c8383fe756bba02f5be005567016a19a54c24d9"
+      },
+      "stderr_bytes": 0
+    },
+    {
+      "exit": 0,
+      "flags": [
+        "-I",
+        "-O",
+        "-B"
+      ],
+      "sha256": {
+        "contrasts.csv": "15591cc6aff27d5ae4b3aad2e4ef14500ac52732a52ef027953a1bb1ee955346",
+        "drift.csv": "ec521676078434167b5e55a60565b44f34739f21c41a2010c1960cb2b4808e8b",
+        "groups.csv": "cc5de96d6e05db57207153141cbfde10fea15c417631228f8e063ab02004f697",
+        "modules.csv": "069f8b5dd94033b1a042e5741b2e40c5985ffc3c2790f60cfb18bded3270b906",
+        "oracle_replay.txt": "ac5d670b94d3032a879c005766112b9e20a57a1fbbf7eea417f0352471a83b94",
+        "pairs.csv": "f2a353848d8c0676a867f359a787e5b817134e50143fc1b549db482415c85b95",
+        "routing.csv": "6ad0dfb32a215aff4555f5a17219e620a804fa610f028e1e1dbaeb174944ce85",
+        "sequence.csv": "a3bdb7c0666d00483c45748a8c8383fe756bba02f5be005567016a19a54c24d9"
+      },
+      "stderr_bytes": 0
+    },
+    {
+      "exit": 0,
+      "flags": [
+        "-I",
+        "-B",
+        "-W",
+        "error"
+      ],
+      "sha256": {
+        "contrasts.csv": "15591cc6aff27d5ae4b3aad2e4ef14500ac52732a52ef027953a1bb1ee955346",
+        "drift.csv": "ec521676078434167b5e55a60565b44f34739f21c41a2010c1960cb2b4808e8b",
+        "groups.csv": "cc5de96d6e05db57207153141cbfde10fea15c417631228f8e063ab02004f697",
+        "modules.csv": "069f8b5dd94033b1a042e5741b2e40c5985ffc3c2790f60cfb18bded3270b906",
+        "oracle_replay.txt": "ac5d670b94d3032a879c005766112b9e20a57a1fbbf7eea417f0352471a83b94",
+        "pairs.csv": "f2a353848d8c0676a867f359a787e5b817134e50143fc1b549db482415c85b95",
+        "routing.csv": "6ad0dfb32a215aff4555f5a17219e620a804fa610f028e1e1dbaeb174944ce85",
+        "sequence.csv": "a3bdb7c0666d00483c45748a8c8383fe756bba02f5be005567016a19a54c24d9"
+      },
+      "stderr_bytes": 0
+    }
+  ],
+  "negative_controls_optimized": {
+    "contrasts": {
+      "field": "holm",
+      "rejected": true
+    },
+    "drift": {
+      "field": "i0",
+      "rejected": true
+    },
+    "groups": {
+      "field": "variance",
+      "rejected": true
+    },
+    "modules": {
+      "field": "core",
+      "rejected": true
+    },
+    "pairs": {
+      "field": "benefit",
+      "rejected": true
+    },
+    "routing": {
+      "field": "mass",
+      "rejected": true
+    },
+    "sequence": {
+      "field": "near",
+      "rejected": true
+    }
+  },
+  "preregistration_sha256": "ce25f673b5722d2164f540be11e9f471b66da810c5459d1080302f86b8645441",
+  "python": "3.14.8",
+  "script_sha256": {
+    "check_modes.py": "f6b8cd6a33d01244758048daea6546d518bb19407407c341ec53a8201bffc99c",
+    "replay.py": "b1d9e85549c91a1a572269d7568206a834d505b0f265f218fd93c08fbfe76d80",
+    "study.py": "6fb608e788db203ff98c3155849219a8d2bd6531d5891a8db85d4eb774179fd0",
+    "verify_exact_oracle.py": "a0696a6de33b548adb2997288f3e7286e3137674c624f713fefe621a5c7d42e3"
+  }
+}

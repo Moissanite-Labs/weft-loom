@@ -1,0 +1,48 @@
+{
+  "title": "Exact threshold laws in synthetic routing, recurrent error, self-training and expert pools",
+  "stage": 2,
+  "source": "Foundation-0/definition#56 studies/epidemic-error-threshold",
+  "source_manifest_sha256": "08661759a06b0a86a4970fcd8d815bab1a2f486cc76585d320432ab3633ddd4d",
+  "status": "Fixed before any paired run. No pilots, seed replacement, tuning, exclusions or optional stopping.",
+  "seeds": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+  "pairing": "Python random.Random(1000*domain+seed), domains 1 through 5 below. Use one common exogenous draw stream per domain per seed for all arms. Each seed contributes at most one sign per row.",
+  "resources": {"CUDA_VISIBLE_DEVICES":"","OMP_NUM_THREADS":"2","OPENBLAS_NUM_THREADS":"2","PYTHONDONTWRITEBYTECODE":"1"},
+  "inference": {
+    "metric": "Signed benefit is left minus right for max and right minus left for min. Win if positive, reversal if negative, tie if exactly zero. Report raw values and median benefit.",
+    "test": "Drop ties. For n remaining and k smaller sign count, p=min(1,2*sum(comb(n,i) for i=0..k)/2**n), including p=1 when n=0. Exact Fraction. Null is fair independent nonzero signs across seeds.",
+    "family": "All 20 rows together. Order exact raw p ascending, then ID. Holm adjusted p is running maximum of min(1,(21-rank)*p), rank starts at 1. Alpha 1/20.",
+    "classification": "WIN if adjusted p <= 1/20 and wins exceed reversals, REVERSE for opposite significant direction, FAIL otherwise. A FAIL is lack of support, never proof of equality.",
+    "kill": "Each primary needs WIN or its directional claim is withdrawn. No blanket primary success for a pillar with any missed primary. Stress forecasts are scored against the same rule and any missed forecast is reported. Do not count stress reversals as primary wins. No significance claims for diagnostics.",
+    "integrity": "Invalidate the run on a seal mismatch, missing or extra pairs, domain violation, oracle mismatch, proof failure, bare Python assert, any mode error or byte difference. No model or deployment inference."
+  },
+  "protocol": {
+    "routing": "1. Draw fault index j in 0..9, amplitude randint(1,20)/20, random target in 0..9 independently, permitting hub hits. Start x=amplitude*e_j. All scores are sum x after 24 updates unless stated. One attention head has a=(10,1,...,1), weights a/19 and output gains a. K=aa^T/19. Damp output rows by 91/100 on one channel (largest diagonal spectral sensitivity, index 0, or random) or 91/1000 on all. Clip baseline caps all outputs at 909/1000 after every update. Match total attenuation on unit preactivations only. Saturation stress caps each undamped output at 1/4, compares steps 24 and 6, also log capped targeted and uniform. Dense K has two five-channel blocks, entries 1/5 within including diagonal and 1/100 across. Tied centralities choose 0. Linear fault runs use exact fractions.",
+    "drift": "2. Two channels each start with 10^12/2 slots. Draw delta randint(-500,500) and w randint(10,90). Active total is (10000+delta)*10^6, split w percent and complement. Rest available. Fast arm uses 20000 instead of 10000. Draw 120 independent bits by randrange(2) for noisy b=1/8 or 7/8. For t=0..119 transfer floor(b*S_j*sum(I)/10^12) from available to active and floor(g*I_j) from active to frozen simultaneously. Normal b=1/2, g=1/4. Fast b=4/5,g=2/5. Noisy g=1/4. Clamp b=0 permanently from t=6 or temporarily t=6..11 in normal arm. Timing arms instead retain floor(I_j/4) and freeze the rest just before update peak-1, peak or peak+1. Peak is first global maximum of total active in the respective untreated path, including t=0 and 120, fixed across paired runs. Require interior timing. Score final available fraction. Record all three timings for each regime, rebound at release and normal overshoot. The grid is part of the model.",
+    "sequence": "3. Finite self-training. Batch 2048 all exact initially, 64 replacement rounds. Per round draw 2048 common getrandbits(64)/2^64 uniforms, classify by strict less-than at cumulative cuts, exact then one-error then cloud. Parent sampled by reward. Exact parents weight 10 copy exactly with Q=q^L, produce one error with H=L*(1-q)*q^(L-1). Sharp arms combine all errors into absorbing cloud of weight 1, or 1+9f with verifier false positive rate f (expected reward). Salvage alone keeps the one-error class with weight 3, half correct on the next copy and half go to cloud. Cloud children remain cloud. Score final exact count / 2048. Clean unless specified. Log counts by round. Compare source unlimited-population ceilings and the separate 40-site return model by exact diagnostics.",
+    "groups": "4. Draw initial pool numerator randint(35,65) over 100 for 8 rounds. Then draw 8 high distances randint(35,45)/100 and 8 low distances randint(5,15)/100. For each set use 16 equally sized groups p=1/2 plus and minus each distance. Contributor and shortcut masses multiply by 1+p and 1+2p. Pool by summing masses then normalising. Groups scored after one round. Mixing replaces 3/4 of each high composition by the mean before growth. Overhead instead removes 2/5 of contributor output after growth. Record actual variance and shares. Diagnostics include fixed rational witnesses, random-founder equality and strict sides.",
+    "modules": "5. Diagnostic only. Input feature 0. A ring of 3 input-ready modules gates each other. Add 5 modules with one input and one gate each from independent randint(0,9), outputs 4..8. Remove a uniformly drawn module. Compute closure ignoring gates then prune all lacking inputs or any available gate until fixed. Compare full and reduced cores with exhaustive supported-subset unions."
+  },
+  "columns": ["id","role","left","right","better","expected","claim"],
+  "contrasts": [
+    ["R1","primary","hub","uniform","min","WIN","Hub beats equal budget uniform decay"],
+    ["R2","primary","hub","random","min","WIN","Hub beats a uniformly drawn target"],
+    ["R3","primary","hub","clip","min","WIN","Hub beats clipping calibrated at unit input"],
+    ["R4","stress","sat24","sat6","max","FAIL","Positive linear growth continues under saturation"],
+    ["R5","stress","dense_hub","dense_uniform","min","REVERSE","A single concentrated cut still beats spreading it on a dense graph"],
+    ["T1","primary","permanent","temporary","max","WIN","A maintained clamp preserves more available capacity"],
+    ["T2","primary","normal_pre","normal_peak","max","WIN","Intervene one update before the peak"],
+    ["T3","primary","normal_pre","normal_post","max","WIN","Early beats one update late"],
+    ["T4","stress","noisy_pre","noisy_peak","max","FAIL","Early advantage survives stochastic coupling"],
+    ["T5","stress","fast_pre","fast_peak","max","REVERSE","Early advantage survives faster dynamics"],
+    ["A1","primary","q95_40","q94_40","max","WIN","One point more fidelity keeps more exact traces"],
+    ["A2","primary","q95_40","q95_50","max","WIN","Crossing the length ceiling costs exact mass"],
+    ["A3","stress","q99_229","q99_230","max","FAIL","Adjacent asymptotic regimes separate in a finite batch"],
+    ["A4","stress","q94_40","salvage","max","REVERSE","Sharp selection still wins when intermediate mistakes can be repaired"],
+    ["A5","primary","q95_40","noisy_verifier","max","WIN","False positives at f=1/20 cost exact mass at q=19/20, L=40"],
+    ["G1","primary","pool_start","pool_end","max","WIN","Shortcut share grows in a common pool"],
+    ["G2","primary","high","half","max","WIN","High variance lifts contributors"],
+    ["G3","primary","half","low","max","WIN","Low variance loses contributors"],
+    ["G4","stress","mixed","half","max","REVERSE","High variance still rescues after mixing"],
+    ["G5","stress","taxed","half","max","REVERSE","High variance still rescues with contributor overhead"]
+  ]
+}
