@@ -1,0 +1,56 @@
+{
+  "title": "What balanced cuts protect in controlled neural blocks",
+  "source_manifest_sha256": "37aa6d19798bd1643c8be13e33b735ac697e5395761404e27be58c9df950b9dd",
+  "scope": "Synthetic paired mechanisms. No trained checkpoint or population accuracy claim. Exact arithmetic including decision boundaries. One observation per seed and contrast. Identical inputs for alternatives. No dropping seeds, tuning, adaptive sampling or extra primary tests.",
+  "seeds": [1101,1102,1103,1104,1105,1106,1107,1108,1109,1110,1111,1112,1113,1114,1115,1116],
+  "randomness": "Independent standard Random streams initialised by 100*seed plus 1 for residual, 2 for rank, 3 for prestress and 4 for path. Integer draws inclusive. Increasing channel index resolves ties. No resampling of results.",
+  "statistics": {
+    "alpha": "1/20",
+    "test": "For each listed contrast compare left minus right. Drop exact zero differences from the test only. With w positive and l negative, n=w+l, p=min(1,2*sum(comb(n,i) for i=0..min(w,l))/2^n), p=1 if n=0. Report both directions and ties.",
+    "family": "One two-sided Holm family over every primary entry, ties included. Sort by (p,name). Adjusted p at rank i starting at 1 is max through i of min(1,(family_size+1-i)*p). Reject iff adjusted p <= 1/20. Positive significant supports the stated direction, negative significant reverses it. No superiority otherwise. Constructed identities are diagnostics even when significant. No inference across architectures.",
+    "primary": {
+      "prune_balance": "greedy drift - mirror drift on level pruning",
+      "prune_obs_drift": "OBS drift - mirror drift on level pruning",
+      "prune_obs_loss": "mirror task loss - OBS task loss on level pruning",
+      "quant_balance": "greedy drift - mirror drift on level quantization",
+      "quant_obs_drift": "OBS drift - mirror drift on level quantization",
+      "quant_obs_loss": "mirror task loss - OBS task loss on level quantization",
+      "spread": "slanted post variance - orthogonal post variance",
+      "height": "unequal height mirror pruning drift - equalized height mirror pruning drift",
+      "conic_count": "dimension error - auditor error on exact conic",
+      "conic_size": "magnitude error - auditor error on exact conic",
+      "noise_count": "dimension error - auditor error on perturbed conic",
+      "uv_size": "magnitude error - auditor error on collapsed factor",
+      "all_reverse": "reversed gain after 12 steps - intact gain after 12 steps",
+      "one_flip": "indicator(single edge gain > 1) - indicator(intact gain > 1)",
+      "grid_sign": "indicator(sign protected Q positive) - indicator(nearest Q positive)",
+      "fold_state": "normalized lower bound of wall-to-next state increase with no penalty - normalized upper bound with strong penalty",
+      "fold_accuracy": "wall-to-next accuracy drop with no penalty - same with strong penalty",
+      "euler": "two-link soft mode curvature - three-link soft mode curvature at 16 removals"
+    }
+  },
+  "residual": {
+    "design": "Linear input features z_p=x0+u*x1+v*x2, four pairs with u,v in [-4,4]/4, activation gains g_i in [2,12]/4 and learned scalar gates w_p/g_i, w_p four sorted distinct values from [3,19]/16. Fixed skip x0 on task. Readout column (1,s*l,s*d-h*s*l), s=+1,-1 per pair, l in [1,6]/4, d=4,3,2,1. Level h=1. Calibration 12, held out 24, each coordinate drawn in [-8,8]/4. Score mean squared task deviation from uncompressed teacher and sum of mean squared changes on both orthogonal coordinates. Also score total error.",
+    "prune": "Keep 6 of 8 gates per rule at full precision. Greedy removes two smallest absolute raw gates. Mirror removes smallest w pair, also outermost. OBS enumerates all 28 masks and solves conditional quadratic for free effective gates, minimizing calibration mean total squared error plus 1/64 times squared effective changes. Equal calibration access.",
+    "quant": "Keep 8 slots of 3 bits for gates, fixed grid integers -3..3 divided by 4, nearest ties to even and saturate. Frozen feature and readout costs excluded for all, no learned scales. Greedy clips and rounds raw gates independently, positive outliers saturate. Mirror and OBS fold activation gains into gates before rounding. Mirror rounds the common effective gate. OBS freezes coordinates in index order, rounding the current conditional optimum with the same ridge criterion and refitting free coordinates after each freeze.",
+    "stress": "Repeat both budgets with plus channel height 1+[1,4]/4 and minus height 1. Compare to restoring height 1 (each against own dense teacher). Repeat with held-out only plus-gain mismatch [1,4]/100 relative to calibration. Slant probe with x,y independent balanced signs: cut both paired contributions (y-x)/2 +/- x from skip 2x. Orthogonal control cuts +/- x from skip x+y. Same two removed out of four if skips split into two fixed branches. Measure mean and population variance before and after. Separately check two-point width. Positive load check z=1: remove all negative partners and compare moment with d_min times supported mass M(g-a), M=1, g=dense mass. Enumerate binary counter-cuts after first outer deletion. Include counterexample with a longer lever."
+  },
+  "rank": {
+    "distance": "Six distinct t from integers -6..6. Embeddings (t,t^2/5). Distance layer is row and column norm skips minus twice UV^T, observed on all nine cross pairs. Cases: aligned, generic (last height plus 1), noise (last height plus random sign/1000), uniform shrink (3/4 of aligned), ridge (aligned, Hessian plus I/64). Compute exact half-distance Jacobian and left and right nullities, subtract three rigid motions. Reference hidden pair flag from determinant of rows (x^2,xy,y^2,x,y,1). Count predicts no extra pair. Magnitude flags det(W)^2 <= ||W||_F^6/1000000 for squared distance output. Error = indicator of wrong hidden pair flag. Ridge changes curvature, evaluate geometric flags on data Jacobian separately.",
+    "product": "Plain U,V each 3 by 2. Two full-rank draws using first two independent rows by construction, third random. Also duplicate one V column then add 1/1000 on the final entry of the duplicate. Subtract four basis changes (U full). Count predicts m=0,s=1. Reference extra pair iff V loses rank. Magnitude flags sum of squared 2 by 2 output minors <= ||W||_F^4/1000000. Compute actual null vectors and check gradient cancellations. Include the double banana as a fixed audit control."
+  },
+  "sign": {
+    "block": "Skip update x <- x-Q*x/16, 12 layers, unit input. Flat displacement (0,1,t) transverse to positions (0,1,2), t from [1,12]/8. Q=sum w_e*(v_i-v_j)^2 in edge order 01,12,02. Stress c*(2,2,-1), c in [1,12]/16. Compare intact, full reversal, each single flip (uniform edge chosen in advance per seed for primary), nearest grid and nearest nonzero same-sign grid. Both grids use 3 bits per edge, signed integers -3..3 times 1/2, ties even. Record force residual, curvature and absolute gain. Negative curvature implies exponential growth on this recurrence. Test equilibrium separately."
+  },
+  "path": {
+    "compression": "32 positive bias branches removed in order, 0 through 32. Each consecutive pair sums to 1/4 in normalized units with first in [1,7]/32. P = removed sum, b = r^3 P, r in [4,8]/4. Same masks and scale for all arms. k=3,L=2. Compute second-difference and slope energies for two and three links. Soft modes (x) or (x,x), quartic stabilization x^4/4. Record optimizing squared amplitude and curvature. Test smooth onset against jump.",
+    "cusp": "Tied two-layer scalar product and skip readout. Loss (x^2-(1+3r^2))^2/4 + (x-b)^2/2 + lambda*x^2/2. Compare lambda=0,3r^2,4r^2. Track left stable root from zero load up to and including limiting fold state, then surviving root. Also track right root without decay. Use exact endpoints or sign brackets by bisection to normalized width <= 1/2^32. Compare step 16 to 17. Classify 32 held-out thresholds t drawn from [-40,40]/16 in normalized units, predict x/r >= t, fixed labels from dense left branch without decay. Tie positive. Check wall energy, fold distance, root counts and a=3,b=4 separately. This is continuation, not a training convergence claim."
+  },
+  "kill_gates": [
+    "Any nonzero level mirror drift kills exact protection for that budget. A tie or reversal against OBS precludes blanket dominance. Any larger spread or drift on either stress invalidates unqualified protection. Minimum cost concerns mass with bounded offsets only.",
+    "Any mismatch against determinant or factor-rank reference kills exact audit claim. Generic success of counts limits advantage. Any nonzero flex under uniform shrink refutes geometric regularization by that shrink. Test ridge curvature separately.",
+    "Any failure of Q negation or full gain growth kills reversal claim. A single non-growing flip refutes universal one-edge growth. A nonzero force residual voids self-stress interpretation. No sign advantage on ties.",
+    "Failure of exact load thresholds, wall release or strict post-fold distance kills corresponding transfer. Continuous onset refutes automatic Euler jump. One surviving double well at nonpositive a kills decay claim. A state jump alone cannot establish accuracy loss.",
+    "Any differing CSV, missing pair, unchecked numerical comparison, hash mismatch, forbidden proof shortcut, warning or failed verification blocks release. All unlisted comparisons descriptive."
+  ]
+}

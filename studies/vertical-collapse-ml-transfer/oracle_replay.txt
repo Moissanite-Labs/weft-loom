@@ -1,0 +1,145 @@
+Registered budgets and equations
+Linear input features z_p=x0+u*x1+v*x2, four pairs with u,v in [-4,4]/4, activation gains g_i in [2,12]/4 and learned scalar gates w_p/g_i, w_p four sorted distinct values from [3,19]/16. Fixed skip x0 on task. Readout column (1,s*l,s*d-h*s*l), s=+1,-1 per pair, l in [1,6]/4, d=4,3,2,1. Level h=1. Calibration 12, held out 24, each coordinate drawn in [-8,8]/4. Score mean squared task deviation from uncompressed teacher and sum of mean squared changes on both orthogonal coordinates. Also score total error.
+Keep 6 of 8 gates per rule at full precision. Greedy removes two smallest absolute raw gates. Mirror removes smallest w pair, also outermost. OBS enumerates all 28 masks and solves conditional quadratic for free effective gates, minimizing calibration mean total squared error plus 1/64 times squared effective changes. Equal calibration access.
+Keep 8 slots of 3 bits for gates, fixed grid integers -3..3 divided by 4, nearest ties to even and saturate. Frozen feature and readout costs excluded for all, no learned scales. Greedy clips and rounds raw gates independently, positive outliers saturate. Mirror and OBS fold activation gains into gates before rounding. Mirror rounds the common effective gate. OBS freezes coordinates in index order, rounding the current conditional optimum with the same ridge criterion and refitting free coordinates after each freeze.
+Repeat both budgets with plus channel height 1+[1,4]/4 and minus height 1. Compare to restoring height 1 (each against own dense teacher). Repeat with held-out only plus-gain mismatch [1,4]/100 relative to calibration. Slant probe with x,y independent balanced signs: cut both paired contributions (y-x)/2 +/- x from skip 2x. Orthogonal control cuts +/- x from skip x+y. Same two removed out of four if skips split into two fixed branches. Measure mean and population variance before and after. Separately check two-point width. Positive load check z=1: remove all negative partners and compare moment with d_min times supported mass M(g-a), M=1, g=dense mass. Enumerate binary counter-cuts after first outer deletion. Include counterexample with a longer lever.
+Six distinct t from integers -6..6. Embeddings (t,t^2/5). Distance layer is row and column norm skips minus twice UV^T, observed on all nine cross pairs. Cases: aligned, generic (last height plus 1), noise (last height plus random sign/1000), uniform shrink (3/4 of aligned), ridge (aligned, Hessian plus I/64). Compute exact half-distance Jacobian and left and right nullities, subtract three rigid motions. Reference hidden pair flag from determinant of rows (x^2,xy,y^2,x,y,1). Count predicts no extra pair. Magnitude flags det(W)^2 <= ||W||_F^6/1000000 for squared distance output. Error = indicator of wrong hidden pair flag. Ridge changes curvature, evaluate geometric flags on data Jacobian separately.
+Plain U,V each 3 by 2. Two full-rank draws using first two independent rows by construction, third random. Also duplicate one V column then add 1/1000 on the final entry of the duplicate. Subtract four basis changes (U full). Count predicts m=0,s=1. Reference extra pair iff V loses rank. Magnitude flags sum of squared 2 by 2 output minors <= ||W||_F^4/1000000. Compute actual null vectors and check gradient cancellations. Include the double banana as a fixed audit control.
+Skip update x <- x-Q*x/16, 12 layers, unit input. Flat displacement (0,1,t) transverse to positions (0,1,2), t from [1,12]/8. Q=sum w_e*(v_i-v_j)^2 in edge order 01,12,02. Stress c*(2,2,-1), c in [1,12]/16. Compare intact, full reversal, each single flip (uniform edge chosen in advance per seed for primary), nearest grid and nearest nonzero same-sign grid. Both grids use 3 bits per edge, signed integers -3..3 times 1/2, ties even. Record force residual, curvature and absolute gain. Negative curvature implies exponential growth on this recurrence. Test equilibrium separately.
+32 positive bias branches removed in order, 0 through 32. Each consecutive pair sums to 1/4 in normalized units with first in [1,7]/32. P = removed sum, b = r^3 P, r in [4,8]/4. Same masks and scale for all arms. k=3,L=2. Compute second-difference and slope energies for two and three links. Soft modes (x) or (x,x), quartic stabilization x^4/4. Record optimizing squared amplitude and curvature. Test smooth onset against jump.
+Tied two-layer scalar product and skip readout. Loss (x^2-(1+3r^2))^2/4 + (x-b)^2/2 + lambda*x^2/2. Compare lambda=0,3r^2,4r^2. Track left stable root from zero load up to and including limiting fold state, then surviving root. Also track right root without decay. Use exact endpoints or sign brackets by bisection to normalized width <= 1/2^32. Compare step 16 to 17. Classify 32 held-out thresholds t drawn from [-40,40]/16 in normalized units, predict x/r >= t, fixed labels from dense left branch without decay. Tie positive. Check wall energy, fold distance, root counts and a=3,b=4 separately. This is continuation, not a training convergence claim.
+SHA-256 78ad492c29646b1da2c71288c2ffb75197c497e930b8937fbb6ed8a3d13deb83 16 paired seeds, 18 contrasts, Holm alpha 1/20
+pairs 288 unique rows
+primary 18 unique rows
+channels 64 unique rows
+inputs 576 unique rows
+residual 288 unique rows
+cuts 16 unique rows
+spread 32 unique rows
+rank 128 unique rows
+sign 112 unique rows
+thresholds 16 unique rows
+column 1056 unique rows
+cusp 2112 unique rows
+controls 6 unique rows
+double_banana 0 0 0 0 0 3 1 0 1 0 1 1 -1 -1 2 3 1 1 2 2 1 1 3 2 gives 8 18 17 1 1
+width -1 1 -2 2 gives 2 4
+release 120 1 gives 30
+single 3 4 gives -324 -4 -6
+unit_fold 3 2 gives -1 2 3 27/4
+line 2 2 -1 gives -2 -2 1
+contrast positive negative tied raw adjusted decision
+prune_balance 6 0 10 1/32 1/4 unresolved
+prune_obs_drift 0 0 16 1 1 unresolved
+prune_obs_loss 16 0 0 1/32768 9/16384 positive
+quant_balance 16 0 0 1/32768 9/16384 positive
+quant_obs_drift 0 0 16 1 1 unresolved
+quant_obs_loss 1 2 13 1 1 unresolved
+spread 16 0 0 1/32768 9/16384 positive
+height 16 0 0 1/32768 9/16384 positive
+conic_count 16 0 0 1/32768 9/16384 positive
+conic_size 12 0 4 1/2048 9/2048 positive
+noise_count 0 0 16 1 1 unresolved
+uv_size 0 0 16 1 1 unresolved
+all_reverse 16 0 0 1/32768 9/16384 positive
+one_flip 6 0 10 1/32 1/4 unresolved
+grid_sign 1 3 12 5/8 1 unresolved
+fold_state 16 0 0 1/32768 9/16384 positive
+fold_accuracy 16 0 0 1/32768 9/16384 positive
+euler 16 0 0 1/32768 9/16384 positive
+Calibration 12 held out 24 gates 8 kept 6 masks 28 ridge 1/64 grid 3 bits step 1/4
+level prune greedy zero drift 10
+level prune mirror zero drift 16
+level prune obs zero drift 16
+level prune task mirror lower equal higher than greedy 5 9 2
+level prune total mirror lower equal higher than greedy 6 9 1
+level prune drift mirror lower equal higher than greedy 6 10 0
+level prune task mirror lower equal higher than obs 0 0 16
+level prune total mirror lower equal higher than obs 0 0 16
+level prune drift mirror lower equal higher than obs 0 16 0
+level quant greedy zero drift 0
+level quant mirror zero drift 16
+level quant obs zero drift 16
+level quant task mirror lower equal higher than greedy 7 0 9
+level quant total mirror lower equal higher than greedy 11 0 5
+level quant drift mirror lower equal higher than greedy 16 0 0
+level quant task mirror lower equal higher than obs 2 13 1
+level quant total mirror lower equal higher than obs 2 13 1
+level quant drift mirror lower equal higher than obs 0 16 0
+unequal prune greedy zero drift 0
+unequal prune mirror zero drift 0
+unequal prune obs zero drift 0
+unequal prune task mirror lower equal higher than greedy 5 9 2
+unequal prune total mirror lower equal higher than greedy 6 9 1
+unequal prune drift mirror lower equal higher than greedy 6 9 1
+unequal prune task mirror lower equal higher than obs 0 0 16
+unequal prune total mirror lower equal higher than obs 0 0 16
+unequal prune drift mirror lower equal higher than obs 1 0 15
+unequal quant greedy zero drift 0
+unequal quant mirror zero drift 0
+unequal quant obs zero drift 0
+unequal quant task mirror lower equal higher than greedy 7 0 9
+unequal quant total mirror lower equal higher than greedy 11 0 5
+unequal quant drift mirror lower equal higher than greedy 16 0 0
+unequal quant task mirror lower equal higher than obs 2 13 1
+unequal quant total mirror lower equal higher than obs 2 13 1
+unequal quant drift mirror lower equal higher than obs 1 13 2
+shift prune greedy zero drift 0
+shift prune mirror zero drift 0
+shift prune obs zero drift 0
+shift prune task mirror lower equal higher than greedy 5 9 2
+shift prune total mirror lower equal higher than greedy 6 9 1
+shift prune drift mirror lower equal higher than greedy 6 9 1
+shift prune task mirror lower equal higher than obs 0 0 16
+shift prune total mirror lower equal higher than obs 0 0 16
+shift prune drift mirror lower equal higher than obs 3 0 13
+shift quant greedy zero drift 0
+shift quant mirror zero drift 0
+shift quant obs zero drift 0
+shift quant task mirror lower equal higher than greedy 7 0 9
+shift quant total mirror lower equal higher than greedy 11 0 5
+shift quant drift mirror lower equal higher than greedy 16 0 0
+shift quant task mirror lower equal higher than obs 2 13 1
+shift quant total mirror lower equal higher than obs 2 13 1
+shift quant drift mirror lower equal higher than obs 0 13 3
+Gates over 3/4 among 128 raw 24 folded 54
+Seed 1101 unequal pruning mirror side spin task 0 127325/6291456 127325/98304
+Seed 1101 moment bound outer minimum longer cut 99/16 47/16 5/16 5/16 5/32
+Spread mean 0 variance 2 to 4, orthogonal 2 to 2. Matched cut 2 of 4.
+Cuts M=1 d=1 max arm 4. Arm 8 needs 1/2 mass. Binary minima equal mirror mass 16
+Distance layer K(3,3), product layer 3 by 2, magnitude cutoff 1/1000000.
+Noise 1/1000 uniform scale 3/4. Columns are rank m s Hessian nullity, errors count size audit.
+distance conic 8 1 1 4 16 12 0
+distance generic 9 0 0 3 0 5 0
+distance noise 9 0 0 3 0 4 0
+distance ridge 8 1 1 0 16 12 0
+distance shrink 8 1 1 4 16 12 0
+product collapsed 7 1 2 5 16 0 0
+product generic 8 0 1 4 0 0 0
+product noise 8 0 1 4 0 16 0
+Sign grid 3 bits step 1/2, 12 updates of size 1/16, edges 01 12 02.
+intact contract neutral grow balanced 16 0 0 16
+reverse contract neutral grow balanced 0 0 16 16
+chosen contract neutral grow balanced 10 0 6 0
+edge0 contract neutral grow balanced 0 0 16 0
+edge1 contract neutral grow balanced 13 0 3 0
+edge2 contract neutral grow balanced 16 0 0 0
+nearest contract neutral grow balanced 14 1 1 7
+protected contract neutral grow balanced 12 1 3 6
+Seed 1109 intact t c weights Q multiplier 3/2 3/16 3/8 3/8 -3/16 3/64 1021/1024
+Seed 1109 nearest t c weights Q multiplier 3/2 3/16 1/2 1/2 0 5/8 123/128
+Seed 1109 protected t c weights Q multiplier 3/2 3/16 1/2 1/2 -1/2 -1/2 33/32
+k=3 L=2, 32 branches. State squared = max(P-Pc,0).
+2 links critical (removed,load) [(24, '3')]
+3 links critical (removed,load) [(12, '3/2')]
+Step 16 curvatures 1 -1/2
+r values 1 2 3/2 5/4 7/4
+a=3r^2-penalty, b=P*r^3, penalties/r^2 0 3 4. 4a^3-27b^2. 32 probes. Width <= r/2^32.
+wall P=2 step 16, step 17 past wall. Release 27r^4/4. Strict distance > 3r.
+left mean accuracy steps 0 16 17 32 1 221/256 71/256 15/64 mean drop 75/128 drop range 15/32 11/16 positive drops 16
+right mean accuracy steps 0 16 17 32 171/512 71/256 71/256 15/64 mean drop 0 drop range 0 0 positive drops 0
+boundary mean accuracy steps 0 16 17 32 169/256 55/128 55/128 23/64 mean drop 0 drop range 0 0 positive drops 0
+strong mean accuracy steps 0 16 17 32 169/256 123/256 123/256 205/512 mean drop 0 drop range 0 0 positive drops 0
+Per-seed threshold accuracy is nonincreasing on every recorded branch.
+Normalized bounds at wall to next step, min left, max strong 12899780587/4294967296 56455027/1073741824
+All independent checks passed.

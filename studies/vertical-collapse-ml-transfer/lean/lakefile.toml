@@ -1,0 +1,9 @@
+name = "compression"
+defaultTargets = ["Transfer"]
+
+[[lean_lib]]
+name = "RigidityCollapse"
+globs = ["RigidityCollapse.*"]
+
+[[lean_lib]]
+name = "Transfer"
