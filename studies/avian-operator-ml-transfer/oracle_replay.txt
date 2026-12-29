@@ -1,0 +1,28 @@
+python3 -I -B run_benchmarks.py
+exit 0, stderr empty, stdout SHA256 91d8fd211d7cee0c4cbc10d01e130171087010052d1db3f761cea14477a01ce7
+python3 -I -B verify_exact_oracle.py
+exit 0, stderr empty, stdout SHA256 ff9a424f2459ab9ea2d65fecef695f9d1efbded201dd36f88c6f6a600bb12f8d
+python3 -I -O -B run_benchmarks.py
+exit 0, stderr empty, stdout SHA256 91d8fd211d7cee0c4cbc10d01e130171087010052d1db3f761cea14477a01ce7
+python3 -I -O -B verify_exact_oracle.py
+exit 0, stderr empty, stdout SHA256 ff9a424f2459ab9ea2d65fecef695f9d1efbded201dd36f88c6f6a600bb12f8d
+python3 -I -B -W error run_benchmarks.py
+exit 0, stderr empty, stdout SHA256 91d8fd211d7cee0c4cbc10d01e130171087010052d1db3f761cea14477a01ce7
+python3 -I -B -W error verify_exact_oracle.py
+exit 0, stderr empty, stdout SHA256 ff9a424f2459ab9ea2d65fecef695f9d1efbded201dd36f88c6f6a600bb12f8d
+5c6b12b917ddabb2245ae45f2f44848f66bc01bf10b95b0b0798970737311203  results.json
+089b48b8fe36fa8bd2c98f63eea9370d4d13d19ef72998702ae4d67b43c6f8b0  preregistration.json
+Paired seeds 16
+Cells 84
+Holm family 1988
+Rejected at 1/20 0
+State: rational Jury grid, impulse checks and 512-step gap passed
+Routing: exact spectrum brackets, torque and boundary roots passed
+Numerical spectral checks passed at 0.99, 1 and 1.01 times each threshold
+Delay: certified floor of 10^15 times critical lag 631488627830684
+Delay: exact Schur tests passed. Numerical crossing residual below 1e-13
+Hierarchy: signed tail, equality, moments and local sums passed. Largest ratio 511/1025
+Scheduling: 180 odd rotating cases, even counterexample and all credit curves passed
+Holm: all 1988 contrasts rederived. Minimum adjusted probability 497/8192
+Checks passed 13276
+All modes agree byte for byte.
