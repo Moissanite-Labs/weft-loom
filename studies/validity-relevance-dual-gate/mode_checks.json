@@ -1,0 +1,80 @@
+{
+  "check_modes.py": {
+    "identical": true,
+    "modes": [
+      {
+        "exit": 0,
+        "flags": [
+          "-I",
+          "-B"
+        ],
+        "stderr_bytes": 0,
+        "stdout_bytes": 190,
+        "stdout_sha256": "2a5255a567c3f2cd661f119d39aee89dd80eb5a994f420dd3a144ca897131739"
+      },
+      {
+        "exit": 0,
+        "flags": [
+          "-I",
+          "-O",
+          "-B"
+        ],
+        "stderr_bytes": 0,
+        "stdout_bytes": 190,
+        "stdout_sha256": "2a5255a567c3f2cd661f119d39aee89dd80eb5a994f420dd3a144ca897131739"
+      },
+      {
+        "exit": 0,
+        "flags": [
+          "-I",
+          "-B",
+          "-W",
+          "error"
+        ],
+        "stderr_bytes": 0,
+        "stdout_bytes": 190,
+        "stdout_sha256": "2a5255a567c3f2cd661f119d39aee89dd80eb5a994f420dd3a144ca897131739"
+      }
+    ],
+    "stdout": "112 weight ledgers, 73472 outputs, 23600 closed routes\n16 paired sign tests and Holm decisions\n399 stress cells\nPacket budgets, fitted scalars, held-out calibration and syntax checks passed\n"
+  },
+  "verify_exact_oracle.py": {
+    "identical": true,
+    "modes": [
+      {
+        "exit": 0,
+        "flags": [
+          "-I",
+          "-B"
+        ],
+        "stderr_bytes": 0,
+        "stdout_bytes": 279,
+        "stdout_sha256": "2bf85c357b72e8dfdf13460c808856118f2ec4054f4afcf162230cfcbb5d925d"
+      },
+      {
+        "exit": 0,
+        "flags": [
+          "-I",
+          "-O",
+          "-B"
+        ],
+        "stderr_bytes": 0,
+        "stdout_bytes": 279,
+        "stdout_sha256": "2bf85c357b72e8dfdf13460c808856118f2ec4054f4afcf162230cfcbb5d925d"
+      },
+      {
+        "exit": 0,
+        "flags": [
+          "-I",
+          "-B",
+          "-W",
+          "error"
+        ],
+        "stderr_bytes": 0,
+        "stdout_bytes": 279,
+        "stdout_sha256": "2bf85c357b72e8dfdf13460c808856118f2ec4054f4afcf162230cfcbb5d925d"
+      }
+    ],
+    "stdout": "8192 signed graphs, 102400 endpoint queries, 7092 valid\n4094 labelled loops and 5 missing or malformed inputs\n4224 renamed and reversed packets, 512 invalid, 1152 route flips\n525 gradient coordinates, maximum absolute gap 3.01e-10\n2916 rate tables and 5000 threshold comparisons\n"
+  }
+}

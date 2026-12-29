@@ -1,0 +1,17 @@
+subset,rival,gain,wins,losses,ties,raw,adjusted,decision
+B,dense,0,0,0,16,1,1,open
+C,dense,362,16,0,0,1/32768,1/2048,win
+C,valid,-19,0,11,5,1/1024,7/1024,loss
+C,soft,6,1,0,15,1,1,open
+C,joint,-24,2,10,4,79/2048,237/1024,open
+D12,valid,204,16,0,0,1/32768,1/2048,win
+D12,bound,0,0,0,16,1,1,open
+D3,valid,204,16,0,0,1/32768,1/2048,win
+marked,bound,204,16,0,0,1/32768,1/2048,win
+D3,dense,-192,0,16,0,1/32768,1/2048,loss
+mix,dense,170,16,0,0,1/32768,1/2048,win
+mix,valid,185,16,0,0,1/32768,1/2048,win
+mix,bound,185,16,0,0,1/32768,1/2048,win
+mix,soft,0,0,0,16,1,1,open
+mix,joint,-27,5,9,2,3473/8192,1,open
+mix,oracle,-211,0,16,0,1/32768,1/2048,loss

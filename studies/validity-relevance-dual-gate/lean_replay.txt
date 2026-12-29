@@ -1,0 +1,53 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+✔ [3/5] Built Highway (1.0s)
+Build completed successfully (5 jobs).
+Fresh kernel replay passed
+'Gate.transport' does not depend on any axioms
+'Gate.unique' does not depend on any axioms
+'Gate.linkedRefl' does not depend on any axioms
+'Gate.linkedStep' does not depend on any axioms
+'Gate.rootLinked' depends on axioms: [Classical.choice]
+'Gate.sameRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.cycleCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.exhaustive' depends on axioms: [propext, Quot.sound]
+'Gate.consistentSpec' depends on axioms: [propext, Quot.sound]
+'Gate.cutConstant' depends on axioms: [propext, Quot.sound]
+'Gate.reachableSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.validSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.answerSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.rejectConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.rejectIncomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.rejectMalformed' depends on axioms: [propext]
+'Gate.boundSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.rejectDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.preserveRelevant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.fallback' depends on axioms: [propext]
+'Gate.byteIdentity' depends on axioms: [propext]
+'Gate.validityError' depends on axioms: [propext]
+'Gate.sharedGraph' depends on axioms: [propext]
+'Gate.massMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.validityLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.validitySharp' depends on axioms: [propext, Quot.sound]
+'Gate.risks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.strictBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.rationalThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.posteriorOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.bayes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.neymanPearson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.halfCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.noSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.equalPrior' depends on axioms: [propext]
+'Gate.noSignalSharp' depends on axioms: [propext]
+'Gate.constantPosterior' depends on axioms: [propext]
+'Gate.identicalObservation' does not depend on any axioms
+'Gate.mixtureWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.distinguishingNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.distinguishingSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.rateBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.commonLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.bayesCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.routingCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.conflictCeiling' does not depend on any axioms
+'Gate.conflictAttained' does not depend on any axioms
+48 declarations checked
