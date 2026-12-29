@@ -1,0 +1,50 @@
+{
+  "title":"Exact finite transport, sampling, optimisation and current estimation",
+  "status":"Locked before any paired evaluations. No data-dependent tuning, stopping, reseeding or exclusions. Local digest, no external timestamp.",
+  "source_manifest_sha256":"5fef696d2cf62d6a8ea382a361c2f5cce41e1031d91f4bad0320054d1fad5e22",
+  "seeds":[101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116],
+  "draw":"D(key,n) is the unsigned big-endian SHA256 of ASCII decimal_seed/key modulo n, zero based. Concatenate decimal indices onto keys without padding. All paired arms share draws. Indices start at 0. Exact rationals throughout.",
+  "inference":"Each entry is [name, first, second, direction for first, expectation]. Score first minus second for max, second minus first for min. Positive wins. Drop zero signs for the two-sided conditional fair independent sign null. p=min(1,2*sum binom(n,k) for k=0..min(wins,losses) / 2^n), with p=1 for no signs. Sort all 20 raw p ascending with registration order breaking ties. Holm adjusted at rank i from 1 is min(1,max over j<=i of (21-j)*p_j). Reject at adjusted <=1/20. Report all outcomes including reversals and the arithmetic mean paired score. Designed families test operators, not random draws from an ML population. Descriptive checks get no p-values.",
+  "contrasts":[
+    ["batch","exact cost","capacity top-1 cost","min","win or tie"],
+    ["cycle","exact cost","greedy then 2-swap cost on trap","min","win"],
+    ["distance","two prices","one potential, metric","max","tie"],
+    ["squared","two prices","one potential, squared","max","win"],
+    ["forced","fractional deficit","best hard deficit","min","win"],
+    ["equal","fractional cost","best pairing cost","min","tie"],
+    ["variance","driven mean normalised asymptotic variance","balanced counterpart","min","win or tie"],
+    ["mixing","driven mean mixing time","balanced counterpart","min","open"],
+    ["lag","driven mean lag-one correlation","balanced counterpart","min","tie"],
+    ["tree","attempted drive normalised asymptotic variance","balanced tree","min","tie"],
+    ["below","implicit top energy","explicit top energy at 1/L","min","loss"],
+    ["wall","implicit top energy","explicit top energy at 2/L","min","win"],
+    ["above","implicit top energy","explicit top energy at 3/L","min","win"],
+    ["orthogonal","implicit lower energy","explicit lower energy at 2/L","min","loss"],
+    ["concave","implicit energy at t=3","initial energy","min","loss"],
+    ["rotation","extragradient squared norm","simultaneous squared norm","min","win"],
+    ["potential","extragradient squared norm","gradient squared norm","min","loss"],
+    ["weight","optimal continuous product","unit clockwise continuous product","min","win"],
+    ["step","step entropy product upper bound","continuous floor 2","min","win"],
+    ["terminals","absolute cross gap with 3 ports","absolute cross gap with 2 ports under drive","max","win"]
+  ],
+  "routing":[
+    "Unit rows and unit columns. Batch 4 by 4 costs D(bij,31)/7 with i,j digits. Top-1 processes rows in order, cheapest available expert, lowest index on ties. Repeatedly take the cheapest strictly improving transposition, breaking cost ties by lexicographic resulting permutation. Compare both with lexicographically first optimal permutation. Certify all plans scored as optimal by prices or exact LP endpoints.",
+    "Trap 3 by 3. Scale k=(1+D(scale,7))/3. Cost k times [D(ri,5)+2j+base], base diagonal 1, successor 0, predecessor 3+D(pi,3) modulo 3. Require greedy identity, all three swaps strictly worse, successor optimal. Also check unshifted base with all predecessors 3.",
+    "Line gaps a=1+D(a,5), b=1+D(b,5). Move unit 0 to 2. Metric and squared costs. Compute best single certificate under f_i-f_j<=c_ij and exact two-price dual.",
+    "Forced capacities u=(1+D(u,5))/7, v=(1+D(v,5))/7 for one source u+v. Deficit is total unmet demand. Equal case has two rows and two columns of mass u each with costs D(eij,17)/3. Include interior midpoint as a check."
+  ],
+  "samplers":[
+    "Graph labels and oriented loops in edge order: ring 01234, loops 012 and 034 sharing 0, square 0123 (each closes to start), tree edges 01 12 13 34. On graph g draw h_i=7+D(ghi,4) with key g followed by h and i. H=sum h. pi=h/H. Edge e has conductance c=(3+D(gce,4))/4. Reversible off-diagonals c/h_i are Metropolis with symmetric proposal c/7. On each loop l add d=(1+D(gdl,2))/4 forward and subtract d backward in the numerator. The tree admits only d=0. Complete rows by holding. Work with jump rates equal to off-diagonals. Check stationarity, equal traffic, nonnegative holding, cycle products and triangle counts.",
+    "Observable i minus its pi mean. Compute lag one, long-run variance divided by stationary variance using the centred Poisson equation and worst-start total variation first <=1/4 (check previous, abort after 500 updates). Aggregate equally over the three cyclic graphs by seed. Compute S, per-edge oriented currents and traffic. Bracket sigma: split odds x>=1 into (x+1)/2 and 2x/(x+1); for each factor z use 2(z-1)/(z+1) and z-1. Require lower>S on driven loops. No general mixing gain assumed."
+  ],
+  "steps":[
+    "Hessian diag(L,L/2), L=2+D(L,7). Start magnitude r=1+D(r,5) on each axis separately. One-step quadratic energy at tL=1,2,3 on both axes. Also record signed iterates after one and four steps. Concave -x^2/2 from 2r, t=3; include fixed start 2. Check implicit equation versus minimisation.",
+    "Game F=(a*x-b*y,a*y+b*x), with (a,b)=(0,1),(1,0),(1,1). Integrate midpoint edge work around (0,0),(r,0),(r,s),(0,s) where s=1+D(s,5). Compute orthogonal gradient and circulation on this square graph and directed squared norms. Pure gradient steps minimise energy plus moving cost. Study four updates from (r,s), simultaneous z-tF(z), extragradient z-tF(z-tF(z)), implicit y+tF(y)=z. Primary rotation t=(1+D(rot,3))/4; potential t=(1+D(pot,3))/2. Also check all fields at 1/2,1,3/2 and exact undamped rotation by quarter turns."
+  ],
+  "precision":[
+    "Uniform triangle clockwise edges 01 12 20, rates (b_e+d,b_e) where b_e=1+e+D(noise,2), d=1+D(drive,3). Compute m,V,S and V*S/m^2 where defined for J/A, clockwise ones, first edge and blind (1,-1,0). Require blind m=0 with V,S positive. Include uniform rates (2,1) fixture.",
+    "Discrete +/-1 update with odds k^2, k=3+D(odds,4), also k=3 fixed. Variance is centred. Use log upper 2(k-1), check entropy product upper <=9/5 and compute algebraic step product.",
+    "Layer pi uniform on triangle. Uniform clockwise rate a=b+1+D(push,3), reverse b=1+D(back,3), balanced control both (a+b)/2. Compare full response with eliminating node 2 at zero net response. Record both Jacobians and check symmetry at balance. Include fixed (2,1) with cross entries -7/9 after hiding."
+  ],
+  "failure":"Abort on any invalid certificate, incomplete paired data, oracle disagreement or mode mismatch. Report any design deviations. Code corrections must preserve this registration."
+}

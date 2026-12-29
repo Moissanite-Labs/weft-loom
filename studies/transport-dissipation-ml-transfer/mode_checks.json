@@ -1,0 +1,53 @@
+{
+  "archive_match": true,
+  "byte_identical": true,
+  "file_count": 13,
+  "python": "3.14.8",
+  "sha256_by_mode": {
+    "python3 -I -B": {
+      "capacities.csv": "c283f4ca7f8c2c40cb4fb7feb7e8b9ab53a61f37db0a48f96cc3ebdaf9c8400f",
+      "counts.csv": "664444fe28e850bbc295aebe63b6d5d6d8fa11f4259fcabf0ee6e44f93599505",
+      "critics.csv": "82d4f686aee9783a7dd01f33dc658ebd92575263ad26a8b52a8ffb24094dd30e",
+      "curvature.csv": "e07b030bd24ccf973c74daef3052184f96eea267d23f8a4443dab7f6d126303a",
+      "discrete.csv": "fe3b6733ea2e4ebe8c67f4d9e8b239115eff4d192895ac7d68ccbec002738558",
+      "games.csv": "8af6a335d7a7460090d3a6ab22890111e7a20880a2598673bbb47aea7a0f02c3",
+      "oracle_replay.txt": "53c1ffcaf691f33c380ee58fbde0202a846f93f0662fdd4134fc10e48829d5fe",
+      "pairs.csv": "f550b35472bf3708e99de8c81e80c65f35aa6b44e2ea5a45fd48abb205e11e24",
+      "response.csv": "7f173edca4f37c73ebb80cb0505afb0e044815bde8ff00a5cbe20bcec817d096",
+      "routing.csv": "96f77d94b9f6c7a6753d7e0f5560e1233036919b5f76858d5512dd7b25ed6209",
+      "samplers.csv": "67f9c7bce48e4605462f3578e00fbf4ce8844bbf4920ab79f498f81ad2325a52",
+      "summary.csv": "971977ca4c0229cccfea6094414124d15a118f0ad90a5f67fae0252cae1e1a85",
+      "work.csv": "2e3d4d2d67d8bbd52ac00090296ccb94e5e4caed35c7cd5b00b000fbd33d9a8c"
+    },
+    "python3 -I -B -W error": {
+      "capacities.csv": "c283f4ca7f8c2c40cb4fb7feb7e8b9ab53a61f37db0a48f96cc3ebdaf9c8400f",
+      "counts.csv": "664444fe28e850bbc295aebe63b6d5d6d8fa11f4259fcabf0ee6e44f93599505",
+      "critics.csv": "82d4f686aee9783a7dd01f33dc658ebd92575263ad26a8b52a8ffb24094dd30e",
+      "curvature.csv": "e07b030bd24ccf973c74daef3052184f96eea267d23f8a4443dab7f6d126303a",
+      "discrete.csv": "fe3b6733ea2e4ebe8c67f4d9e8b239115eff4d192895ac7d68ccbec002738558",
+      "games.csv": "8af6a335d7a7460090d3a6ab22890111e7a20880a2598673bbb47aea7a0f02c3",
+      "oracle_replay.txt": "53c1ffcaf691f33c380ee58fbde0202a846f93f0662fdd4134fc10e48829d5fe",
+      "pairs.csv": "f550b35472bf3708e99de8c81e80c65f35aa6b44e2ea5a45fd48abb205e11e24",
+      "response.csv": "7f173edca4f37c73ebb80cb0505afb0e044815bde8ff00a5cbe20bcec817d096",
+      "routing.csv": "96f77d94b9f6c7a6753d7e0f5560e1233036919b5f76858d5512dd7b25ed6209",
+      "samplers.csv": "67f9c7bce48e4605462f3578e00fbf4ce8844bbf4920ab79f498f81ad2325a52",
+      "summary.csv": "971977ca4c0229cccfea6094414124d15a118f0ad90a5f67fae0252cae1e1a85",
+      "work.csv": "2e3d4d2d67d8bbd52ac00090296ccb94e5e4caed35c7cd5b00b000fbd33d9a8c"
+    },
+    "python3 -I -O -B": {
+      "capacities.csv": "c283f4ca7f8c2c40cb4fb7feb7e8b9ab53a61f37db0a48f96cc3ebdaf9c8400f",
+      "counts.csv": "664444fe28e850bbc295aebe63b6d5d6d8fa11f4259fcabf0ee6e44f93599505",
+      "critics.csv": "82d4f686aee9783a7dd01f33dc658ebd92575263ad26a8b52a8ffb24094dd30e",
+      "curvature.csv": "e07b030bd24ccf973c74daef3052184f96eea267d23f8a4443dab7f6d126303a",
+      "discrete.csv": "fe3b6733ea2e4ebe8c67f4d9e8b239115eff4d192895ac7d68ccbec002738558",
+      "games.csv": "8af6a335d7a7460090d3a6ab22890111e7a20880a2598673bbb47aea7a0f02c3",
+      "oracle_replay.txt": "53c1ffcaf691f33c380ee58fbde0202a846f93f0662fdd4134fc10e48829d5fe",
+      "pairs.csv": "f550b35472bf3708e99de8c81e80c65f35aa6b44e2ea5a45fd48abb205e11e24",
+      "response.csv": "7f173edca4f37c73ebb80cb0505afb0e044815bde8ff00a5cbe20bcec817d096",
+      "routing.csv": "96f77d94b9f6c7a6753d7e0f5560e1233036919b5f76858d5512dd7b25ed6209",
+      "samplers.csv": "67f9c7bce48e4605462f3578e00fbf4ce8844bbf4920ab79f498f81ad2325a52",
+      "summary.csv": "971977ca4c0229cccfea6094414124d15a118f0ad90a5f67fae0252cae1e1a85",
+      "work.csv": "2e3d4d2d67d8bbd52ac00090296ccb94e5e4caed35c7cd5b00b000fbd33d9a8c"
+    }
+  }
+}
