@@ -1,0 +1,182 @@
+PREREGISTRATION.json: OK
+guard.sh: OK
+common.py: OK
+spin.py: OK
+2026-12-30T04:53:37Z
+name, memory.used [MiB], driver_version
+NVIDIA GeForce RTX 3080 Laptop GPU, 2 MiB, 615.78.08
+{'device': 'NVIDIA GeForce RTX 3080 Laptop GPU', 'torch': '2.15.0+cu132', 'cuda': '13.2', 'numpy': '2.5.5', 'python': '3.12.16', 'tf32': False, 'allocator': 'expandable_segments:True', 'pool': 'heavy', 'prereg': 'f99d280829ac5254096d92aefbff07c7ed5d0cbb8a40d5c40a7f9de39a968e10', 'sources': '8c2949a04ee5931a231183c01428109df87d0a7e57011925782a3f80af2e7ca1', 'start_ns': 1798606421016481773, 'pid': 466834}
+evaluated 3 0
+evaluated 3 1
+evaluated 3 2
+evaluated 3 3
+evaluated 3 4
+evaluated 3 5
+evaluated 3 6
+evaluated 3 7
+timed 3 float64 align-mob20 32 1196186 60.62
+timed 3 float64 Rplus-cayley 32 843717 65.47
+timed 3 float64 Rplus-baoab 128 63278 72.64
+timed 3 float64 R0-mob20 16 1463088 72.81
+timed 3 float64 R0-cayley 128 228492 72.91
+timed 3 float64 align-cayley 32 916869 74.91
+timed 3 float64 R0-baoab 32 258307 76.08
+timed 3 float64 align-mob40 16 2330393 75.42
+timed 3 float64 Rplus-mob40 32 702559 75.0
+timed 3 float64 Rplus-baoab 32 252413 74.26
+timed 3 float64 align-mob40 128 306800 73.16
+timed 3 float64 Rplus-mob40 16 1399581 73.21
+timed 3 float64 R0-baoab 128 64757 73.8
+timed 3 float64 Rplus-cayley 16 1772486 73.82
+timed 3 float64 Rplus-mob20 16 1401876 74.63
+timed 3 float64 align-safe40 32 738047 75.44
+timed 3 float64 align-baoab 128 65884 75.86
+timed 3 float64 R0-cayley 16 1812247 75.73
+timed 3 float64 R0-cayley 32 908272 76.33
+timed 3 float64 align-mob40 32 1201009 77.81
+timed 3 float64 align-safe40 16 1439017 77.86
+timed 3 float64 align-baoab 16 521267 77.26
+timed 3 float64 Rplus-mob20 32 685566 76.17
+timed 3 float64 align-cayley 128 235483 74.13
+timed 3 float64 R0-mob20 32 730302 74.13
+timed 3 float64 Rplus-mob40 128 175782 75.12
+timed 3 float64 R0-baoab 16 513621 74.61
+timed 3 float64 Rplus-mob20 128 176571 73.87
+timed 3 float64 R0-mob40 16 1468266 73.99
+timed 3 float64 align-mob20 128 308264 74.77
+timed 3 float64 align-safe40 128 162638 76.2
+timed 3 float64 align-baoab 32 263383 75.44
+timed 3 float64 Rplus-baoab 16 505529 74.49
+timed 3 float64 Rplus-cayley 128 223052 74.0
+timed 3 float64 align-mob20 16 2331521 75.22
+timed 3 float64 R0-mob40 32 732571 76.77
+timed 3 float64 align-cayley 16 1847890 76.91
+timed 3 float64 R0-mob40 128 185007 77.2
+timed 3 float64 R0-mob20 128 184346 76.91
+timed 3 float32 align-baoab 128 100012 73.81
+timed 3 float32 R0-cayley 128 305299 67.65
+timed 3 float32 R0-baoab 128 108238 63.0
+timed 3 float32 align-baoab 16 899209 63.03
+timed 3 float32 align-safe40 128 285268 63.49
+timed 3 float32 Rplus-mob40 32 852470 62.8
+timed 3 float32 R0-cayley 16 2442026 61.06
+timed 3 float32 R0-baoab 32 441229 61.22
+timed 3 float32 R0-mob40 32 880758 63.36
+timed 3 float32 align-mob40 32 1538541 62.44
+timed 3 float32 align-safe40 32 1077849 60.86
+timed 3 float32 Rplus-mob20 16 1687570 61.24
+timed 3 float32 Rplus-baoab 32 425612 60.52
+timed 3 float32 R0-cayley 32 1221820 60.75
+timed 3 float32 Rplus-cayley 16 2308452 62.66
+timed 3 float32 Rplus-cayley 128 290871 62.66
+timed 3 float32 R0-mob20 16 1756064 61.87
+timed 3 float32 R0-mob20 128 220048 60.82
+timed 3 float32 align-safe40 16 2185454 59.87
+timed 3 float32 R0-baoab 16 886862 61.1
+timed 3 float32 R0-mob20 32 886205 63.42
+timed 3 float32 align-mob40 128 396679 62.46
+timed 3 float32 Rplus-baoab 128 108271 61.1
+timed 3 float32 align-mob20 16 3095048 61.7
+timed 3 float32 align-mob20 128 406750 62.15
+timed 3 float32 align-baoab 32 482597 62.25
+timed 3 float32 Rplus-mob20 128 212630 62.7
+timed 3 float32 Rplus-mob20 32 887326 61.54
+timed 3 float32 R0-mob40 128 231200 59.98
+timed 3 float32 align-cayley 32 1343786 60.0
+timed 3 float32 align-mob40 16 3082451 60.98
+timed 3 float32 align-cayley 128 340615 61.69
+timed 3 float32 Rplus-baoab 16 874541 62.02
+timed 3 float32 align-mob20 32 1581650 62.36
+timed 3 float32 R0-mob40 16 1832278 62.31
+timed 3 float32 align-cayley 16 2567576 61.73
+timed 3 float32 Rplus-cayley 32 1179071 61.4
+timed 3 float32 Rplus-mob40 128 222361 61.36
+timed 3 float32 Rplus-mob40 16 1747735 60.72
+evaluated 4 0
+evaluated 4 1
+evaluated 4 2
+evaluated 4 3
+evaluated 4 4
+evaluated 4 5
+evaluated 4 6
+evaluated 4 7
+timed 4 float64 R0-mob40 16 1095333 70.57
+timed 4 float64 Rplus-cayley 128 169124 73.41
+timed 4 float64 R0-mob20 32 545964 77.74
+timed 4 float64 Rplus-mob20 128 132689 79.37
+timed 4 float64 R0-mob20 16 1048042 78.77
+timed 4 float64 R0-baoab 128 51268 77.96
+timed 4 float64 align-cayley 16 1370042 78.11
+timed 4 float64 align-mob20 16 1782622 79.42
+timed 4 float64 align-mob40 16 1793211 79.83
+timed 4 float64 R0-baoab 32 204105 79.73
+timed 4 float64 Rplus-mob40 128 132213 79.45
+timed 4 float64 align-cayley 128 177293 78.32
+timed 4 float64 Rplus-mob40 16 1054306 78.86
+timed 4 float64 R0-mob40 32 547499 79.08
+timed 4 float64 align-mob20 32 919151 79.14
+timed 4 float64 align-cayley 32 691602 79.71
+timed 4 float64 R0-cayley 16 1346516 79.79
+timed 4 float64 align-baoab 16 406892 79.52
+timed 4 float64 Rplus-baoab 16 396270 79.06
+timed 4 float64 Rplus-cayley 32 676866 78.29
+timed 4 float64 R0-mob20 128 136771 79.02
+timed 4 float64 align-baoab 128 51552 79.37
+timed 4 float64 R0-cayley 128 173196 78.93
+timed 4 float64 align-mob40 32 917437 79.48
+timed 4 float64 Rplus-mob20 32 529944 79.69
+timed 4 float64 R0-cayley 32 686373 79.2
+timed 4 float64 align-mob20 128 234962 79.45
+timed 4 float64 Rplus-mob20 16 1054221 79.8
+timed 4 float64 Rplus-mob40 32 529329 79.85
+timed 4 float64 R0-baoab 16 408812 78.56
+timed 4 float64 align-baoab 32 205722 78.88
+timed 4 float64 align-safe40 128 124967 79.38
+timed 4 float64 align-mob40 128 234893 79.18
+timed 4 float64 Rplus-baoab 32 198760 79.53
+timed 4 float64 Rplus-cayley 16 1344546 79.0
+timed 4 float64 align-safe40 16 1090899 79.24
+timed 4 float64 Rplus-baoab 128 49756 79.04
+timed 4 float64 align-safe40 32 563792 78.06
+timed 4 float64 R0-mob40 128 136525 78.8
+timed 4 float32 Rplus-mob20 128 190551 78.01
+timed 4 float32 Rplus-baoab 32 368511 72.33
+timed 4 float32 Rplus-mob20 32 740922 67.66
+timed 4 float32 align-cayley 16 2337187 67.31
+timed 4 float32 Rplus-mob40 32 782795 67.6
+timed 4 float32 Rplus-cayley 16 2138033 68.67
+timed 4 float32 align-mob20 32 1341882 68.52
+timed 4 float32 R0-cayley 32 951149 68.83
+timed 4 float32 Rplus-mob40 128 164102 67.22
+timed 4 float32 R0-mob40 16 1396099 64.49
+timed 4 float32 Rplus-mob40 16 1377461 62.82
+timed 4 float32 align-cayley 128 259045 63.18
+timed 4 float32 R0-baoab 32 243661 64.53
+timed 4 float32 R0-mob20 128 123631 61.94
+timed 4 float32 align-mob20 16 1674173 57.64
+timed 4 float32 R0-mob20 32 496126 55.47
+timed 4 float32 R0-baoab 16 466801 55.43
+timed 4 float32 align-mob40 128 216290 56.15
+timed 4 float32 Rplus-cayley 32 648020 56.15
+timed 4 float32 align-safe40 16 1233087 56.35
+timed 4 float32 Rplus-baoab 128 59472 57.67
+timed 4 float32 R0-cayley 16 1411214 58.28
+timed 4 float32 align-baoab 128 66639 58.39
+timed 4 float32 Rplus-mob20 16 991144 59.27
+timed 4 float32 Rplus-cayley 128 169436 57.35
+timed 4 float32 align-mob40 16 1701134 56.15
+timed 4 float32 align-baoab 16 517513 56.16
+timed 4 float32 align-cayley 32 726305 57.33
+timed 4 float32 align-safe40 32 600381 58.18
+timed 4 float32 R0-baoab 128 62312 57.92
+timed 4 float32 R0-cayley 128 176233 58.49
+timed 4 float32 R0-mob40 32 511844 58.37
+timed 4 float32 align-mob40 32 890303 57.01
+timed 4 float32 R0-mob40 128 123969 55.67
+timed 4 float32 align-safe40 128 163476 55.37
+timed 4 float32 R0-mob20 16 1001213 56.05
+timed 4 float32 align-mob20 128 227791 56.53
+timed 4 float32 Rplus-baoab 16 451199 55.89
+timed 4 float32 align-baoab 32 256809 56.11
+{'device': 'NVIDIA GeForce RTX 3080 Laptop GPU', 'torch': '2.15.0+cu132', 'cuda': '13.2', 'numpy': '2.5.5', 'python': '3.12.16', 'tf32': False, 'allocator': 'expandable_segments:True', 'pool': 'heavy', 'prereg': 'f99d280829ac5254096d92aefbff07c7ed5d0cbb8a40d5c40a7f9de39a968e10', 'sources': '8c2949a04ee5931a231183c01428109df87d0a7e57011925782a3f80af2e7ca1', 'start_ns': 1798606421016481773, 'pid': 466834, 'live': 0, 'reserved': 0, 'peak_sampled_bytes': 550699008, 'end_ns': 1798606521580702100}
+{"post_mib":2,"compute_apps":[],"rc":0}

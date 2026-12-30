@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="524" viewBox="0 0 1080 524" role="img" aria-labelledby="title desc">
+<title id="title">Smooth alignment in FP32. Worst norm defects at step 128 and over the full trajectory</title>
+<desc id="desc">Literal Möbius boosts have defects above 100 million before returning below tolerance. Cayley, BAOAB and the radius-preserving extension stay below tolerance.</desc>
+<rect width="1080" height="524" fill="#fbfcfd"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="14" fill="#182b40">
+<text x="23" y="32" font-size="23" font-weight="bold">An endpoint check misses the largest norm errors</text>
+<text x="23" y="57" font-size="15" >Smooth alignment in FP32   /   maximum absolute squared-norm error   /   log scale</text>
+<text x="26" y="90" font-size="14" fill="#097878">●  At K = 128</text>
+<text x="160" y="90" font-size="14" fill="#ac4229">◇  Peak through K = 128</text>
+<text x="460" y="90" font-size="14" >Dashed line marks the 10⁻⁵ limit</text>
+<text x="968" y="90" font-size="14" font-weight="bold">Peak</text>
+<path d="M195.0 106V483" stroke="#dae1ea"/>
+<text x="195.0" y="505" font-size="13" text-anchor="middle">1e-7</text>
+<path d="M277.0 106V483" stroke="#25374e" stroke-dasharray="4,4"/>
+<text x="277.0" y="505" font-size="13" text-anchor="middle">1e-5</text>
+<path d="M359.0 106V483" stroke="#dae1ea"/>
+<text x="359.0" y="505" font-size="13" text-anchor="middle">1e-3</text>
+<path d="M441.0 106V483" stroke="#dae1ea"/>
+<text x="441.0" y="505" font-size="13" text-anchor="middle">1e-1</text>
+<path d="M523.0 106V483" stroke="#dae1ea"/>
+<text x="523.0" y="505" font-size="13" text-anchor="middle">1e1</text>
+<path d="M605.0 106V483" stroke="#dae1ea"/>
+<text x="605.0" y="505" font-size="13" text-anchor="middle">1e3</text>
+<path d="M687.0 106V483" stroke="#dae1ea"/>
+<text x="687.0" y="505" font-size="13" text-anchor="middle">1e5</text>
+<path d="M769.0 106V483" stroke="#dae1ea"/>
+<text x="769.0" y="505" font-size="13" text-anchor="middle">1e7</text>
+<path d="M851.0 106V483" stroke="#dae1ea"/>
+<text x="851.0" y="505" font-size="13" text-anchor="middle">1e9</text>
+<text x="23" y="134" font-size="14" >S²   Cayley</text>
+<path d="M253.15828664004644 129H253.15828664004644" stroke="#8d99a9" stroke-width="2"/>
+<path d="M253.15828664004644 121l8 8 -8 8 -8 -8z" stroke="#ac4229" stroke-width="2" fill="none"/>
+<circle cx="253.15828664004644" cy="129" r="4" fill="#097878"/>
+<text x="951" y="134" font-size="14" font-family="monospace">2.62e-06</text>
+<text x="23" y="169" font-size="14" >S²   BAOAB</text>
+<path d="M265.29091665014397 164H265.29091665014397" stroke="#8d99a9" stroke-width="2"/>
+<path d="M265.29091665014397 156l8 8 -8 8 -8 -8z" stroke="#ac4229" stroke-width="2" fill="none"/>
+<circle cx="265.29091665014397" cy="164" r="4" fill="#097878"/>
+<text x="951" y="169" font-size="14" font-family="monospace">5.18e-06</text>
+<text x="23" y="204" font-size="14" >S²   Möbius .20</text>
+<path d="M221.837217140453 199H850.9289852689785" stroke="#8d99a9" stroke-width="2"/>
+<path d="M850.9289852689785 191l8 8 -8 8 -8 -8z" stroke="#ac4229" stroke-width="2" fill="none"/>
+<circle cx="221.837217140453" cy="199" r="4" fill="#097878"/>
+<text x="951" y="204" font-size="14" font-family="monospace">9.96e+08</text>
+<text x="23" y="239" font-size="14" >S²   Möbius .40</text>
+<path d="M219.3035606121453 234H864.6001515838068" stroke="#8d99a9" stroke-width="2"/>
+<path d="M864.6001515838068 226l8 8 -8 8 -8 -8z" stroke="#ac4229" stroke-width="2" fill="none"/>
+<circle cx="219.3035606121453" cy="234" r="4" fill="#097878"/>
+<text x="951" y="239" font-size="14" font-family="monospace">2.15e+09</text>
+<text x="23" y="274" font-size="14" >S²   Radius .40</text>
+<path d="M257.4627975606368 269H257.4627975606368" stroke="#8d99a9" stroke-width="2"/>
+<path d="M257.4627975606368 261l8 8 -8 8 -8 -8z" stroke="#ac4229" stroke-width="2" fill="none"/>
+<circle cx="257.4627975606368" cy="269" r="4" fill="#097878"/>
+<text x="951" y="274" font-size="14" font-family="monospace">3.34e-06</text>
+<text x="23" y="326" font-size="14" >S³   Cayley</text>
+<path d="M254.72389020656314 321H254.72389020656314" stroke="#8d99a9" stroke-width="2"/>
+<path d="M254.72389020656314 313l8 8 -8 8 -8 -8z" stroke="#ac4229" stroke-width="2" fill="none"/>
+<circle cx="254.72389020656314" cy="321" r="4" fill="#097878"/>
+<text x="951" y="326" font-size="14" font-family="monospace">2.86e-06</text>
+<text x="23" y="361" font-size="14" >S³   BAOAB</text>
+<path d="M263.8420729093496 356H263.8420729093496" stroke="#8d99a9" stroke-width="2"/>
+<path d="M263.8420729093496 348l8 8 -8 8 -8 -8z" stroke="#ac4229" stroke-width="2" fill="none"/>
+<circle cx="263.8420729093496" cy="356" r="4" fill="#097878"/>
+<text x="951" y="361" font-size="14" font-family="monospace">4.78e-06</text>
+<text x="23" y="396" font-size="14" >S³   Möbius .20</text>
+<path d="M223.4096765841302 391H841.4101102267241" stroke="#8d99a9" stroke-width="2"/>
+<path d="M841.4101102267241 383l8 8 -8 8 -8 -8z" stroke="#ac4229" stroke-width="2" fill="none"/>
+<circle cx="223.4096765841302" cy="391" r="4" fill="#097878"/>
+<text x="951" y="396" font-size="14" font-family="monospace">5.84e+08</text>
+<text x="23" y="431" font-size="14" >S³   Möbius .40</text>
+<path d="M219.67725777104857 426H843.5781029447718" stroke="#8d99a9" stroke-width="2"/>
+<path d="M843.5781029447718 418l8 8 -8 8 -8 -8z" stroke="#ac4229" stroke-width="2" fill="none"/>
+<circle cx="219.67725777104857" cy="426" r="4" fill="#097878"/>
+<text x="951" y="431" font-size="14" font-family="monospace">6.59e+08</text>
+<text x="23" y="466" font-size="14" >S³   Radius .40</text>
+<path d="M256.30468463298985 461H256.88734799495114" stroke="#8d99a9" stroke-width="2"/>
+<path d="M256.88734799495114 453l8 8 -8 8 -8 -8z" stroke="#ac4229" stroke-width="2" fill="none"/>
+<circle cx="256.30468463298985" cy="461" r="4" fill="#097878"/>
+<text x="951" y="466" font-size="14" font-family="monospace">3.23e-06</text>
+<path d="M20 295H1058" stroke="#c6d3e0"/>
+</g></svg>
