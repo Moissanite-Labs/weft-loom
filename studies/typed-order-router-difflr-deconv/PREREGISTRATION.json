@@ -1,0 +1,53 @@
+{
+  "study": "ASTRA-4 H4-clean, prospective local seal, synthetic sequences only",
+  "protocol": {
+    "device": "cuda:0 RTX 3080 Laptop GPU, guarded, sequential arms, no Lean, offline, no checkpoints",
+    "seeds": [101, 202, 303],
+    "arm_order": ["ABCD","BCDA","CDAB"],
+    "arms": {"A":"from_scratch_large","B":"expand_shared_lr","C":"expand_diff_lr_bessel","D":"braid_diff_lr_plus_coproc"},
+    "budget_s_each": 45,
+    "birth_s": 18,
+    "clock": "perf_counter wall, CUDA synchronize every update. Both phase boundaries reserve final 0.050 s for drain/idle in all arms. Start birth at 18 s, charge probes, expansion and optimizer work. Wait to common deadline, report actual duration and any overshoot. Exclude dataset construction, model creation, common disposable warmup, final evaluation. Flag overshoots >0.1 s as invalid timing. No outcome-selected repeats.",
+    "runtime": "FP32, TF32 matmul allowed, fused AdamW, 1 torch CPU thread. Identical seeded data and per-step draws, no claim of bitwise reproducible timed runs. Complete arms retained on interruption, resume missing arms only.",
+    "power": "NVML device 0 by ctypes, sample power and temperature approximately every 100 ms plus endpoints, time-integrate trapezoids over each training clock. tok/J uses training input tokens only including all tasks, no probe tokens. Laptop board proxy, excludes CPU and system costs, thermal drift possible."
+  },
+  "streams": {
+    "train_lengths": [12,14,16,18,20,22],
+    "test_lengths": [24,64,128,256],
+    "train_per_class_per_length": 1024,
+    "test_per_class_per_length": 512,
+    "rng": "numpy default_rng, seed + 1000*L for data; seed+1000000+L for nulls, seed+2000000 for step draws; torch manual_seed(seed) model, seed+3000000 for sequence noise",
+    "routing_order": ["neural_copy_lm","DAG","S4xZ2","S5"],
+    "tokens": "Common integer (u,v,c,w). Ports 0..257. Operator c in 0..239. Toll 0..4. No ID, mode bit, label, source dataset index or length feature to router. DAG/copy and group pairs each share exactly the same bag at every length. Evaluate shuffled mixed rows with per-example routing on observed prefix through terminal query. No routing claim on indistinguishable ASTRA-3 byte streams.",
+    "DAG": "Two randomly relabeled disjoint directed paths, sources 0,2 to a balanced random assignment of sinks 1,3. L/2-1 edges per path. In each path append one forward shortcut spanning at least two edges. Concatenate paths in random order. Among all edges four uniformly selected have iid tolls 1..4, others zero. Target 17*reach(0,1)+weighted shortest distance from 0 to reachable sink. Check full lexicographic topological order separately against independent reference.",
+    "copy_lm": "Uniform random reordering of DAG conditioned on <=1/4 consecutive directed joins. Generate Markov low symbols in this order then match payloads back onto DAG. Two initial iid uniform mod16, then .50 previous+1, .30 penultimate+3, .20 uniform mod16. c = symbol + 16*uniform(15). Copy final symbol, LM next symbol at every nonterminal position.",
+    "groups": "Uniform distinct hub and L/2 leaves with both orientations, same four-toll rule, iid uniform c. S4xZ2 immediate out/back excursions. S5 all outward then all inward shuffled. Lexicographic unranking c mod 48 (perm rank times 2 plus bit) or c mod 120. Apply left to right, full product class. Independent reference compositions vs table lookup.",
+    "features": "Online counts, flow imbalance flag (any nonzero net vertex flow), directed join fraction, min(1,2*adjacent reversal rate), maximum incident share. Additional weight 0.1 each on reverse-edge cycle rate, source recurrence, entropy of orientation/toll-type bigrams normalized by log(16), total variation vs transposed transitions, S5 noncommuting adjacent fraction. Squared Euclidean nearest class centroid on first 128 train rows/class/length. Pooled comparator nearest centroid on nonzero mean signed incidence flag only. Check bag identity and exact pooled 1/2. Both fitted once per seed. O(L) router for fixed alphabet.",
+    "nulls": "Recompute graph solution after independent fair switch of the two terminal destinations including incoming shortcut edges per row, score balanced reach agreement with original. Separately scramble each group's right operand columns with independent random permutation fixed per seed/length/group, preserve tokens, compare full product against original. Check share of changes and chance bands.",
+    "exp1": "Matched paired comparison on each trained A, same params, same full forward and shadow routes/solves, compare standalone neural, pooled hybrid and learned hybrid predictions. Score shared 120-class answer, macro algorithmic accuracy over DAG and both groups. Additional LM noise test on all arms at L24."
+  },
+  "network": {
+    "channels": [64,128],
+    "model": "One or two independent 64-wide causal Transformer branches summed at logits. Per-field and low-symbol embeddings (torch Embedding defaults) summed / sqrt(5), fixed sinusoid base 10000. Shared-weight two-iteration map h <- x + 0.5*(attention(LN(h)) + FFN(LN(h+attention(LN(h))))), h0=x, 2 heads of 32, GELU FFN 128, pre-norm and final LN default eps, standard Linear initialization, no dropout, bias-free readout 16 LM +120 answer. Scratch both active. Birth append independently initialized active branch, zero only its readout, no cross-branch normalization.",
+    "loss": "mean cross entropy of last answer on all rows + mean next-token CE on copy rows. Batches 256 with 64 iid indices with replacement per class, one uniform train length per step. Identical supervised backbone in all arms. D changes inference only. Every 32nd update include live inference on first 16 rows per class of current batch, all neural for A/B/C, D online router then CPU exact solvers and neural fallback only. Probe work charged to clock.",
+    "optimizer": "AdamW lr_peak 0.002 betas (0.9,0.999) eps 1e-8 decay 0.01 all, no clipping. Preserve old state, newborn starts fresh. Common 8 disposable warmup updates on large scratch before series per seed. No LR warmup. g(t,T)=(1+cos(pi*t/T))/2.",
+    "schedule": "A,B all and C,D prebirth peak*g(t,45); after birth C,D fresh peak*g(t-18,27), old 0.35*peak*g(t-18,27)/(1+0.35*K), K=I1e(E)/I0e(E), E=100*sum squared last prebirth gradients of old branch. Log exposures as sums of actual step rates, birth mixed-loss change on last prebirth batch, initial newborn readout gradient.",
+    "diagnostics": "Validation NLL nats/token all L24 copy rows, per-branch removal decomposition, algorithmic macro at each length, paired wins and seed sample SD. Stability on first 64 copy validation rows L24: per-branch relative fixed point residual at iteration 2, perturbation gain after two iterations from deterministic alternating +/-0.001 kick to initial state. Average branches.",
+    "noise_test": "Additional paired L24 copy LM NLL on frozen models for raw vs EB-filtered noisy summed embeddings before position at power SNR 0.1,1,10,100,1000 relative to nominal unit variance. Independent same-shape noisy calibration embeddings and blank noise, no SNR or targets to EB, scalar per branch. No future query samples used to fit gain."
+  },
+  "deconvolution": {
+    "seeds": [7001,7002,7003,7004,7005],
+    "widths": [128,256],
+    "snr_power": [0.1,1,10,100,1000],
+    "H": ["identity","diagonal alternating 1/2,2"],
+    "simulation": "CPU numpy float64 default_rng per seed, iid unit normal x, independent normal eta variance 1/r. 2048 independent rows each for calibration and test per cell, independent same-size noise-only blank. Noise variance estimated from blank mean square, signal from mean((calibration^2-noise_estimate)/h^2) floored at 1e-12. EB ratio noise/signal. Diagonal filter h/(h^2+lambda). No oracle info for EB.",
+    "rules": {"unregularized":0,"fixed":"1/25","affine":"27/25","oracle":"1/r","blind":"empirical Bayes"},
+    "theory": "Bayes under Gaussian prior and noise, linear MMSE under matching covariances. df formula for whitened H only. Check actual asymptotic order in power vs amplitude SNR, distinguish loose O bound and sharp rate. No universal finite-sample EB or blind identifiability claim."
+  },
+  "gates": {
+    "exp1": "At each length seed-mean 4-way macro router >=0.95 and pooled 0.50. Both 128,256 seed-mean algorithmic macro hybrid >=0.95 and neural <0.25. Nulls each length pooled across seeds within 4 binomial standard errors of chance plus one count (reach 1/2, groups 1/48,1/120); exact unperturbed solver and topology 100%.",
+    "exp2": "Seed means: C NLL strictly < B and <= A; D NLL <= A (strict zero parity margin), D algorithmic accuracy strictly > A at both 128 and 256, D training tok/J strictly > A. Every birth abs(delta_loss)<1e-5. Report B vs A separately. No PASS on missing telemetry or invalid timing.",
+    "exp3": "Ratio of seed-mean MSE at each width and H, EB/oracle <=1.15 at every r, affine/EB >=10 at 1000 and >=1 at 0.1.",
+    "scale": "PASS all conditions. PARTIAL when at least one substantive efficacy comparison holds but conjunction fails. FALSIFIED if none hold. Distinguish blocked or invalid measurements. Separate posthoc_*.json diagnostics only."
+  }
+}
