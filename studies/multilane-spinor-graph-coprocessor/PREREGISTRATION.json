@@ -1,0 +1,71 @@
+{
+  "schema": "astra3.multilane.spinor.graph.preregistration.v1",
+  "title": "ASTRA-3 (INVERT-OP v1 [PROXY-DECOUPLE]) — Typed Multi-Lane SpinorFlow + Drift-Free Bare-Zeeman/KV + Deterministic Graph Coprocessor",
+  "created_utc": "2026-12-30T00:00:00Z",
+  "host": "K-06 RTX 3080 Laptop 8 GiB (8192 MiB), torch 2.15.0+cu132, python 3.12.16",
+  "strict_rules": [
+    "python3 = $HOME/.venvs/aletheia-gpu/bin/python3 -I -B",
+    "every GPU invocation wrapped in host_resource_guard.py --exec --min-mem-gib 12 --require-gpu-idle --timeout-seconds 900",
+    "peak VRAM < 5.5 GiB, torch.cuda.set_per_process_memory_fraction(0.70)",
+    "real NVML telemetry: nvml_avg_power_w, energy_j_per_tok, energy_tok_per_j, energy_wh_run",
+    "clean GPU exit: torch.cuda.empty_cache(), nvidia-smi < 50 MiB"
+  ],
+  "hypotheses": {
+    "H1_graph_coprocessor": "A deterministic graph-rewriting / message-passing / algebraic-state coprocessor lane solves structured tasks (copy, layered reach, S5 composition, rational DAG, S4xZ2 group composition, multi-hop reach) exactly (>=95% at 4x length extrapolation) where a matched-parameter probabilistic core achieves <60%, with a learned/calibrated routing gate preserving zero-shock isometric attachment (|dL_0| < 1e-5 at init).",
+    "H2_bare_zeeman_memory": "A drift-free bare-Zeeman external memory lane (W_mem, u_i = s^(0)_i - mu_0) beats a drifting equilibrium memory (v_i = s^(K)_i - s^slow_i) on long-context needle recall by >=15pp and sustains >=95% at 8K context, while the width-scaled salience decay wd_q(D) = wd_0 * (D/480) cures width overfitting (>=90% unseen paraphrase recall at D=1024, vs collapse under fixed wd_q).",
+    "H3_signal_deconvolution": "Explicit medium-noise inversion / whitening between lanes (Wiener-Schur causal deconvolution) improves OOD/contradiction AUROC and 4x..8x length generalization without bloating core parameters, and its gain vanishes (or inverts) at the honest SNR wall.",
+    "H4_spinorflow_transport_is_optional": "The inertial spin-wave / signed-loxodromic transport is NOT universally dominant over RoPE (per the C17 verified finding); it must be reported honestly as a task-conditional effect, not a free lunch."
+  },
+  "architecture": {
+    "lane_core": "SpinorFlow compact dynamical core: 1 causal attention block (D_core=64) with signed-loxodromic positional encoding (radial rate beta in {0.0=RoPE, 0.12=SpinorFlow}) + residual tanh FFN + optional damped inertial-spin-wave readout w (wave in {off,on}).",
+    "lane_memory": "Drift-free bare-Zeeman/KV external memory W_mem: salience gate q_sal (InfoNCE + alignment), clause salience, bare embedding u_i=s^(0)_i-mu_0 (drift-free) vs drifting v_i=s^(K)_i-s^slow_i control; differential-LR birth schedule for newborn channels; width-scaled decay wd_q(D)=wd_0*(D/480).",
+    "lane_graph": "Deterministic graph coprocessor: exact BFS reachability, permutation/group-table composition (S5, S4xZ2), rational DAG update, exact copy; learned routing gate g(hidden, type-features) with hard dispatch at eval; zero-shock isometric attachment (outgoing-isolation + rational (a,b)->(ra,rb) rescale).",
+    "interlane": "Wiener-Schur causal deconvolution / whitening between core hidden state and memory+coprocessor states (PI #56)."
+  },
+  "benchmarks": {
+    "copy": "N=10 binary 2x2 factors, read last sign; C=2; extrapolate N -> {20,40,80}.",
+    "reach": "N=10 layered 3-node boolean graphs, reachability of node 0; C=2; extrapolate.",
+    "S5": "N=10 permutation factors (5 symbols), full product; C=120; extrapolate.",
+    "DAG": "N=10 signed rational DAG steps starting (1/3,2/3); label 3y+233; C=467; extrapolate.",
+    "S4xZ2": "K=6 train factors (non-Abelian S4 x Z2, 48 elements); evaluate K in {6,16,32,64}; C=48.",
+    "multihop": "Multi-hop reachability on layered graphs with diameter d in {4,8,16}; C=2.",
+    "needle": "W_mem long-context needle-in-haystack recall at context {2K, 8K, 32K}; unseen-paraphrase recall; C=vocab."
+  },
+  "arms": {
+    "A_vanilla": "Vanilla Transformer (RoPE causal attention + FFN), matched core params. Control.",
+    "A_core": "SpinorFlow core only (beta=0.12, wave optional), no memory, no coprocessor.",
+    "A_full": "Multi-Lane: core + bare-Zeeman memory + graph coprocessor + learned router + interlane deconv, differential-LR birth.",
+    "A_nomem": "A_full minus memory lane (ablation).",
+    "A_nograph": "A_full minus graph coprocessor lane (ablation; structured tasks fall back to core).",
+    "A_nodeconv": "A_full minus interlane deconvolution (ablation).",
+    "A_graphscrambled": "A_full with coprocessor fed scrambled (permuted) factor order (quotient-safe null)."
+  },
+  "matched_budget": {
+    "core_width": 64,
+    "blocks": 1,
+    "adam_lr": 0.006,
+    "adam_steps": 200,
+    "batch": 32,
+    "train_examples_per_task": 768,
+    "seeds_structured": [17, 18, 19],
+    "seeds_wmem": [101, 202, 303],
+    "wmem_width_grid": [256, 512, 1024],
+    "wd_q_fixed": 0.04,
+    "wd_q_scaling_base": 480,
+    "length_train": 10,
+    "length_test": [20, 40, 80]
+  },
+  "kill_gates": {
+    "KG-1": "zero-shock attachment: |dL_0| < 1e-5 at init for graph and memory lane attach; unit norms 1.0 +/- 1e-5.",
+    "KG-2": "graph coprocessor dominance: coprocessor >=95% at 4x length on {reach,S5,DAG,S4xZ2} where core <60%; scrambled-graph null collapses to core level (no leakage).",
+    "KG-3": "bare-Zeeman memory: bare >= drifting + 15pp needle recall and >=95% at 8K; width-scaled wd_q maintains >=90% unseen paraphrase at D=1024, >= +15pp over fixed wd_q.",
+    "KG-4": "deconvolution: A_full OOD AUROC >= A_nodeconv + 0.02 at matched params, and honest SNR-wall inversion reported.",
+    "KG-5": "hygiene: peak VRAM < 5.5 GiB, clean GPU exit (<50 MiB), R4 3-mode byte-identical stdout, real NVML energy receipts for every arm."
+  },
+  "verdict_scale": ["PROMOTE", "PARTIAL", "FALSIFIED"],
+  "rigor": [
+    "multi-seed OOD and scrambled-input quotient-safe nulls (NEVER single-seed label shuffles)",
+    "SOP-25 expectation-mismatch inversion: report ANY kill-gate failure or trade-off verbatim",
+    "3x R4 parity (-I -B, -I -O -B, -I -B -W error) byte-identical stdout for deterministic metrics"
+  ]
+}
