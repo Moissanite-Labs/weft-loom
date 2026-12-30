@@ -1,0 +1,171 @@
+{
+  "E1": {
+    "architecture": "4 FP32 residual blocks D128, 4x32 causal self-attention, learned drive, 64 complex pairs, SiLU. a=1+.05 tanh from first token, b=.19+.07 tanh from current. K=aI+bJ. J(x,y)=(-y,x). Implicit VJP. Wave K=aI-b S_d, d=1,2,4,8 causal grounded Laplacian, chi=Jwave=1, drag 2 sqrt(a) per lane, BAOAB zero noise.",
+    "arms": {
+      "Base": 0,
+      "InertialWave": null,
+      "Signed": -2,
+      "WrongSign": 2
+    },
+    "evaluation": "Validation 128 and test 256 sequences at 64. Extra 64 sequences per longer T. 512 phase trials per T. Decode one test byte prefix greedy full-prefix recomputation 64 new tokens including head, all four solves and setup. No KV cache. NLL in nats per byte.",
+    "gate": "PASS iff each seed train and decode ms ratios <=.85 and corresponding tok/J ratios >=1.15 versus Base, Wiki test T64 NLL delta <=.01, strictly lower training total ticks and train and decode wall vs WrongSign. PARTIAL if quality and sign criteria all hold and at least one of the four efficiency thresholds holds on all seeds. Else FALSIFIED. Report individual guards and stress accuracy.",
+    "lengths": [
+      64,
+      128,
+      256
+    ],
+    "solver": "Zero initial, midpoint dt=.65 B=I+gamma J, B transpose on adjoint. Wave step .65. Joint Frobenius residual / max(rhs norm,1e-30) <1e-4 on each solve, cap64. Require every tick finite and norm/rhs <4, no cap misses, FP64 VJP relative errors <.001 vs direct, no unroll.",
+    "train": "128 updates, each 16 real 64-byte next-token sequences and 16 phase sequences, sum of mean CEs. IID binary distractors, marked start and query bits, final XOR. Paired torch RNG seed+10000. AdamW fused .002 wd .01, grad clip1, no dropout. Two discarded warmup steps then reset. Time complete train including solves, affine setup, monitoring, optimizer, exclude construction, warmup and resident fixture. Tokens count all 262144 input positions."
+  },
+  "E2": {
+    "arms": [
+      "Neural",
+      "SurfaceRouter",
+      "InvariantGraphLayer",
+      "BagPool"
+    ],
+    "depths": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "design": "32 canonical train pairs, 16 unseen test pairs per seed, task and depth. Two lanes and one interior 2-switch. Weighted alternative direct 255, exact distance prediction, parity must flip. S4 swap neighboring noncommuting labels. Reuse pairs canonical and unseen shuffled, root-moving relabel and interleaved genuine held-out Wiki/MBPP bytes. Exact histogram and degree checks. CPU Dijkstra or permutation reference.",
+    "gate": "Every seed, depth, task and unseen serialization accuracy >=.98, path-pair both-correct >=.98 for reach and full distance in every such cell, BagPool accuracy <=.55 per cell. SurfaceRouter pooled canonical minus perm >=.30 per seed. Identical routed and Neural text logits, overhead <.15 per seed. PASS all. PARTIAL if invariant accuracy and pair gates pass but other checks miss. Else FALSIFIED.",
+    "graph_plans": {
+      "14011/16/S4": "be16d37346c7892c68ba02ee926214039891a1f6f5551f93244bdb6397b1e774",
+      "14011/16/distance": "c9dd83968b001af0285a4999fb4c157d316c50d452ba5a50c6c14db4803eedb1",
+      "14011/16/reach": "17912777421c35eb2d5d7b93e2b1fc93c3fd5a42d209749b141b08f1aa9c3bb5",
+      "14011/32/S4": "15757eba5c2f85622110c63a7f7d3313f3fc2e16a1f2db4dc67d01b10fc3c922",
+      "14011/32/distance": "32a020f12273b9eb9711061f5a3bbc8d935d8452b3b3e27323ada34e3e1e3162",
+      "14011/32/reach": "6837bba53ed0b5b0550ab7e015e442a1f25d0b91e28c2f34df9d3680ecbcac18",
+      "14011/4/S4": "ea1cb20feda464b52ecf8253bbc4b36bcc6a827ae48ef97646a11462379c86f7",
+      "14011/4/distance": "7b0b30ec06e594d55c96b489560a3c4cf81007ab80bcbab3eb50391800f9f179",
+      "14011/4/reach": "f5ba3a192ac7d3b11e271070f872043d30130e428ff9abc6243ea8fecc8fba60",
+      "14011/8/S4": "5df8fa86e87545500ed24f93a9945af3971ec19fc18eb3aa49eaa796e921e2c0",
+      "14011/8/distance": "597367758eb647914f74a536c7e5b95c60075f093a4d480b73f456bf55f20929",
+      "14011/8/reach": "0e833d1c153a88c1335967d5324565580c8f3384cbc291bae78e1baf78c672d4",
+      "14029/16/S4": "a4e73bc718d31eca5fcc3e2861b8843fb1d0c867c850f0f5ea60f3ede5afcfb6",
+      "14029/16/distance": "abc7c876f4510e24566852ef9db73d4d95b0a44026619d7eb86a947e480155ba",
+      "14029/16/reach": "9489498ba5c40e4d59a382c106f936211d9b90b53b3d21180ad963828036c69f",
+      "14029/32/S4": "52411b0888ebb9cafbbebdf0a3267b79509fbb812c8a7e82530c71184826feb4",
+      "14029/32/distance": "d9df7296f8b49c086c09750018911188985fe5e2f191426abd9e64a315a7d0c3",
+      "14029/32/reach": "f335a6abda486851c6f453fb621d850bf1f121ce4a4744ba1c562fdebc034093",
+      "14029/4/S4": "1f63d4ca3819474ba8f870a8e35db5d4226fa112422eccff22e3605a8087e1c2",
+      "14029/4/distance": "7be2e00171fbbbb072fff26a0786b0b02dc4d264cc41aec67cb875a7dcb58b5b",
+      "14029/4/reach": "cc4fa63147ce8a9c8b70a9ad8b58fd862e4b35b269e01b5010cf7a23c95c8ac2",
+      "14029/8/S4": "ba7cafcb0b6cc1ebf0011872a8ffcbab035ff60ba65b8fb0c41f3b1c1be1e2e2",
+      "14029/8/distance": "b06c8b8144ac183fb3d69b2fdd6b880cd0d076ee9c63affe4c4d5eea83767011",
+      "14029/8/reach": "220898bf68c53f0741e02e6c9715610f48a2420c2410b828cc0e6c1754b4cc19",
+      "14057/16/S4": "4fd6ba33db21254f54aed76cd842568708fbb7379e89cb908e2ddb1c990d9a1a",
+      "14057/16/distance": "b84b74b86ee83e33a53439aa8c7ce33180fc990234cac873966440811ea49e69",
+      "14057/16/reach": "aac2bf8962741411a6c141cffe38c3ce36bb7549604136436211745ac79992cd",
+      "14057/32/S4": "866b9b373ffee2dac925afcbef11b87ade1b7c443665ca1fc06ffc388eec2d47",
+      "14057/32/distance": "10756bc77767299492d00a9310017246394acabba6c1a9c817efbb23545982ce",
+      "14057/32/reach": "c2e340d2e4c2c9c23a1c3a6c0a28d08ca1cd11d765f91595375c7b3bdc1be05a",
+      "14057/4/S4": "e267e8f4e8e2bb737bc71af8d27aa20e27f4131a3ebfbd5aa0cf868c0489d523",
+      "14057/4/distance": "d824f4bfe626dba8dfb3cece6cac0ac132a6a060131ae0eb35e45914b7489ac0",
+      "14057/4/reach": "4b95c997eabee52294a307fc902022ae8a34490e3f73f79b0c456a0fdff28dc5",
+      "14057/8/S4": "f84cc6f8454cb413a98ee55a719adec5166dc289982d36348e5cd616d6de0cf0",
+      "14057/8/distance": "c88034e2083a06680c928a709014b4fe3cd1bd8e07f67a8916610176a783fde7",
+      "14057/8/reach": "81c776214828b6f8fda92c807e43673f7b6bb2a36ac71dee7b752c72e173e2ce"
+    },
+    "model": "2 causal 4x16 attention blocks FF128 learned positions. Shared learned sequence backbone for Neural and routed arms. Surface requires sorted edge triples, canonical root 0. Exact mean histogram head for BagPool. 144 steps with 16 text and 16 canonical graph records, full CE for Neural and BagPool on both, AdamW fused .002 wd .01. Use type-homogeneous batches. Reserved 256 answer slots in residual. GPU sparse min-plus with tight-edge witness or word-path and inverse check.",
+    "tasks": [
+      "reach",
+      "distance",
+      "S4"
+    ],
+    "text": "256 Wiki and 64 Python held-out 64-byte continuations. Timed 4 cyclic rotations of 160 x B32 with 8 warm-ups. Compare sums of synchronized windows per seed, including device cue inspection. Graph energy denominator serialized input tokens including cue, query, noise and end."
+  },
+  "E3": {
+    "arms": [
+      "Teacher",
+      "Raw",
+      "M2",
+      "SpecDeconv",
+      "Permuted"
+    ],
+    "estimator": "Per 32-channel group stack final M2 z and layer -4 w1 inputs. Uncentered FP64 X second moment, rank16 principal regression to E=z-teacher, ridge .01 mean eigenvalue, D=XB, P=D.T D/n, R=(E-D).T(E-D)/n. W=B(P+R+1e-5 mean_diag(P+R) I)^(-1)P. Apply z-XW FP32 then BF16. Null permutes all 2048 channels identically at both taps and undoes output permutation with plan seed, preserving operator spectrum. No other denoiser or tuning.",
+    "gate": "Joint strict reductions of mean teacher forward KL and target NLL vs M2 in >=2/3 sources AND both metrics jointly lower on >=18/24 windows. Same two thresholds vs Permuted and no pooled joint gain of Permuted over M2. PASS if all. PARTIAL if joint source threshold vs M2 holds or both pooled metrics improve vs M2, without full PASS. Otherwise FALSIFIED.",
+    "protocol": "Pinned base BF16 teacher, raw A, scale-only M2 and runtime, swap LUT labels 2 and 13. Require 153 changed scales only and exact 9 prior BF16 test logit hashes. BOS 124894. Per lineage prefill train 48x64 batch4 only, skip validation, cold reload each arm and reset caches. Token-by-token B4 test 8x64. Score in 64-row full-vocabulary chunks. Time forward including cached body, receiver and chunked head, exclude load, training and scoring.",
+    "seeds": {
+      "arabic": 6407,
+      "python": 6263,
+      "wiki": 6109
+    }
+  },
+  "files": {
+    "exp1_signed_eq.py": "2f2d981987b4d4a977cf92dbcc23af558c779777109836f1d7c263c513cb892d",
+    "exp2_invariant_graph.py": "d5a71ed53fea05130f4028a62c87bde52d822925aac115956b6e4f470ffbaea1",
+    "exp3_lfm3_deconv.py": "f094b0f7a287c5940bb049d3a1b924d06a22ad1eb13e818e62542d9decee1f5f",
+    "finalize.py": "66fa010d4d82c200c4f007eecd6416970339a8f1c5c931757717a2568862adb1",
+    "graph_fixture.py": "6dd044e2bfc96c3cf97774411a86b6e5c944478feaf5355dda011194d4474074",
+    "guard.sh": "c572ce04cb33db8927b6d03500919579af8086d3b584e81c7101018aa45714f8",
+    "inputs.py": "ff972e41929f853fe3ae081e91bb1fdb2b82431e23f4a2eaf4826393060d36dc",
+    "law4.py": "3f84295e20bc247bde34e7d6f5554744003077a5b49948321c285e4363176aac",
+    "nvml_meter.py": "9bc4e536f3023c0633ad0f2cac6d2102a62d629834fa0331a48ce58e6f4aa1d0",
+    "register.py": "1cc68ebb927600aaa07b522b748179e4291bb39446f5dbd156f55bca38b3685b",
+    "run_r4.py": "5ed83de0a8ac3082dd6a3a77d332a4a94f3d0cfb86ae56a7ee2429b0e4faeef6",
+    "runtime.py": "205abeaca97f7aab7b17557b961f37be2b055733b68f274e7df86ab78ec50b01",
+    "verify_original_audit.py": "88bc01667aeb13afbb5992ed2d003c4152138816ec0818ad99478f0c14bcb2d4",
+    "verify_standalone.py": "a9ddd6dadd9db52a194ec5e6026962e58ee79d62f77a220c4c3e51524a3752a8",
+    "windows.json": "87b57eed81478afde3a57d419adba9ac2303e43470d11764d1c86ee1beaa432d"
+  },
+  "gpu": "RTX 3080 Laptop GPU",
+  "host": {
+    "allocator_fraction": 0.74,
+    "cleanup_bytes": 0,
+    "cuda": "13.2",
+    "device": 0,
+    "guard": "resource-guard --exec --min-mem-gib 10 --require-gpu-idle --timeout-seconds 900",
+    "peak_exclusive_gib": 6.8,
+    "post_exclusive_mib": 50,
+    "torch": "2.15.0+cu132",
+    "triton": "3.9.0",
+    "weights": 0
+  },
+  "inputs": {
+    "external": {
+      "external/arabic/source.jsonl": "d4dbe581b49d2f0bfe28078de0b7398c73ca18977207b2535c77bbc4e103e1ea",
+      "external/mbpp/test.parquet": "566fd53060ffba5766dace1d1e2f4c38906781526de222b0dfbdbc325b696c77",
+      "external/mbpp/train.parquet": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+      "external/mbpp/validation.parquet": "3f0ec060987432d99fe8fb409d31e6c67445b208a01741c5583517c80a10fe80",
+      "external/quantized-v2/config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "external/quantized-v2/lut4.py": "a6ad651276b996139c37b02da9d1495f51dadb7b96faa6dc277dbc362cf28f6d",
+      "external/quantized-v2/model.safetensors": "91f2e25a829e59513b9ae7ba07040d4cd68f44c20c571e66de191a2b2ba44e1a",
+      "external/quantized-v2/tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "external/quantized/model.safetensors": "a2730da080b02fb0f8ac1743e003b2590612a2d5a5de9b6b42346d2f3d87f586",
+      "external/raw/A.safetensors": "6546b73dbdb89d01b173a90a7a273e66366b8e78cb0c30dcd13e39b823cd352d",
+      "external/raw/data.json": "f10bb1bd45ce00180930a24c2364f6c80109e420881e3b683837147622c522b2",
+      "external/scales/M2.safetensors": "3be69acba9ec2477dccdd2e121b87bd53a7053f3d33228b559bc809e15df050b",
+      "external/teacher/config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "external/teacher/model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+      "external/wikitext-2/test.parquet": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+      "external/wikitext-2/train.parquet": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+      "external/wikitext-2/validation.parquet": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+    },
+    "prior_study": {
+      "kernel/runtime.py": "5d080fb2eb39b64c9d6fc11df7bc7f91db481615bc6a4cb342ff00ada27165cc",
+      "plans/arabic.json": "3ce773af664cf92e1fcb215e315e024db23755d55c35323fc0e123bd254f0f1b",
+      "plans/python.json": "01bcace524769bf8c17a7324d422a81feb6ef8e6c87987f98414e8a9e8408c52",
+      "plans/sources.json": "d67160dae19da22d9fdb5fb47768f8e19980f840cfac28bcce79785612febd73",
+      "plans/wiki.json": "592c18ab0335695c7bd0d55c53842763406b88575cd11ea889686701622d41c0",
+      "receipts/arabic_cold.json": "27fc27b59b5de411c7318f090298c63b89c60b494b6630a6492c129c2dd4f69a",
+      "receipts/python_cold.json": "97071990ede48228e9d182d1e7964f5ba015b912e42ebf1fa7db9a79c2403615",
+      "receipts/wiki_cold.json": "3a71580f1a7357a050b425491dda03e8a8948266b83ff5ddf038244e4c9ad056"
+    }
+  },
+  "power": "libnvidia-ml 10 ms background polling during run, >=10 Hz per window, bracket synchronized work with point samples, trapezoids. J/token and reciprocal, W and Wh per interval, gross GPU board draw including idle, no baseline subtraction. Polls may lag or repeat. No CPU, RAM, mains or facility energy.",
+  "protocol": "Local offline only, no Lean, no publication or saved weights. Exact source pins specify all defaults. Disjoint official byte windows from windows.json. No test selection, no arm tuning. Three held-out seeds, rotate E1 arms. One complete attempt per experiment. Only infrastructure failure permits a logged identical-design retry. Any missing receipt, failed check, or nonfinite metric blocks promotion.",
+  "release_note": "De-identified public release. Internal system, host path and vendor identifiers in this file and in the scripts were generalized; every numeric threshold, seed, gate and result file is byte-exact from the sealed run. The files map pins the released scripts; the original sealed script hashes remain recorded in STAGE1_VERDICT.json (runs) and R4.json, which reference the original seal.",
+  "sealed_ns": 1798615844363267175,
+  "seeds": [
+    14011,
+    14029,
+    14057
+  ],
+  "study": "signed-eq-graph-observer-braid",
+  "utc": "2026-12-30T07:30:44.363271+00:00",
+  "verification": "No bare Python asserts. Verifier byte-identical stdout across -I -B, -I -O -B, -I -B -W error. Require >=30 semantic and source mutation rejections at 100 percent."
+}
