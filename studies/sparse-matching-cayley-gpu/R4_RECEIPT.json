@@ -1,0 +1,368 @@
+{
+  "byte_identical": true,
+  "cache_directories": 0,
+  "modes": [
+    [
+      "-I",
+      "-B"
+    ],
+    [
+      "-I",
+      "-O",
+      "-B"
+    ],
+    [
+      "-I",
+      "-B",
+      "-W",
+      "error"
+    ]
+  ],
+  "mutate_matching_cayley.py": {
+    "exception_only": 0,
+    "killed": 56,
+    "misattributed": 0,
+    "survivors": 0,
+    "total": 56,
+    "trials": [
+      {
+        "case": 1,
+        "expected": "canonical",
+        "observed": "canonical"
+      },
+      {
+        "case": 2,
+        "expected": "canonical",
+        "observed": "canonical"
+      },
+      {
+        "case": 3,
+        "expected": "pass_count",
+        "observed": "pass_count"
+      },
+      {
+        "case": 4,
+        "expected": "pass_count",
+        "observed": "pass_count"
+      },
+      {
+        "case": 5,
+        "expected": "matching",
+        "observed": "matching"
+      },
+      {
+        "case": 6,
+        "expected": "matching",
+        "observed": "matching"
+      },
+      {
+        "case": 7,
+        "expected": "matching",
+        "observed": "matching"
+      },
+      {
+        "case": 8,
+        "expected": "bracket_sign",
+        "observed": "bracket_sign"
+      },
+      {
+        "case": 9,
+        "expected": "bracket_sign",
+        "observed": "bracket_sign"
+      },
+      {
+        "case": 10,
+        "expected": "square_cancellation",
+        "observed": "square_cancellation"
+      },
+      {
+        "case": 11,
+        "expected": "closure",
+        "observed": "closure"
+      },
+      {
+        "case": 12,
+        "expected": "closure",
+        "observed": "closure"
+      },
+      {
+        "case": 13,
+        "expected": "cosets",
+        "observed": "cosets"
+      },
+      {
+        "case": 14,
+        "expected": "partition",
+        "observed": "partition"
+      },
+      {
+        "case": 15,
+        "expected": "turn",
+        "observed": "turn"
+      },
+      {
+        "case": 16,
+        "expected": "turn",
+        "observed": "turn"
+      },
+      {
+        "case": 17,
+        "expected": "mid_u",
+        "observed": "mid_u"
+      },
+      {
+        "case": 18,
+        "expected": "zero",
+        "observed": "zero"
+      },
+      {
+        "case": 19,
+        "expected": "grad_u",
+        "observed": "grad_u"
+      },
+      {
+        "case": 20,
+        "expected": "grad_v",
+        "observed": "grad_v"
+      },
+      {
+        "case": 21,
+        "expected": "midpoint_counterexample",
+        "observed": "midpoint_counterexample"
+      },
+      {
+        "case": 22,
+        "expected": "grad_a",
+        "observed": "grad_a"
+      },
+      {
+        "case": 23,
+        "expected": "grad_a",
+        "observed": "grad_a"
+      },
+      {
+        "case": 24,
+        "expected": "grad_a",
+        "observed": "grad_a"
+      },
+      {
+        "case": 25,
+        "expected": "grad_a",
+        "observed": "grad_a"
+      },
+      {
+        "case": 26,
+        "expected": "grad_a",
+        "observed": "grad_a"
+      },
+      {
+        "case": 27,
+        "expected": "grad_v",
+        "observed": "grad_v"
+      },
+      {
+        "case": 28,
+        "expected": "grad_u",
+        "observed": "grad_u"
+      },
+      {
+        "case": 29,
+        "expected": "reverse",
+        "observed": "reverse"
+      },
+      {
+        "case": 30,
+        "expected": "reverse",
+        "observed": "reverse"
+      },
+      {
+        "case": 31,
+        "expected": "vjp",
+        "observed": "vjp"
+      },
+      {
+        "case": 32,
+        "expected": "determinant",
+        "observed": "determinant"
+      },
+      {
+        "case": 33,
+        "expected": "order",
+        "observed": "order"
+      },
+      {
+        "case": 34,
+        "expected": "special",
+        "observed": "special"
+      },
+      {
+        "case": 35,
+        "expected": "injective",
+        "observed": "injective"
+      },
+      {
+        "case": 36,
+        "expected": "homomorphism",
+        "observed": "homomorphism"
+      },
+      {
+        "case": 37,
+        "expected": "homomorphism",
+        "observed": "homomorphism"
+      },
+      {
+        "case": 38,
+        "expected": "character_gram",
+        "observed": "character_gram"
+      },
+      {
+        "case": 39,
+        "expected": "character_gram",
+        "observed": "character_gram"
+      },
+      {
+        "case": 40,
+        "expected": "character_gram",
+        "observed": "character_gram"
+      },
+      {
+        "case": 41,
+        "expected": "character_gram",
+        "observed": "character_gram"
+      },
+      {
+        "case": 42,
+        "expected": "remaining",
+        "observed": "remaining"
+      },
+      {
+        "case": 43,
+        "expected": "standard_gram",
+        "observed": "standard_gram"
+      },
+      {
+        "case": 44,
+        "expected": "standard_det",
+        "observed": "standard_det"
+      },
+      {
+        "case": 45,
+        "expected": "graph_coverage",
+        "observed": "graph_coverage"
+      },
+      {
+        "case": 46,
+        "expected": "representation_coverage",
+        "observed": "representation_coverage"
+      },
+      {
+        "case": 47,
+        "expected": "rational_coverage",
+        "observed": "rational_coverage"
+      },
+      {
+        "case": 48,
+        "expected": "pooled_sign",
+        "observed": "pooled_sign"
+      },
+      {
+        "case": 49,
+        "expected": "obstruction",
+        "observed": "obstruction"
+      },
+      {
+        "case": 50,
+        "expected": "obstruction",
+        "observed": "obstruction"
+      },
+      {
+        "case": 51,
+        "expected": "obstruction",
+        "observed": "obstruction"
+      },
+      {
+        "case": 52,
+        "expected": "obstruction",
+        "observed": "obstruction"
+      },
+      {
+        "case": 53,
+        "expected": "obstruction",
+        "observed": "obstruction"
+      },
+      {
+        "case": 54,
+        "expected": "obstruction",
+        "observed": "obstruction"
+      },
+      {
+        "case": 55,
+        "expected": "obstruction",
+        "observed": "obstruction"
+      },
+      {
+        "case": 56,
+        "expected": "obstruction",
+        "observed": "obstruction"
+      }
+    ]
+  },
+  "usage_checks": 9,
+  "verify_matching_cayley.py": {
+    "by_tag": {
+      "adjacent": 56,
+      "algebra_coverage": 1,
+      "aliases": 764,
+      "bracket_sign": 1,
+      "canonical": 1,
+      "character_gram": 74,
+      "class_sizes": 2,
+      "closure": 764,
+      "complete": 2,
+      "cosets": 764,
+      "degrees": 2,
+      "determinant": 15,
+      "dimension": 764,
+      "finite_loop": 56,
+      "grad_a": 79,
+      "grad_u": 79,
+      "grad_v": 79,
+      "graph_coverage": 1,
+      "holonomy": 56,
+      "homomorphism": 144000,
+      "injective": 2,
+      "inverse_perm": 480,
+      "length": 15,
+      "matching": 155,
+      "mid_u": 79,
+      "mid_v": 79,
+      "midpoint_counterexample": 1,
+      "normal_bounds": 2,
+      "obstruction": 2,
+      "order": 2,
+      "orientation": 79,
+      "orthogonal": 815,
+      "pair_inverse": 79,
+      "partition": 764,
+      "pass_count": 64,
+      "polyhedral": 1,
+      "pooled_exception": 56,
+      "pooled_sign": 1,
+      "rational_coverage": 1,
+      "remaining": 1,
+      "representation_coverage": 1,
+      "reverse": 15,
+      "signed_basis": 480,
+      "special": 480,
+      "square_cancellation": 1,
+      "standard_det": 360,
+      "standard_gram": 360,
+      "turn": 1,
+      "unit": 79,
+      "unit_bracket": 31697,
+      "vjp": 15,
+      "zero": 1
+    },
+    "checks": 183728
+  }
+}
