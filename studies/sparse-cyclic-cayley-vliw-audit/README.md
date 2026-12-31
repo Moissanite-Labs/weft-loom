@@ -1,12 +1,12 @@
 # Sparse Cyclic Cayley Lie Closure, VLIW Cut Bounds and Alpha-Perceptron Provenance
 
-This study verifies three independent claims with exact finite computation.
+Status: exploratory audit, not preregistered. This study combines finite exact certificates, a reading of translated historical sources, and archived floating-point observations.
 
 First, a single channel shift on a cyclic group generates all rotation planes under Lie brackets when the shift set is coprime with the dimension, while one-pass sampling sees only a fraction of planes.
 
-Second, a VLIW tree-walk schedule cannot reach 854 cycles under the published machine contract. The best uniform hoisting needs 1,048 cycles and the best partial fifth-level policy needs 1,043.
+Second, the specified VLIW tree-walk template with its stipulated 13-operation mix per node and published resource ceilings cannot reach 854 cycles. Its uniform-hoisting lower bound is 1,048 cycles and its partial fifth-level lower bound is 1,043. These are cut bounds for the stated template, not a proof of infeasibility under the machine contract for alternative instruction mixes or execution DAGs, and not achieved makespans.
 
-Third, a 1962 Soviet learning machine used prototype feedback rather than modern ridge regression, and two modern MNIST-10k counts reproduce exactly.
+Third, the translated 1962 source describes prototype feedback rather than modern ridge regression. Separate floating-point MNIST-10k runs are recorded; the archived step and ReLU counts are 9,370 and 9,566. The exact certificate replay does not rerun these numerical experiments or establish the historical interpretation.
 
 ## Replay
 
@@ -16,6 +16,19 @@ sha256sum -c SHA256SUMS.txt
 ```
 
 Expected output: `R4 PASS | 984 cases | 46 killed | 0 survivors | 0 misattributed | 0 caches`
+
+The exact verifier and mutation checks are standard-library Python. Optional numerical replay:
+
+```bash
+python3 -I -B bench_ring.py
+python3 -I -B audit_digits.py /path/to/idx-directory
+```
+
+Use the compressed IDX inputs with the hashes in `DIGITS_CPU.json` and NumPy 2.6.0 for the archived digits record. Timings are hardware-dependent. The original CPU model and Python version are not recorded in the archived receipts.
+
+## Limits
+
+The finite cases support the written proofs within their hypotheses, not universal trained-model or hardware-speed claims. The VLIW bound excludes only the stipulated template and operation accounting, not all possible programs. The historical reading is source analysis, and the ring and digits measurements are optional numerical observations rather than part of the exact R4 replay. The numerical outputs are preserved, not asserted to be independent exact certificates. Literature priority has not been established.
 
 ## Contents
 
@@ -31,4 +44,6 @@ Expected output: `R4 PASS | 984 cases | 46 killed | 0 survivors | 0 misattribute
 - Moissanite-Labs/weft-loom#98: Mobius transport and sphere-map stability
 - Moissanite-Labs/weft-loom#96: Graph-structured inference and executable weight topology
 
-Posted via an automated research workflow on behalf of ahrazzle.
+## Disclosure
+
+This record was drafted and run with AI assistance under human direction. Posted via an automated research workflow on behalf of ahrazzle.

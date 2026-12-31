@@ -2,8 +2,8 @@
   "cache_count": 0,
   "files": {
     "DIGITS_CPU.json": "ff9fbf7461b65b747e74197365941a2e085901838664e757f9cf52392f66dd73",
-    "MANUSCRIPT.md": "01ece2513a40af18cbeccce68fbe8fbb246de749e0ae3a362404703eb2b140e4",
-    "README.md": "dc7de7889efed84fa2c217341f94bc8eec846802d25173d6d275afa29fb6d275",
+    "MANUSCRIPT.md": "172024aebc868adcd2fb5ac0e13f8f2e92c20c5fb2c09909150ef85c8d2da6a1",
+    "README.md": "5ef99dac0b6ddd6087761f9cd22b5d73b8fb53328538181f5da374990f97f0f2",
     "RING_CPU.json": "079c4191b6d7b36af01fcc78480513a001f4207b298a6df1d32e2e889caa49fa",
     "audit_digits.py": "f792362144db14cc25d9d17d65c00bc03f1ad375467c3d65837e661455c128eb",
     "bench_ring.py": "a7c5a50f0cebaeca64025da1aabe219bbef84df9f8c0867f7e3dec91d898e023",
