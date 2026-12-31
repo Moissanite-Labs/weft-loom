@@ -2,11 +2,11 @@
 
 ## Decision
 
-Advance the signed preconditioner to an opt-in integration test. Block the alignment and boost replacements at 8x depth. The signed solver passed even after counting map setup. An endpoint-only norm check would have approved all four FP32 sphere × cap combinations with intermediate errors above 100 million.
+Retain the fixed-step signed-preconditioner result, but hold integration promotion until a tuned unsigned baseline is measured. Block the alignment and boost replacements at 8x depth. The signed solver passed against the fixed $\Delta t=0.125$ zero-gamma baseline even after counting map setup; the result does not establish a gain over step-size tuning. An endpoint-only norm check would have approved all four FP32 sphere × cap combinations with intermediate errors above 100 million.
 
 | Experiment | Verdict | Decisive evidence |
 |---|---|---|
-| Signed preconditioner and transpose | PASS on the frozen linear proxy | Locked $\gamma=-2$ cleared all six held-out precision × seed gates. Setup-inclusive medians fell 27.8% to 77.3%. Universal acceleration is falsified by $\gamma=+3.25$. |
+| Signed preconditioner and transpose | PASS on the frozen fixed-step proxy; no promotion over a tuned baseline | Locked $\gamma=-2$ cleared all six held-out precision × seed gates. Setup-inclusive medians fell 27.8% to 77.3%. Universal acceleration is falsified by $\gamma=+3.25$. |
 | Alignment and retractions | PARTIAL | Alignment eliminated wrong-side endpoints and reduced synthetic NLL. Every alignment arm failed the depth gate. Stable unnormalized FP32 iteration of the literal aligned boost near antipodes is falsified for both caps. |
 | Arithmetic, receipts and teardown | PASS | Three identical clean verifier runs, 44 semantic and 16 source mutations rejected. Both guarded exits returned to 2 MiB. |
 
@@ -28,12 +28,16 @@ The preregistered selection minimizes lexicographic (total censored paths, maxim
 
 $\gamma = -2$ cleared all six held-out gates (3 seeds × 2 precisions):
 
-- Worst-case tick reduction: 66% (from 113 to 38 median worst tick across held-out seeds)
+- Worst-case ticks across held-out seeds: FP64 165 to 56 (66.1% reduction), FP32 93 to 32 (65.6% reduction), against the fixed-step true $\gamma=0$ arm. Worst ticks were identical across all five calibration and held-out seeds; the six held-out cells are not six independent tick observations.
 - Setup-inclusive wall-clock reduction: 27.8% to 77.3% across the six comparisons
 - CUDA-event median strictly lower in all six
 - FP64 adjoint gradient check: maximum relative error $1.05 \times 10^{-10}$ against direct VJP, centered finite differences ($h=10^{-5}$) and 2048-step BPTT
 
-The printed-transpose control (using $B$ instead of $B^T$ on the adjoint) showed matched-budget gradient lag in all six comparisons, confirming the transpose is load-bearing. The explicit chart control at $\gamma=0$ remained finite but slower. $\gamma=+3.25$ diverged (censored at tick 385), falsifying any claim of universal acceleration.
+The printed-transpose control (using $B$ instead of $B^T$ on the adjoint) showed matched-budget gradient lag in all six comparisons, confirming the transpose is load-bearing. The explicit chart control at $\gamma=0$ remained finite and took 155/86 ticks (FP64/FP32), fewer than the fixed-step midpoint zero-gamma arm but more than the $\gamma=-2$ arm. $\gamma=+3.25$ diverged (censored at tick 385), falsifying any claim of universal acceleration.
+
+### Post-review sensitivity check (exploratory CPU control)
+
+On identical generated held-out fixtures (seeds 19, 20, 21), the NumPy midpoint replay used the original horizon and relative tolerance, recording the last failing step plus one across both primal and adjoint systems. The fixed step $\Delta t=0.125$ reproduced the archived tick counts. At $\Delta t=0.8$, the unsigned arm reached 25 FP64 / 15 FP32 ticks on each seed, and the signed arm reached 84 / 47. This is a post-review CPU control, not part of the sealed GPU run. It does not provide GPU timing or energy evidence and is not a global step-size search. It falsifies the inference that the original fixed-step tick advantage demonstrates a general benefit from signed preconditioning. See [step-size replay](step_size_replay.py).
 
 ## 2. Spinor alignment
 
@@ -55,13 +59,13 @@ Integrators: Cayley (tangent), BAOAB (zero-temperature Langevin), Möbius boost 
 
 **Wrong-hemisphere trapping.** The align loss eliminated wrong-side endpoints. All 16 plateau contrasts (2 spheres × 2 precisions × 4 integrators) show upper paired 95% CI below zero for wrong-side rate versus both R0 and Rplus at matched integrator and K=128. The smooth tilt escapes the plateau that traps Rplus.
 
-**Synthetic NLL.** Alignment reduced synthetic NLL against R0-Cayley on both spheres in both precisions. The reduction is modest but the upper paired CI is below zero.
+**Synthetic NLL.** Alignment reduced synthetic NLL against R0-Cayley on both spheres in both precisions. The reduction is about 2.1 to 2.2 nats in this synthetic task and the upper paired CI is below zero.
 
 **Depth-drift gate: FAILED.** The preregistered gate requires mean 16→128 RMS logit drift ≤ 0.05 AND strictly lower than R0-Cayley with upper paired CI below zero. Every align arm failed this gate at K=128. The smooth coefficient keeps pushing even after alignment is achieved, causing continued drift at depth.
 
 **FP32 norm defects.** The literal Möbius boost in FP32 showed peak squared-norm defects above $10^8$ on both spheres at both caps before returning below the $10^{-5}$ tolerance at K=128. An endpoint-only check would have passed all four combinations.
 
-The radius-preserving safe40 extension held FP32 peak defect below $3.34 \times 10^{-6}$ on both spheres but still failed the drift gate. Even R0-Cayley crossed the FP32 norm limit transiently.
+The radius-preserving safe40 extension held FP32 peak defect below $3.34 \times 10^{-6}$ on both spheres but still failed the drift gate. R0-Cayley also exceeded the FP32 norm tolerance at the endpoint (about 1.02e-5 on S2 and 1.80e-5 on S3).
 
 **Gate accounting.** No tested replacement met both the plateau-cure and deployment goals. Rplus-Cayley cleared the numerical screen on both spheres but retains the plateau. The safe40 extension preserves radius algebraically but drifts at depth. All failed controls are retained in the receipts.
 
