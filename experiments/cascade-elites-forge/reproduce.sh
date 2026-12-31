@@ -46,7 +46,7 @@ verify_proofs() (
     lake build --wfail 2>&1 | tee "$work/build.log"
     test "$(grep -c '^theorem ' CascadeProofs.lean)" -eq 19
     test "$(grep -c 'does not depend on any axioms' "$work/build.log")" -eq 19
-    lake env "$HOME/.local/bin/leanchecker" --fresh -v CascadeProofs
+    lake env leanchecker --fresh -v CascadeProofs
 )
 
 replay_search() (

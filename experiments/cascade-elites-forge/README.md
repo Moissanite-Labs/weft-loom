@@ -14,6 +14,16 @@ Lower is better. Weight error divides total squared reconstruction error by tota
 
 The chain processed more proposals per CPU second in all three tasks. The archive still won each aggregate comparison when every method got the same CPU time. The [benchmark report](BENCHMARK.md) gives the budgets, losing seeds, exact paired tests and cost of the early screen.
 
+## Status
+
+Exploratory pilot, not preregistered. Development used separate seeds, and the experimental design was changed after an early pilot, as disclosed in [BENCHMARK.md](BENCHMARK.md). The reported paired results are exploratory rather than a confirmatory preregistered test.
+
+## Limits
+
+The matrices are synthetic, with truncated heavy tails. The fixed 49-product circuit family is not every possible matrix-multiplication circuit. Equal-clock results replay fixed observed proposal counts rather than predicting current host timing. The single-chain baseline does not receive the archive's 5% restarts or island migration; the combined search procedure is evaluated, not an isolated archive effect. The chain handles more proposals per CPU second. No production-weight or general speed claim follows.
+
+This record was drafted and run with AI assistance under human direction.
+
 ## What survives a failed check
 
 The first check validates the candidate. The second runs a small exact test. The third measures the full task and checks different inputs. The fourth independently checks the result. A failure stops the remaining work and leaves a record of the offending coordinate, wire or constraint.
