@@ -1,0 +1,44 @@
+{
+  "mission": "ASTRA-9 local synthetic tests. WEIGHTS=0. No Lean builds, publishing, training or model access.",
+  "sealed_utc": "2026-12-30T04:49:49Z",
+  "inputs_sha256": "bacf9ac7bd093aa4bf850a14f1c27f946991fc6d82ab59eb418df6173ea9f63a",
+  "host": {"guard":"K-06 heavy --exec --min-mem-gib 10 --require-gpu-idle --max-gpu-mib 50 --timeout-seconds 1800","board":"exclusive RTX 3080 device 0","allocator":"expandable_segments:True","allocator_fraction":0.795,"nvml_used_gib_ceiling":7.2,"teardown":"zero live allocated bytes before exit and nvidia-smi memory.used <50 MiB after, no compute clients","TF32":false,"WEIGHTS":0},
+  "rng": "NumPy PCG64 default_rng, torch seed 9009 (no stochastic CUDA kernels). No bootstrap seed, exhaustive distribution. No tuning on test. On infrastructure failure preserve failed log and reuse same design.",
+  "dtypes":["float64","float32"],
+  "power": {
+    "method":"libnvidia-ml nvmlDeviceGetPowerUsage mW plus used bytes, monotonic ns synchronized endpoints and nominal 10 ms polling, sort, clip to endpoints, adjacent trapezoids. After warmup repeat complete blocks for >=0.5s. No idle subtraction. Record raw traces.",
+    "metrics":"nvml_avg_power_w=J/s; energy_wh_run=J/3600 per full metered interval; energy_j_per_solve=J/(passes*4096 paired primal+dual solves); energy_solves_per_j reciprocal. Spin energy_j_per_tok=J/(passes*4096 tokens across 16 channels); energy_tok_per_j reciprocal; energy_j_per_step=J/(passes*K) per batched step. Wall throughput in corresponding units. Peak torch allocated MiB and sampled board MiB.",
+    "hardware_disclaimer":"Board telemetry estimates only. Polls can repeat or lag the power sensor, clocks, thermals, display, host dispatch and other board overhead are uncontrolled. Excludes host energy and unmetered work, not facility power or evidence of energy superiority."
+  },
+  "linear": {
+    "calibration":[17,18],"test":[19,20,21],"n":4096,"dt":0.125,"jitter":0.15,
+    "K":[[5.973530022856721,-1.2428306363290176,0,0],[2.0545557790683233,5.596411559963599,0,0],[0.8,-0.4,1,-0.15],[0.3,0.75,0.15,5]],
+    "data":"Per seed draw standard normal (4096,2,2) lower-left jitter then (4096,4,1) rhs as stage2_pilot. Freeze g=rhs.detach() as output covector. Zero initial states.",
+    "gamma":[0,-2,2,-3.25,3.25],"flipped":[-2,2,-3.25,3.25],
+    "arms":"Corrected y'=B^T(g-K^T y) or printed B(g-K^T y) alongside x'=B(rhs-Kx); B=(I+gamma J2) twice. Batched torch.linalg.solve midpoint affine setup and recurrence both in stated precision. Explicit control gamma=0 on two S2 charts: lift x_pair/8 stereographically from south pole, tangent Cayley of pushed dt*f/8 and pull back. Random permutation per seed,dtype via 91000+10*seed+dtype index; run all controls throughout.",
+    "ticks":384,"tol":{"float64":1e-9,"float32":1e-5},
+    "stopping":"Against NumPy FP64 direct solves. Relative l2 last failure+1, minimum 1, tick 385 censored. Count censored paths and systems. Worst across both directions, cap timed work at 384. Also record worst scaled equation residual and max state norm relative to own target.",
+    "timing":"Full trajectory warmup then 9 synced CUDA event samples recurrent only, same tick count. Separate 1 warmup + median first 9 synchronized setup-inclusive perf_counter wall passes and repeat for energy. Includes forming B, GPU maps, zero state and recurrence from resident K,rhs; excludes oracle, trajectory, VJP checks, generation and copies of inputs. Offline fixed budget, no online convergence detection.",
+    "calibrate":"Among nonzero corrected gamma minimize lexicographic (total censored paths, maximum worst tick, sum worst ticks, abs(gamma), gamma) across 17,18 and both precisions. Save and SHA256-seal selection and calibration BEFORE generating 19. Compare printed sign also at same tick as matching corrected (capped).",
+    "VJP":"All 4096 systems per seed, concatenate dr=y and all dK=-y x^T for objective g^T x with g held fixed. Compare at 384 to FP64 direct VJP, FP64 centered differences of direct objective all 20 coordinates h=1e-5 and autograd through actual 2048-step midpoint (same precision, differentiating setup). Explicit chart BPTT 512 steps first 64 systems, other checks full. Max per-system relative l2 vs each comparator. Also report direct-vs-BPTT and direct-vs-FD.",
+    "grad_tol64":1e-6,"grad_tol32_diagnostic":0.0001,
+    "gate":"Corrected selection and zero require all FP64 VJP errors <1e-6; selected and baseline finite uncensored, selected worst ticks <=0.8*baseline and CUDA median strictly lower per held-out seed AND precision. Report setup wins separately (strictly lower); ASTRA-8 stronger integration gate requires <=0.8x setup-inclusive on all six too. Other arms remain negative or sensitivity controls. Printed lag if larger matched-budget gradient error, no presumption of divergence."
+  },
+  "spin":{
+    "shape":[32,128,16],"D":[3,4],"depths":[16,32,128],
+    "batches":[0,1,2,3,4,5,6,7],
+    "seeds":"90000+batch for sequence tokens shared across spheres; 92000+100*D+batch for noisy fields and starts; 93000+100*D+dtype index for timing order. Reuse batch 0 for warmup/timing only, evaluation each exactly once.",
+    "task":"Disjoint iid sequences, causal ordered left products of +/-90 degree x,y,z rotations, no lookahead. D3 acts on normalized (1,2,4) by SO(3), D4 left Hamilton product on normalized (1,2,4,8). Hard class is signed largest component of clean prefix state (argmax concat(z,-z)); use noisy input-derived unit fields normalize(z+0.08*N(0,I)) independently per spin, no labels fed to dynamics. Logits 4*concat(mean_C(s),-mean_C(s)), nats/token, fixed readout. Frozen fields and zero extra rotation. Evaluate synthetic state descent, no fitted weights or downstream training claim.",
+    "starts":"After noise draw iid standard Gaussian then normalize. Channels 0,1 replace by normalized -H+delta*unit(projected random tangent), delta=1e-5,0.01 respectively. Cast same FP64 fixture into both precisions. Exact poles and zero field separate microtests.",
+    "loss":["R0","Rplus","align"],"integrator":["cayley","baoab","mob20","mob40"],
+    "extra":"align-safe40, rational length-preserving off-sphere continuation of mob40 via tangent Cayley v=2*((s.s)u-(u.s)s)/(1+u.s), a=v.v/(4*s.s); same map on sphere. Secondary numerical control only.",
+    "alpha":1,"epsilon":1e-6,"h":0.8,"drag":1,"caps":[0.2,0.4],
+    "steps":"Full Cartesian product. t=s.H, tangent force c P_s H, c=2t, 2max(t,0), or ||H||/sqrt(H.H+eps^2). Project via H-t*s/(s.s). Tangent Cayley of v=h*c*P_s H, a=v.v/4; zero-temp BAOAB half projected kicks, half exact geodesic drifts, full exp(-h) drag from rest. Mobius u=clip_norm(h*c*H/2,cap), literal ((1-u.u)s+2(1+s.u)u)/(1+2s.u+u.u). Cap preprocessing may use sqrt; rational map itself none. No state renormalization, no early stop. Rplus diagnostic Gram+negative-dot-square <=1e-8 with positive alignment and field norm >1e-6.",
+    "metrics":"At each K fraction t<0 (all, each near stratum, ordinary), NLL, Rplus stop fraction, max abs(s.s-1), also peak over all 128 steps. Drift RMS over all logit entries K vs 16 per batch, then mean. Metrics in FP64 from actual states. Nonfinite => kill and flag. GPU FP64 one-step boost vs independent FP64 reference at both caps <1e-12, JVP vs central differences h=1e-5 max absolute <1e-7 away from cap kinks.",
+    "benchmark":"After one warmup per arm,D,precision,K, repeat resident dynamics only for at least 0.5s per window with final sync, no scoring or state history. Report inclusive wall throughput over window and peak allocated MiB.",
+    "bootstrap":"Exact paired percentile intervals resampling whole disjoint batches within D and precision, enumerate 8^8 ordered resamples by multinomial counts, left inverse CDF 0.025,0.975 on means of paired changes vs R0-cayley and align-cayley; no pooling seeds, spins, tokens or precisions. Marginal CIs. Also absolute intervals. No improvement claim unless upper endpoint <0.",
+    "norm_tol":1e-5,"drift_ceiling":0.05,
+    "gate":"Per sphere require both precisions finite, max squared-norm defect <1e-5 throughout including K128, K128 NLL no larger than R0-cayley, mean 16->128 RMS logit drift <=0.05 AND strictly lower than R0-cayley for promotion over baseline. For replacement of align-cayley also require no higher NLL and lower drift than it. Report baseline as reference. Require upper paired CI <0 for lower drift, NLL or trapping claims. Kill on any failure, retain negative results. A plateau cure alone requires upper CI<0 for wrong rate vs both R0 and Rplus at K128 matched integrator in both precisions."
+  },
+  "verification":"stdlib rational identities and receipt digest, bounds, gate replay, at least 15 rejected mutations, 3 isolated modes, byte-identical stdout and empty stderr."
+}

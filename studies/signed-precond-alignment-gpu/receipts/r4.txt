@@ -1,0 +1,20 @@
+-I -B exit 0 stdout 491 stderr 0 sha256 c89c619d886be8529b904261126edc33ca8c88e13f64cb868686047061945160
+-I -O -B exit 0 stdout 491 stderr 0 sha256 c89c619d886be8529b904261126edc33ca8c88e13f64cb868686047061945160
+-I -B -W error exit 0 stdout 491 stderr 0 sha256 c89c619d886be8529b904261126edc33ca8c88e13f64cb868686047061945160
+Rejected skew transpose
+Rejected generator order
+Rejected truncated transpose
+Rejected written integral witness
+Rejected limiting inverse
+Rejected center vs decay
+Rejected full implicit VJP
+Rejected off-sphere identity
+Rejected Gram
+Rejected Rplus
+Rejected Rplus tangent
+Rejected plateau and tilt
+Rejected boost
+Rejected tangent continuation
+Rejected radius preservation
+Rejected chart
+R4 PASS, 16/16 source mutations rejected

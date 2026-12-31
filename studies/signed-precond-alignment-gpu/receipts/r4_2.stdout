@@ -1,0 +1,7 @@
+Receipt SHA256 9de84aa71687c5a1b0542c2d91a88f9133af1aa3c9b950958710e531a91f6f42
+Q transpose, VJP, Gram plateau, tilt, stereographic Cayley and boost identities PASS
+Linear gamma=-2 | screen 6/6 | setup gain >=20% 6/6 | matched lag 6/6
+Spin 416 paired evaluations | 6435 count vectors, 16777216 draws | 16/16 plateau contrasts | no alignment promotion
+NVML 256 traces replayed | 0 live bytes | both exits below 50 MiB
+Rejected 44 distinct semantic mutations
+PASS ASTRA-9 receipt verification

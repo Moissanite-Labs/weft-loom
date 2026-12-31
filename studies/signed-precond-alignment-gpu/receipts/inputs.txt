@@ -1,0 +1,3 @@
+256 unique token sequences shared across spheres, 64/64 input hashes reproduced
+65536/65536 prefix labels match independent quaternion action, both adversarial strata verified
+100/100 linear and 156/156 spin timing positions match preregistered permutations
