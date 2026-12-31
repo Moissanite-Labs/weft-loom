@@ -1,14 +1,14 @@
 # Graph wiring vs fixed interconnect: a bounded pilot
 
-This record holds a bounded CPU study of one question: can a model learn the wiring that composes its operators, not only the operators themselves? Fourteen arms ran on sealed synthetic programs with exact replay, a 70-mutant kill suite and three proved theorems. The verdict is no promotion: learned wiring solved 512/512 held-out programs but tied a fixed-interconnect mixture of experts at the same score.
+This record holds a bounded CPU study of one question: can a model learn the wiring that composes its operators, not only the operators themselves? Fourteen arms ran on sealed synthetic programs with exact replay, a 70-mutant kill suite and three proved theorems. The verdict is no promotion: the supervised four-entry cue-to-route table solved 512/512 held-out programs, but the fixed-interconnect mixture of experts (MoE) was an exact emulation, not an independent baseline.
 
 ## Question and status
 
-Does learning the composition graph add held-out accuracy over learning the operators alone, at matched parameter, memory and compute budget? Status: pilot, ran as designed, verdict no promotion. The study answers the wiring part of issue #96 and extends the #65 negative control, where learned rewiring, a fixed tape and retrieval all tied.
+Does learning the composition graph add held-out accuracy over learning the operators alone, at matched parameter, memory and compute budget? Status: pilot, ran as designed, verdict no promotion. The study tests one synthetic realization of the wiring question in issue #96 and extends the #65 negative control, where learned rewiring, a fixed tape and retrieval all tied.
 
 ## Preregistration
 
-The design was sealed before evaluation in [PREREGISTRATION.json](PREREGISTRATION.json); [PREREGISTRATION.sha256](PREREGISTRATION.sha256) carries its digest and the runner pins that digest. The [full report](REPORT.md) records the design, every table and the proofs.
+The author records a local design seal in [PREREGISTRATION.json](PREREGISTRATION.json); [PREREGISTRATION.sha256](PREREGISTRATION.sha256) carries its digest and the runner pins that digest. The seal does not establish an external timestamp or a frozen implementation. The [full report](REPORT.md) records the design, every table and the proofs.
 
 ## How to rerun
 
@@ -52,7 +52,7 @@ The records are synthetic integers with explicit references; no natural language
 
 512 held-out programs per regime over 8 seeds is a bounded pilot: it shows direction, not a law. Budgets are matched within each regime, so no latency or standalone-efficiency claim follows.
 
-The MoE tie means the same evidence supports an equally accurate fixed interconnect, and no architectural priority claim follows. Each transfer winner solved the new codebook but retained 0/128 original-distribution cases, so there is no evidence of consolidation.
+The MoE tie follows from an algebraic identity: the fixed bus and its linear experts implement the same four routes as the learned cue policy. The OOD gate requires a strict win over all five controls, so it could not PASS with this exact emulation. Attribution PASS requires OOD PASS and was therefore also unreachable. Adaptation PASS requires routing-only refitting to beat weight-only refitting on both shifts, but freezing the old operator bank prevents routing-only refitting from recovering its new coefficients under the specified operator-ID relabelling. The required two-shift PASS was inaccessible by design. These PARTIAL verdicts are recorded as specified; they are not independent experimental failures. The comparison does not establish an advantage over an independently fitted MoE or architectural priority. Each transfer winner solved the new codebook but retained 0/128 original-distribution cases, so there is no evidence of consolidation.
 
 ## Disclosure
 

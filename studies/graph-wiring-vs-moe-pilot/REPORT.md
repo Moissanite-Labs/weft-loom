@@ -1,6 +1,6 @@
 # Does learned wiring beat a fixed interconnect?
 
-**No promotion.** The inferred graph and the matched fixed-interconnect mixture of experts (MoE) both solved **512/512** unseen programs. Both also equalled the oracle. The graph beat the modal tape, answer retrieval, plan retrieval and rank-matched random routing on every seed. A learned choice of operations was useful here. This experiment found no additional accuracy from changing the interconnect.
+**No promotion.** The inferred graph and the matched fixed-interconnect mixture of experts (MoE) both solved **512/512** unseen programs. Both also equalled the oracle. The graph beat the modal tape, answer retrieval, plan retrieval and rank-matched random routing on every seed. A learned choice of operations was useful here. The MoE tie is an identity under the specified fixed-bus implementation, rather than an empirical comparison against an independently fitted MoE. The experiment tests a supervised four-entry cue-to-route table, not graph induction from raw language.
 
 [Sealed design](PREREGISTRATION.json) · [Per-seed results](PILOT_RESULTS.json) · [Split audit](DISJOINTNESS_AUDIT.json) · [Exact certificates](THEORY_LEDGER.json) · [Mutation assignments](MUTATIONS.json) · [Replay receipt](R4_RECEIPT.json)
 
@@ -10,6 +10,8 @@
 | OOD generalization gate | PARTIAL | Four confirmed wins out of five. All eight MoE differences are zero |
 | Attribution gate | PARTIAL | Inferred-to-oracle gap 0/512. The same evidence supports an equally accurate MoE |
 | Adaptation gate | PARTIAL | Routing updates won the cue shift and lost the operator shift. Each winning refit lost all 128 source cases |
+
+The OOD gate requires a strict win over every control, yet the MoE exactly emulates the learned routes by construction. Its PASS condition is unreachable in this design, and attribution PASS depends on OOD PASS. Adaptation PASS requires a significant routing-only win on both shifts, but the routing-only arm freezes the old operator bank and cannot recover the new coefficients under operator relabelling. That joint PASS condition is also unreachable for this design. The archived gate decisions and counts are retained; these three PARTIALs should not be interpreted as independent experimental failures or findings about an unconstrained architecture.
 
 ## What was tested
 
@@ -94,13 +96,13 @@ Each arm trains the same 56 scores (16 cue, 16 bank, 24 positional/pooled) plus 
 
 The last four columns cover one 64-case evaluation, also 6720 input tokens. All arms execute every proposal head and one program, even for answer lookup. Matching applies to allocated parameters, memory and executed model operations **within a regime**. The parameters influencing each answer differ. The common work includes unused computations, so no latency or efficient standalone implementation claim follows. Counters are checked against independent shape formulas. Python replays the training scores, nearest neighbor, selected routes and outputs. Batches of 1, 7 and 64 give identical result bytes.
 
-One setup-inclusive pilot check took 2.583 s wall and 2.578 s CPU, with reported peak RSS 51,468 KiB including the compiler process tree. This measurement includes compilation, fixtures, checks and repeated evaluations. Host resource use varies and is outside the deterministic artifacts.
+Host resource use varies and is outside the deterministic artifacts. No independently auditable timing or RSS receipt is included, so no measured timing or memory claim is made here.
 
 ## Exact results
 
 ### 1. The quotient and the schedule model
 
-**The proposed three conditions are neither necessary nor sufficient.** A straight-line machine with enough registers evaluates any finite DAG by topological order, storing each result until its last use. The separating comparison below is a single accumulator, binary updates, no extra constants or register copies, and exactly the leaf occurrences of the unfolded DAG, in any fixed order.
+**The conjunction of two independent register directions across the cut, ordered/noncommutative composition and a genuinely branching graph is neither a necessary nor a sufficient test for single-accumulator separation.** A straight-line machine with enough registers evaluates any finite DAG by topological order, storing each result until its last use. The separating comparison below is a single accumulator, binary updates, no extra constants or register copies, and exactly the leaf occurrences of the unfolded DAG, in any fixed order.
 
 Let T be the truth tables of all terms of that multiset and L those of all left folds. A DAG separates exactly when its table lies in T ∖ L. Equivalently, for each candidate permutation there must be some input on which its fold disagrees. This gives a finite decision procedure and a per-permutation certificate. Compute tables from leaves up by pointwise composition. Induction gives the exact semantics of each node, including shared leaves. Equality of tables is equality on the full finite domain. For several typed operators enumerate the allowed operator orders as well.
 
@@ -116,7 +118,7 @@ For a single law, associativity reduces every term to its ordered fold by induct
 
 Each law is a five-element integer table, equivalently a rational bilinear map on basis vectors with `e_i * e_j = e_((ai+bj) mod 5)`. The verifier compares all 625 assignments. The diamond source carries (x₀,x₂), its two branches compute x₀∗x₁ and x₂∗x₃ with local literals, and the sink combines them in order. Two internal vertices are necessary for a separator of two, so the four-vertex diamond is minimal. Fan-in and depth are two. With zero literals, independent unit inputs give split rank two over the rationals. For both asymmetric laws the two-order readout also has rational secant rank two. Secants compare output differences at unit inputs, without assuming modular reduction is rational-linear.
 
-For (2,1) the balanced coefficients modulo five are (4,2,2,1), while every fold permutes (3,4,2,1). The differing coefficient gives a unit-vector witness. For (2,4), orders 1320 and 2310 work despite meeting all three conditions. Commutative (2,2) still separates. The three-leaf right comb for (2,1) defeats six folds using a single intermediate edge of width one. For the original shared-source subtraction motif the verifier rejects all 12 distinct orders of x,y,x,z. Its scalar source carries only one independent direction. A diamond itself is series-parallel.
+For (2,1) the balanced coefficients modulo five are (4,2,2,1), while every fold permutes (3,4,2,1). The differing coefficient gives a unit-vector witness. For (2,4), orders 1320 and 2310 work despite the two-direction, asymmetric and branching construction. Commutative (2,2) still separates. The three-leaf right comb for (2,1) defeats six folds using a single intermediate edge of width one. For the original shared-source subtraction motif the verifier rejects all 12 distinct orders of x,y,x,z. Its scalar source carries only one independent direction. A diamond itself is series-parallel.
 
 ### 2. Greedy rank and pairwise information
 
@@ -139,7 +141,7 @@ For a closure-valid singleton scored 1/4, an invalid competitor scored 1/2 and t
 
 ## Scope, prior work and verification
 
-[Weft-Loom #96](https://github.com/Moissanite-Labs/weft-loom/issues/96) motivated the bounded study. [Kernels #103](https://github.com/Moissanite-Labs/kernels/issues/103) retains the live 512K graph-memory work. The companion 512K context-calibration run reported 72/72 competing choices, 52 singleton losses and two order flips associated with BF16 batching. This study uses synthetic CPU records and integer replay. It never loaded that model.
+[Weft-Loom #96](https://github.com/Moissanite-Labs/weft-loom/issues/96) motivated the bounded study. [Kernels #103](https://github.com/Moissanite-Labs/kernels/issues/103) retains the live 512K graph-memory work. The companion 512K context-calibration work is not reproduced in this package; its measurements are not used as evidence here. This study uses synthetic CPU records and integer replay. It never loaded that model.
 
 [TokenGT](https://arxiv.org/abs/2207.02505) already tokenizes nodes and edges. [Graphormer](https://arxiv.org/abs/2106.05234) encodes graph structure in attention, and [Longformer](https://arxiv.org/abs/2004.05150) combines local and global attention. [Neural Module Networks](https://arxiv.org/abs/1511.02799) compose learned modules, [sparse MoE](https://arxiv.org/abs/1701.06538) learns conditional expert selection, and [Neural Programmer-Interpreters](https://arxiv.org/abs/1511.06279) learn program execution. [Neural algorithmic reasoning](https://arxiv.org/abs/2105.02761) frames the generalization objective. The contribution here is the bounded comparison and its finite witnesses. No architectural priority claim follows.
 
