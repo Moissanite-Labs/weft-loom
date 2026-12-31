@@ -1,0 +1,126 @@
+{
+  "identical": true,
+  "invalid_cli_exit": 2,
+  "kg": {
+    "KG1": "PASS",
+    "KG2": "PARTIAL",
+    "KG3": "PARTIAL",
+    "KG4": "PARTIAL"
+  },
+  "modes": [
+    {
+      "commands": {
+        "mutate_weft96.py": {
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stdout_bytes": 2952,
+          "stdout_sha256": "26092c317d9cfab5145fbe191836d0e9d1b49236bb7d655d6c344c4e30ecc572"
+        },
+        "run_weft96_pilot.py": {
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stdout_bytes": 60665,
+          "stdout_sha256": "f5b09e67f38fd2f14c06ad3d142069225c460cc427f2cf46c3a70972f661bfdd"
+        },
+        "verify_weft96_theory.py": {
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stdout_bytes": 20658,
+          "stdout_sha256": "75e1c392e0de333a660521ac65c6ff151496ea6cf134072b0ba04ff7786b5c29"
+        }
+      },
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "json_sha256": {
+        "DISJOINTNESS_AUDIT.json": "fcf17d4f4ac3ff104bc8bd5890591cc4136695350a58f7fd2eee211fac5f55e0",
+        "MUTATIONS.json": "26092c317d9cfab5145fbe191836d0e9d1b49236bb7d655d6c344c4e30ecc572",
+        "PILOT_RESULTS.json": "bad9fd7e9fb2560e053b42d6a1d84e74968e6ca537f0c60143245abbe04d76d6",
+        "THEORY_LEDGER.json": "75e1c392e0de333a660521ac65c6ff151496ea6cf134072b0ba04ff7786b5c29"
+      }
+    },
+    {
+      "commands": {
+        "mutate_weft96.py": {
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stdout_bytes": 2952,
+          "stdout_sha256": "26092c317d9cfab5145fbe191836d0e9d1b49236bb7d655d6c344c4e30ecc572"
+        },
+        "run_weft96_pilot.py": {
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stdout_bytes": 60665,
+          "stdout_sha256": "f5b09e67f38fd2f14c06ad3d142069225c460cc427f2cf46c3a70972f661bfdd"
+        },
+        "verify_weft96_theory.py": {
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stdout_bytes": 20658,
+          "stdout_sha256": "75e1c392e0de333a660521ac65c6ff151496ea6cf134072b0ba04ff7786b5c29"
+        }
+      },
+      "flags": [
+        "-I",
+        "-O",
+        "-B"
+      ],
+      "json_sha256": {
+        "DISJOINTNESS_AUDIT.json": "fcf17d4f4ac3ff104bc8bd5890591cc4136695350a58f7fd2eee211fac5f55e0",
+        "MUTATIONS.json": "26092c317d9cfab5145fbe191836d0e9d1b49236bb7d655d6c344c4e30ecc572",
+        "PILOT_RESULTS.json": "bad9fd7e9fb2560e053b42d6a1d84e74968e6ca537f0c60143245abbe04d76d6",
+        "THEORY_LEDGER.json": "75e1c392e0de333a660521ac65c6ff151496ea6cf134072b0ba04ff7786b5c29"
+      }
+    },
+    {
+      "commands": {
+        "mutate_weft96.py": {
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stdout_bytes": 2952,
+          "stdout_sha256": "26092c317d9cfab5145fbe191836d0e9d1b49236bb7d655d6c344c4e30ecc572"
+        },
+        "run_weft96_pilot.py": {
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stdout_bytes": 60665,
+          "stdout_sha256": "f5b09e67f38fd2f14c06ad3d142069225c460cc427f2cf46c3a70972f661bfdd"
+        },
+        "verify_weft96_theory.py": {
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stdout_bytes": 20658,
+          "stdout_sha256": "75e1c392e0de333a660521ac65c6ff151496ea6cf134072b0ba04ff7786b5c29"
+        }
+      },
+      "flags": [
+        "-I",
+        "-B",
+        "-W",
+        "error"
+      ],
+      "json_sha256": {
+        "DISJOINTNESS_AUDIT.json": "fcf17d4f4ac3ff104bc8bd5890591cc4136695350a58f7fd2eee211fac5f55e0",
+        "MUTATIONS.json": "26092c317d9cfab5145fbe191836d0e9d1b49236bb7d655d6c344c4e30ecc572",
+        "PILOT_RESULTS.json": "bad9fd7e9fb2560e053b42d6a1d84e74968e6ca537f0c60143245abbe04d76d6",
+        "THEORY_LEDGER.json": "75e1c392e0de333a660521ac65c6ff151496ea6cf134072b0ba04ff7786b5c29"
+      }
+    }
+  ],
+  "overall": "NO PROMOTION",
+  "sources": {
+    "PREREGISTRATION.json": "57fe364c72a6ffa45b0623e35603051f59f5c681323281d6e3565388b716b6cd",
+    "PREREGISTRATION.sha256": "a2e53af6db55b0ad9f3540c9fcbf2ff984e42bc35b068107917c55b961d11429",
+    "mutate_weft96.py": "755dfaea28e4f03a53023294df414b76d3498dca1b0892a0087d3060573851b2",
+    "run_r4.py": "9cbaf1b7baac28f00dfafdf007ec1638c363c4721b757945bb0bfb52e328d813",
+    "run_weft96_pilot.py": "e52ce352cfcdb75733b1c7ad0d320f226e3c2287917e74510fb230c66bea1077",
+    "verify_weft96_theory.py": "aefcb37c208f90c6ed421b36a7325c33f0a8ccab074aa40e3735f380ede319ba",
+    "weft_cpu.c": "ea124c1b91f5e054df3e32519405d9a22d8b537ef9ef4bb9a24c810c668c6080"
+  },
+  "theory_ast": {
+    "asserts": 0,
+    "division": 0,
+    "floating": 0
+  }
+}

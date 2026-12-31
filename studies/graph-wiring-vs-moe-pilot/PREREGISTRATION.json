@@ -1,0 +1,42 @@
+{
+  "study": "Learned graph wiring versus fixed interconnect, Weft-Loom issue 96, bounded symbolic CPU study",
+  "baseline": "https://github.com/Moissanite-Labs/weft-loom/pull/65",
+  "status": "Design frozen before evaluation. Local record. No accelerator or external model.",
+  "input_sha256": {
+    "design_brief": "24127aa1a68efa9922d35c9e63e56a3a3faa15e00a3366465294432b54f9ca29",
+    "issue96": "ee0b437df2de74bc3ae3afb48721f753b8860750dd3cfe759128f1871f672f7b",
+    "companion_context_calibration_report": "fbac2c6bf4f291d3131a4f908864ea1f0f596e478ba2b9be32f921395c35003c"
+  },
+  "seeds": [101, 211, 307, 401, 503, 601, 701, 809],
+  "counts": {"train": 64, "test": 64, "prefix": 16, "source": 48, "transfer": 16, "retention": 16},
+  "batch_sizes": [1, 7, 64],
+  "population": {
+    "A": "Four-stage path on pairs over Z/17. Add a literal pair each stage, no contests. Train on 64 independent bags per seed and test on nonidentical permutations of those bags. Intentional in-template reuse. Test exact #65 tie pattern, not historical traces.",
+    "B": "Two registers mod 17. Four learned binary operators a*x+y for a=2..5, latent labels permuted per seed. A cue codes straight or exchanged inputs and parallel literal or crossed binary updates. Final double join on both orders. Train k=2,3 with at most one binary stage before readout. Test k=4,5 with consecutive binary stages. Unordered stage expert pairs train 01/23 versus test 02/03/12/13. No test templates in support including transfer. Require two disjoint paths, rank two, fan-in two, every composition.",
+    "provenance": "Each B stage offers two proposals, one revoked via shuffled foreign keys to a terminal. Support uses two hops. Balance two vs three hops and both test depths, shuffle proposals and keys; invalid alternatives carry plausible instructions. No gold status, program or answer in model inputs except oracle wiring. Same raw bytes for all.",
+    "audit": "Pooled train/test collision counts on raw inputs, canonical typed programs, depths and unordered stage pairs. Include both transfer shifts. In-template A bag reuse excluded from OOD gate, require no exact A record overlap."
+  },
+  "arms": ["000","001","010","011","100","101","110","111","fixed","retrieval","plan","random","moe","oracle"],
+  "architecture": {
+    "T": "Raw records or typed span tokens contracting the first link. Retain originals.",
+    "H": "Two dense hard key attention steps or attention with a transitive path mask to terminal status. Prefer surviving proposal, then first. All scans charged.",
+    "W": "Static dataflow or learned cue-conditioned fan-out, ordered fan-in and bank reuse. Fixed factorial uses canonical straight literal path. Primary 111.",
+    "controls": "Use strongest provenance inputs. fixed learns modal routing tape by position and pooled fallback. retrieval returns 1-NN training answer, plan rebinds nearest training routing tape cyclically. Distance includes order-invariant literal content and instruction features. random samples valid full-rank routes. moe uses a learned top-1 cue gate with fixed full-register inputs and linear experts, allowing emulation, with contracted records and dense attention. oracle gets true choices and routes, same learned bank.",
+    "fit": "Trace supervised, online integer votes for route class and for modular coefficient consistent with local input/output pairs. Four by four tables, static prior and 64-example training memory fitted for all. No test fitting. Deterministic first maximum.",
+    "budget": "Identical fixed-size integer machine and full training pass per arm. Run all proposal heads (including token construction, closure, memory scan and controller) then select before one execution. Charge even unused work, including execution for answer retrieval. No extra gold access outside oracle. Report measured kernel counts, all trained state, bytes including scratch, FLOPs (integer only), active vs allocated limitations and setup-inclusive runtime separately. Equality concerns executed model operations and allocated model memory, not wall time or host RSS."
+  },
+  "outcomes": {
+    "primary": "Exact pair accuracy on 512 B tests; 111 only, versus fixed, retrieval, plan, random, moe. No post hoc substitution.",
+    "statistics": "Report paired per-seed counts, pooled differences, seed range and exact two-sided sign probabilities dropping ties (all ties p=1), Holm family 5 at 1/20. Same tests, family 2, for transfer.",
+    "attribution": "All factorial contrasts: on minus off averaged over other axes, two- and three-way differences of differences. Compare oracle gap and feature-matched MoE. Partition errors in order: nearest answer, first incorrect provenance choice, wrong route, bank/readout. Score both depths and link lengths.",
+    "secondary": "Paired proposal reversal stability, exact confidence calibration error for deterministic point predictions, 16 vs 64 training cases, 16 fresh source-distribution retention cases for transfer. Report setup-inclusive single-run CPU/wall and peak RSS outside deterministic JSON.",
+    "adaptation": "Two separate B transfers, identical 48 pretrain plus 16 support from training family. Relabel cue alphabet by xor 1 or operator alphabet by xor 1 on support and OOD; no changes to targets. Refit only 16 routing scores with frozen bank vs only 16 bank scores with frozen routing. Match support and updates, freeze other learned state. Compare on novel compositions, report both shifts, no pooling to hide reversals."
+  },
+  "gates": {
+    "integrity": "Require no collisions, A 111/fixed/retrieval each 512, budgets equal, batch replay identical, theory AST clean, 100% assigned mutation kills and 3-mode byte parity.",
+    "ood_generalization": "Require 111 strictly ahead of all five controls on B and all Holm tests significant. PARTIAL for some confirmed wins but any tie/loss or unconfirmed comparison, FAIL for no confirmed wins.",
+    "attribution": "Require the OOD generalization gate to pass without oracle, oracle >= 111, positive W main effect and all attribution diagnostics. PARTIAL if above fixed but no unique advantage over feature-matched controls, otherwise FAIL.",
+    "adaptation": "PASS if fast wiring significantly beats parameter-only on both shifts, PARTIAL if only one, otherwise FAIL.",
+    "overall": "PASS only for all four PASS. Otherwise no promotion."
+  }
+}

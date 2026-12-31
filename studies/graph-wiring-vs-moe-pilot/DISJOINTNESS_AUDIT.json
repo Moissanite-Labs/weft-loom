@@ -1,0 +1,124 @@
+{
+  "checks": {
+    "A_order": {
+      "conflicts": 0,
+      "held_out": 512,
+      "held_out_sha256": "6fdf99b2232a93aa95ceb4ae482e4d4b043f6053ec3441b23126ebd6d9df25c1",
+      "support": 512,
+      "support_sha256": "cbbc6a8d1123c87a51d534195a01d6cce82ed19081a48ef2d8cc1e33b7fb9c1b"
+    },
+    "A_raw": {
+      "conflicts": 0,
+      "held_out": 512,
+      "held_out_sha256": "82fb742741d673d8f0ae597cf596629d46bea00e263973eae87333d8cfc036f4",
+      "support": 512,
+      "support_sha256": "ae6491b8bd50c2a9dccd248c03f927163b2ad377101628f9ab10bc30fd249f88"
+    },
+    "B_depth": {
+      "conflicts": 0,
+      "held_out": 2,
+      "held_out_sha256": "10f3a96eb4c36e3c196fe4942f277586ed60cd09089955673f4184b19cad0f4f",
+      "held_out_values": [
+        5,
+        6
+      ],
+      "support": 2,
+      "support_sha256": "8b7b107a992d772e5e62dcab5b6c65740383bb5867ec971da05afb97d843b14f",
+      "support_values": [
+        3,
+        4
+      ]
+    },
+    "B_pairs": {
+      "conflicts": 0,
+      "held_out": 4,
+      "held_out_sha256": "52a94db09e053fd72753d5ce62676500252cb920f1a0cec1caccd8e833dfb28b",
+      "held_out_values": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "support": 2,
+      "support_sha256": "fa869177f7ddc1c1b9dc596f5470262e2c2410bc1fdeaee41d0c2f6fc719e22a",
+      "support_values": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "B_program": {
+      "conflicts": 0,
+      "held_out": 512,
+      "held_out_sha256": "7219fef7cd855ae1d4afdcff8629638ca4d4478547909057881d8db03ff34ec8",
+      "support": 571,
+      "support_sha256": "70b2765d9e4ca5f71604eb38058e9310b4309255cb06e079e39f22f3cec19b35"
+    },
+    "B_raw": {
+      "conflicts": 0,
+      "held_out": 1536,
+      "held_out_sha256": "cfaca6392656f0ad6ddb784ef0e8cc3fe5113a8735fef414a19cdf818fc9cedf",
+      "support": 896,
+      "support_sha256": "414f7ba4044d9c5dc5efc03eeddafed614c38ce54f0d4c5832da9b7473d53fb9"
+    },
+    "B_semantic_pairs": {
+      "conflicts": 0,
+      "held_out": 4,
+      "held_out_sha256": "ef272c91cda1ded9afdcab2dd9df999e15c942e65801838c19194bd36a95d71f",
+      "held_out_values": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "support": 2,
+      "support_sha256": "a9a9ac1e2b3f6c78da4c98f1926a0ddbf6261bcc99aa70937e4160b385b7deb1",
+      "support_values": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    }
+  },
+  "conflicts": 0,
+  "counts": {
+    "B_ood": 1536,
+    "B_support": 896
+  },
+  "intentional_A_bag_reuse": 512,
+  "seal": "57fe364c72a6ffa45b0623e35603051f59f5c681323281d6e3565388b716b6cd"
+}
