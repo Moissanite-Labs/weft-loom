@@ -1,9 +1,14 @@
-"""Check the sealed study on another compiler without rewriting historical receipts."""
+"""Tight comparison of archived measurements, not a portable FP32 guarantee.
+
+Known pass: g++ 14.2.0 / glibc 2.41. Known failure: g++ 13.3.0 / glibc 2.39
+(sphere tanhf drift). Preserve a hard failure when numeric tolerance is exceeded.
+"""
 from pathlib import Path
 import hashlib
 import importlib.util
 import json
 import math
+import platform
 import subprocess
 import sys
 
@@ -48,6 +53,7 @@ def check():
     need(got.keys()==old.keys(), 'CPU receipt keys')
     print('archived compiler:', old['compiler'])
     print('current compiler:', got['compiler'])
+    print('current libc:', platform.libc_ver())
     need(isinstance(got['raw_sha256'],str) and len(got['raw_sha256'])==64,
          'current raw SHA-256')
     for field in old:

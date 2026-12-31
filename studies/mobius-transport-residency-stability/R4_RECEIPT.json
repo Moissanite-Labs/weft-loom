@@ -21,7 +21,7 @@
   ],
   "files": {
     "CPU_RECEIPT.json": "8a792d52e3d8290fe31a2a1cd409c3e2433189ee093c94edf6673153a0ad83af",
-    "REPORT.md": "3938fa8627b702bc239f27e1bc9d8a018d494d6b50fd2a4863459032181d6841",
+    "REPORT.md": "fbbfbbc748aa7716bfc21caf5a0fcd3379bb9b7fbdd01e9907502a50df628135",
     "cpu_study.cpp": "993c31852d934e140455cd722b3222dbc8aa489b79ded65e313438d0b013b4ff",
     "mutate_spinorflow_convergence.py": "7a388142a49b4e4b86f93674de16f58d0ff2b1026ea1ad9ad83e6271e9683083",
     "run_cpu_ablation.py": "d53197b40040e12da6845079e99b9d2416abf5ac57d2c1ddb13960a599df8150",
