@@ -1,0 +1,46 @@
+/-
+Transitive axiom audit for XsaBodywashCplmNeoloopCore.
+Uses #print axioms for every theorem to catch indirect dependencies.
+-/
+
+import XsaBodywashCplmNeoloopCore
+
+open XsaBodywashCplmNeoloop
+
+#print axioms XsaBodywashCplmNeoloop.t1_collinear_annihilation
+#print axioms XsaBodywashCplmNeoloop.t1_noncollinear_aggregate
+#print axioms XsaBodywashCplmNeoloop.t1_nonspan_survives
+#print axioms XsaBodywashCplmNeoloop.t1_gate_zero_identity
+#print axioms XsaBodywashCplmNeoloop.t4_total_slots
+#print axioms XsaBodywashCplmNeoloop.t4_layer15_visits
+#print axioms XsaBodywashCplmNeoloop.t4_layer23_visits
+#print axioms XsaBodywashCplmNeoloop.t4_layer31_visits
+#print axioms XsaBodywashCplmNeoloop.t4_core_triple
+#print axioms XsaBodywashCplmNeoloop.t4_outer_single
+#print axioms XsaBodywashCplmNeoloop.t4_kv_ratio
+#print axioms XsaBodywashCplmNeoloop.t4_kv_32k
+#print axioms XsaBodywashCplmNeoloop.t4_kv_512k
+#print axioms XsaBodywashCplmNeoloop.c1_deadbeat_1
+#print axioms XsaBodywashCplmNeoloop.c1_deadbeat_2
+#print axioms XsaBodywashCplmNeoloop.c1_deadbeat_3
+#print axioms XsaBodywashCplmNeoloop.c1_neutral_1
+#print axioms XsaBodywashCplmNeoloop.c1_neutral_2
+#print axioms XsaBodywashCplmNeoloop.c1_neutral_3
+#print axioms XsaBodywashCplmNeoloop.c1_expanding_1
+#print axioms XsaBodywashCplmNeoloop.c1_expanding_2
+#print axioms XsaBodywashCplmNeoloop.c1_expanding_3
+#print axioms XsaBodywashCplmNeoloop.c1_period2_1
+#print axioms XsaBodywashCplmNeoloop.c1_period2_2
+#print axioms XsaBodywashCplmNeoloop.c1_period2_3
+#print axioms XsaBodywashCplmNeoloop.c1_contraction_int
+#print axioms XsaBodywashCplmNeoloop.t5_symmetric_eigenvector_commutes
+#print axioms XsaBodywashCplmNeoloop.t5_nonsymmetric_counterexample
+#print axioms XsaBodywashCplmNeoloop.t5_symmetric_noneigenvector
+#print axioms XsaBodywashCplmNeoloop.t2_decomposition_instance
+#print axioms XsaBodywashCplmNeoloop.t1_universal_canonical
+#print axioms XsaBodywashCplmNeoloop.t1_universal_gate
+#print axioms XsaBodywashCplmNeoloop.c1_universal_deadbeat_1
+#print axioms XsaBodywashCplmNeoloop.c1_universal_deadbeat_2
+#print axioms XsaBodywashCplmNeoloop.c1_universal_neutral_2
+#print axioms XsaBodywashCplmNeoloop.c1_universal_neutral_3
+#print axioms XsaBodywashCplmNeoloop.t5_universal_diagonal
