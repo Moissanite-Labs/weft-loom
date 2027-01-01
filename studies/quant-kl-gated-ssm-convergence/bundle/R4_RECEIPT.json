@@ -1,0 +1,53 @@
+{
+  "asserts": 0,
+  "clean_room": "PASS",
+  "exact_float_literals": 0,
+  "files": {
+    "DESIGN.md": "0b2afe8bb8f65cbbbac9e33533f749f631056a6c572f3388d90916a076cd15c3",
+    "MANUSCRIPT.md": "8976e359528b7e39700a68429e8d00b42d57f1a2bfd1463402c6a2f576e6e1e2",
+    "STUDY_REPORT.md": "c691d1763665424bc8f782f6d173036494c46dc3c1fa4ef2aabfe1b647aa3089",
+    "assemble.py": "7ab269def02fb3ab802b521385383acb819b3b105eaf7db26d92b6e90775c5b2",
+    "exact.py": "539cc4398a0f5a171edccfbd6795e2e4d18c1e5d1b1f67c1a8bee65b04be6da6",
+    "gpu_results.json": "d34da1ab578dd7ea345dac8af751bd86f9f02ba72c2c18e6ddd97ca39833fc76",
+    "gpu_validate_nvidia_convergence.py": "9bcde7b6ad20ac34ae0c05806e4713ff9c8adfb8f1ea62efe4f33c5b9f4025e1",
+    "independent_checks.py": "d1d4bbac62928c757794fdcb1cde9ece5fb51a4d92ac359824300460885fe940",
+    "mutate_nvidia_convergence.py": "215f4520d718d272fd39d30bc1d8cdea1e25d90b48afc59c607bf4dd58fc9020",
+    "nvidia_convergence_certificates.json": "e21cf6c4ed5395d57d4869ebd1daf8aca913aeeb136f921b3c66c7bc96da9456",
+    "report.py": "9e33bfb888108867d30b646614761660293b5e7cd1dd47352248bd63108963b9",
+    "run_r4.py": "990064a553f31154ff05b881b2a842c3c7ac66c2cbaf4ee966016335bb3e2e60",
+    "verify_nvidia_convergence.py": "baf41fac0523ab324813a4108c59dc490aa56671e90148dd01d65bbdfd676391"
+  },
+  "gpu_sha256": "d34da1ab578dd7ea345dac8af751bd86f9f02ba72c2c18e6ddd97ca39833fc76",
+  "modes": [
+    {
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "mutation": "mutants=212 killed=212 survivors=0 misattributions=0 exception_only=0 inputs=176 sources=36",
+      "verify": "PASS exact=10 policies=150 checkpoints=24 documents=2 decisions=31 custody=d34da1ab578dd7ea345dac8af751bd86f9f02ba72c2c18e6ddd97ca39833fc76"
+    },
+    {
+      "flags": [
+        "-I",
+        "-B",
+        "-O"
+      ],
+      "mutation": "mutants=212 killed=212 survivors=0 misattributions=0 exception_only=0 inputs=176 sources=36",
+      "verify": "PASS exact=10 policies=150 checkpoints=24 documents=2 decisions=31 custody=d34da1ab578dd7ea345dac8af751bd86f9f02ba72c2c18e6ddd97ca39833fc76"
+    },
+    {
+      "flags": [
+        "-I",
+        "-B",
+        "-W",
+        "error"
+      ],
+      "mutation": "mutants=212 killed=212 survivors=0 misattributions=0 exception_only=0 inputs=176 sources=36",
+      "verify": "PASS exact=10 policies=150 checkpoints=24 documents=2 decisions=31 custody=d34da1ab578dd7ea345dac8af751bd86f9f02ba72c2c18e6ddd97ca39833fc76"
+    }
+  ],
+  "pycache": 0,
+  "schema": 2,
+  "usage": 8
+}
