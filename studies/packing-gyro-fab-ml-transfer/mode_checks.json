@@ -1,0 +1,69 @@
+{
+  "byte_identical": true,
+  "cpu_only": true,
+  "modes": [
+    {
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "sha256": {
+        "blocks.csv": "d6a1cf883ab40c382bd5d4be6c18e0754d605f4305f7d28da9740ae55cb90e67",
+        "contrasts.csv": "3a7734a9727e8abb30b6ac9e75ae0035c097def11d8a2c6830c710ac6869804a",
+        "edits.csv": "3a9b065238f3f3405bb9c3b8802a59c7cba2e5d2d9d4cbe8f87a2b288e512cf6",
+        "guards.csv": "bd8cc74a9add93032d21fdd5dd481ef007c2058f7f084bd9baae5c863403322b",
+        "lookup.csv": "ffd1f6e03a2db7d02e52bf622e537488beff60890500af06dcc67274055d60ee",
+        "oracle_replay.txt": "501dd925483abfa527a3aeca552345dbe2a85ea34d099a0dda7e8b29df444047",
+        "packing.csv": "c19c8c47e8ec9cc9aefa997eaf79a13c46c15020dced93148aae1e379e83c82e",
+        "pairs.csv": "a81455b622f9974579acffc127de4acccfdc41c0c65dc6c91840126ebca3b33d",
+        "phases.csv": "7d1a9cc6a9108b28409fa8865f460d7860877fb4342418b09d9df850df5aeb6a",
+        "quantization.csv": "04402b3dfb63fff0e25abf44b383d9b2681d9d0c2c59a0bdb437f88eb5b7992c",
+        "steps.csv": "27aadfe15e57576c41c0cb12302486766ddc9828678a4af6b9bee05a102659a5",
+        "study_stdout": "2d96d4efd794e64a54d605ffcef592ccea08e8b7160b5588ad06ba14a592a819"
+      }
+    },
+    {
+      "flags": [
+        "-I",
+        "-O",
+        "-B"
+      ],
+      "sha256": {
+        "blocks.csv": "d6a1cf883ab40c382bd5d4be6c18e0754d605f4305f7d28da9740ae55cb90e67",
+        "contrasts.csv": "3a7734a9727e8abb30b6ac9e75ae0035c097def11d8a2c6830c710ac6869804a",
+        "edits.csv": "3a9b065238f3f3405bb9c3b8802a59c7cba2e5d2d9d4cbe8f87a2b288e512cf6",
+        "guards.csv": "bd8cc74a9add93032d21fdd5dd481ef007c2058f7f084bd9baae5c863403322b",
+        "lookup.csv": "ffd1f6e03a2db7d02e52bf622e537488beff60890500af06dcc67274055d60ee",
+        "oracle_replay.txt": "501dd925483abfa527a3aeca552345dbe2a85ea34d099a0dda7e8b29df444047",
+        "packing.csv": "c19c8c47e8ec9cc9aefa997eaf79a13c46c15020dced93148aae1e379e83c82e",
+        "pairs.csv": "a81455b622f9974579acffc127de4acccfdc41c0c65dc6c91840126ebca3b33d",
+        "phases.csv": "7d1a9cc6a9108b28409fa8865f460d7860877fb4342418b09d9df850df5aeb6a",
+        "quantization.csv": "04402b3dfb63fff0e25abf44b383d9b2681d9d0c2c59a0bdb437f88eb5b7992c",
+        "steps.csv": "27aadfe15e57576c41c0cb12302486766ddc9828678a4af6b9bee05a102659a5",
+        "study_stdout": "2d96d4efd794e64a54d605ffcef592ccea08e8b7160b5588ad06ba14a592a819"
+      }
+    },
+    {
+      "flags": [
+        "-I",
+        "-B",
+        "-W",
+        "error"
+      ],
+      "sha256": {
+        "blocks.csv": "d6a1cf883ab40c382bd5d4be6c18e0754d605f4305f7d28da9740ae55cb90e67",
+        "contrasts.csv": "3a7734a9727e8abb30b6ac9e75ae0035c097def11d8a2c6830c710ac6869804a",
+        "edits.csv": "3a9b065238f3f3405bb9c3b8802a59c7cba2e5d2d9d4cbe8f87a2b288e512cf6",
+        "guards.csv": "bd8cc74a9add93032d21fdd5dd481ef007c2058f7f084bd9baae5c863403322b",
+        "lookup.csv": "ffd1f6e03a2db7d02e52bf622e537488beff60890500af06dcc67274055d60ee",
+        "oracle_replay.txt": "501dd925483abfa527a3aeca552345dbe2a85ea34d099a0dda7e8b29df444047",
+        "packing.csv": "c19c8c47e8ec9cc9aefa997eaf79a13c46c15020dced93148aae1e379e83c82e",
+        "pairs.csv": "a81455b622f9974579acffc127de4acccfdc41c0c65dc6c91840126ebca3b33d",
+        "phases.csv": "7d1a9cc6a9108b28409fa8865f460d7860877fb4342418b09d9df850df5aeb6a",
+        "quantization.csv": "04402b3dfb63fff0e25abf44b383d9b2681d9d0c2c59a0bdb437f88eb5b7992c",
+        "steps.csv": "27aadfe15e57576c41c0cb12302486766ddc9828678a4af6b9bee05a102659a5",
+        "study_stdout": "2d96d4efd794e64a54d605ffcef592ccea08e8b7160b5588ad06ba14a592a819"
+      }
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+== Foundation source digests
+companion.sha256: OK
+PackingGyroFab/Basic.lean: OK
+PackingGyroFab/Bearing.lean: OK
+PackingGyroFab/Channel.lean: OK
+PackingGyroFab/Checker.lean: OK
+PackingGyroFab/Examples.lean: OK
+PackingGyroFab/Fabrication.lean: OK
+PackingGyroFab/Flip.lean: OK
+PackingGyroFab/Golden.lean: OK
+PackingGyroFab/GoldenGaps.lean: OK
+PackingGyroFab/Kissing.lean: OK
+PackingGyroFab/Lattice.lean: OK
+PackingGyroFab/Rigid.lean: OK
+PackingGyroFab/Rotation.lean: OK
+PackingGyroFab/Sight.lean: OK
+PackingGyroFab/Solid.lean: OK
+PackingGyroFab/Tool.lean: OK
+== Study sources
+6c8715767d260e5d4c46f3888d28cc6a700f81d3788f7915d7bb7e3c9683de4a  lakefile.lean
+8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205  lean-toolchain
+673b0223fe5a725d7825e3b69cb20d0cb1f96206849fa23460b67bd0e9d92a62  lake-manifest.json
+436c0cf3a3521b321b6968a7d572215786810e2882e238084bf08ad47bd00763  PackingGyroFab.lean
+b4dfa6bf632fb3e2b068131097d62b4daa836e52422c3298343c87ec1f637884  Transfer.lean
+a7e25cb424c0bfdb0fa1b82fcf5c5f2c739516d4e21a74888ad7e76658eea3fb  Transfer/Editing.lean
+5ab2b0db5592e2c6d06bd3c7bce095269318c63351e023110821799c07e789cc  Transfer/Phase.lean
+91c7746a0a7c9a780fafdba034d2f05d0b524fb7afe22badb25cf75127b06e2d  Transfer/Quantization.lean
+40df684fc3a5f46185cb624bc6f652d916cd17436e80dc0c37ee18018b1b79ac  Transfer/Updates.lean
+== Toolchain
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+== lake build --wfail
+Build completed successfully (49 jobs).
+Built PackingGyroFab
+Built PackingGyroFab.Basic
+Built PackingGyroFab.Bearing
+Built PackingGyroFab.Channel
+Built PackingGyroFab.Checker
+Built PackingGyroFab.Examples
+Built PackingGyroFab.Fabrication
+Built PackingGyroFab.Flip
+Built PackingGyroFab.Golden
+Built PackingGyroFab.GoldenGaps
+Built PackingGyroFab.Kissing
+Built PackingGyroFab.Lattice
+Built PackingGyroFab.Rigid
+Built PackingGyroFab.Rotation
+Built PackingGyroFab.Sight
+Built PackingGyroFab.Solid
+Built PackingGyroFab.Tool
+Built Transfer
+Built Transfer.Editing
+Built Transfer.Phase
+Built Transfer.Quantization
+Built Transfer.Updates
+warnings 0
+== leanchecker --fresh Transfer
+kernel replay passed
+== axioms
+'PackingGyroFab.BearingCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Body.Ordered.alpha_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Body.Ordered.beta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.BodyCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.BuildCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Buildable.mono' does not depend on any axioms
+'PackingGyroFab.Built.in_cones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Built.leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Built.union' does not depend on any axioms
+'PackingGyroFab.CavityCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ContactsCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.CornerCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Cut.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.CutCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Dir.cell_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Dir.ext_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Dir.height_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Dir.left_cell' does not depend on any axioms
+'PackingGyroFab.Dir.mem_all' depends on axioms: [propext]
+'PackingGyroFab.Dir.side_cell' does not depend on any axioms
+'PackingGyroFab.EnergyCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Examples.any_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Examples.ball_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Examples.below_root_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Examples.cage_is_not_the_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Examples.diameters_overcount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Examples.friction_leaves_first_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Examples.joined_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Examples.open_but_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Examples.quarter_turn_beats_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Examples.ratio_jumps_after_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Examples.three_eighths_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.FlipCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.FlipData.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.FloorCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.GapsCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Golden.closest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Golden.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Golden.distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Golden.le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Golden.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Golden.spot_fib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Golden.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Held.mono' does not depend on any axioms
+'PackingGyroFab.HiddenCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.HybridCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.IsGap.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.LatticeCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.MissCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Nearest.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Nearest.gap_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Nearest.gap_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Nearest.gap_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Nearest.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Nearest.ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Nearest.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.OverhangCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.PolygonCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.abs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.abs_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.abs_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.abs_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.im_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.im_conj' does not depend on any axioms
+'PackingGyroFab.Quad.im_intCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.im_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.im_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.im_neg' does not depend on any axioms
+'PackingGyroFab.Quad.im_ofRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.im_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.im_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.im_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.im_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.intCast_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.intCast_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.intCast_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.intCast_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.intCast_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.intCast_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.intCast_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.inv_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.le_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.mul_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.mul_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.mul_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.mul_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.mul_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.natCast_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.norm_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.norm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.norm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.ofRat_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.ofRat_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.ofRat_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.ofRat_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.ofRat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.pos_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.pos_add_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.pos_add_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.pos_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.pos_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.pos_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.pow_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.re_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.re_conj' does not depend on any axioms
+'PackingGyroFab.Quad.re_intCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.re_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.re_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.re_neg' does not depend on any axioms
+'PackingGyroFab.Quad.re_ofRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.re_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.re_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.re_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.re_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.root_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.root_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.sub_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.sub_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Quad.zero_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.RingCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Slope.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.SpinCert.runs_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.SpinCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Spread.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.UnitCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.Walk.trans' does not depend on any axioms
+'PackingGyroFab.ZPhi.a_add' does not depend on any axioms
+'PackingGyroFab.ZPhi.a_intCast' does not depend on any axioms
+'PackingGyroFab.ZPhi.a_mul' does not depend on any axioms
+'PackingGyroFab.ZPhi.a_natCast' does not depend on any axioms
+'PackingGyroFab.ZPhi.a_neg' does not depend on any axioms
+'PackingGyroFab.ZPhi.a_one' does not depend on any axioms
+'PackingGyroFab.ZPhi.a_sub' does not depend on any axioms
+'PackingGyroFab.ZPhi.a_zero' does not depend on any axioms
+'PackingGyroFab.ZPhi.b_add' does not depend on any axioms
+'PackingGyroFab.ZPhi.b_intCast' does not depend on any axioms
+'PackingGyroFab.ZPhi.b_mul' does not depend on any axioms
+'PackingGyroFab.ZPhi.b_natCast' does not depend on any axioms
+'PackingGyroFab.ZPhi.b_neg' does not depend on any axioms
+'PackingGyroFab.ZPhi.b_one' does not depend on any axioms
+'PackingGyroFab.ZPhi.b_sub' does not depend on any axioms
+'PackingGyroFab.ZPhi.b_zero' does not depend on any axioms
+'PackingGyroFab.ZPhi.conj_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ZPhi.conj_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ZPhi.mul_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ZPhi.norm_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ZPhi.norm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ZPhi.phi_sq' does not depend on any axioms
+'PackingGyroFab.ZPhi.unit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ZPhi.val_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ZPhi.val_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ZPhi.val_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ZPhi.val_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.a2_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.abs_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.abs_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ahead_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ahead_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.all_dirs' depends on axioms: [propext]
+'PackingGyroFab.alt_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.alt_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.alt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.armed_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.armed_needs_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.armed_not_machinable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ball_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ball_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ball_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ball_needs_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ball_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.balls_disjoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.bcc_over_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.bcc_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.bell_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.bell_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.bell_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.between_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.between_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.between_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.between_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.between_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.binet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.buildFaults_nil' depends on axioms: [propext]
+'PackingGyroFab.building_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cage_below_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cassini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cast_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cast_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cast_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cavityFaults_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.chord_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.circle_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.circle_is_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.clear_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cleared_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cleared_anti' does not depend on any axioms
+'PackingGyroFab.cleared_beside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cleared_outside' does not depend on any axioms
+'PackingGyroFab.cleared_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cone_built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.conj_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.connected_but_unreachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.contacts_do_not_order_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.convex_may_need_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.coordinate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.corner_clears_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.corner_counts' does not depend on any axioms
+'PackingGyroFab.corner_remains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cot_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.crossings_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.crossings_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.crossings_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.cutting_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.d4_over_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.d4_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.disc_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.disc_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.disc_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.disc_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.disc_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.div_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.dot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.drill_clears_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.dvd_of_sq' depends on axioms: [propext]
+'PackingGyroFab.edge_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.edge_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.elbow_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.elbow_two_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.elbow_unseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.enclosed_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.enclosed_not_machinable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.enclosed_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.enclosed_unseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.energy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.epicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.eps_fibStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.eps_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.equal_steps_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.equator_not_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.euler_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.euler_reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.excursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.explicit_step_drifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fading_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fcc_over_bcc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fcc_over_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fcc_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fibN_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fibN_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fibN_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fibStep_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_error_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_error_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_error_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_error_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fib_succ' does not depend on any axioms
+'PackingGyroFab.fib_unit_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fibonacci_fraction_two_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fibonacci_two_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.field_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.flip_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.flip_halfway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.flip_is_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.flip_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.floor_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.form_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.form_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.four_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fraction_has_no_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.fraction_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.friction_on_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.friction_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.friction_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.friction_strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.golden_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.golden_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.golden_conj_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.golden_finitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.golden_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.golden_floor_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.golden_gap_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.golden_never_best_for_known_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.golden_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.golden_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.golden_versus_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.height_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.heldBy_iff' does not depend on any axioms
+'PackingGyroFab.hexagon_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.hexagonal_densest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.hexagonal_over_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.holds_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.holds_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.hybrid_of_buildable' does not depend on any axioms
+'PackingGyroFab.hybrid_of_machinable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.inner_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.inner_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.intCast_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.intCast_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.int_sq_nonneg' depends on axioms: [propext]
+'PackingGyroFab.int_sq_pos' depends on axioms: [propext]
+'PackingGyroFab.inv_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.inverse_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.jack_machinable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.jack_needs_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.kissing_numbers' does not depend on any axioms
+'PackingGyroFab.le_div_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.le_of_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.le_of_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.left_shift' does not depend on any axioms
+'PackingGyroFab.length_le_of_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.level_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.line_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.linear_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.linearization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.loose_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.loss_is_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.lt_of_sq_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.lt_or_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.machinable_iff_union' does not depend on any axioms
+'PackingGyroFab.machinable_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.major_axis_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.major_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.mem_around' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.mem_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.mem_cornerRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.mem_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.middle_axis_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.middle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.minor_axis_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.minor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.miss_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.miss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.moments_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.mul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.mul_le_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.mul_lt_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.mul_self_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.nearest_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.need_nil' depends on axioms: [propext]
+'PackingGyroFab.never_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.no_body_one_two_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.no_slip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.nonsquare_of_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.not_buildable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.one_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.one_past_fibonacci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.orbit_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.overhangFaults_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.part_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.part_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.pell_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.pell_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.pell_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.pell_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.phi_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.planar_kissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.plane_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.plate_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.plate_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.plate_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.pocket_needs_building' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.principal_spin_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.prism_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.probe_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.processes_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.product_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.quotient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.quotient_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.rat_mul_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ray_clears_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.ray_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.regular_hexagon_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.root_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.root_two_conj_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.root_two_finitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.root_two_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.root_two_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.root_two_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.rules_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sagitta_halving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.second_pass' does not depend on any axioms
+'PackingGyroFab.seen_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.self_mul_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.self_mul_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.settles_on_major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.shift_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.short_elbow_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.shortest_of_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.side_shift' does not depend on any axioms
+'PackingGyroFab.sixty_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.slip_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.slope_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.small_pow_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.smooth_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.smooth_corner_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.spot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.spot_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.spot_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.spot_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.spot_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sq_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sq_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sq_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sq_smono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.step_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sum_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sum_congr' depends on axioms: [propext, Quot.sound]
+'PackingGyroFab.sum_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sum_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.tally_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.tally_congr' does not depend on any axioms
+'PackingGyroFab.tally_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.tally_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.tally_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.three_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.tilt_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.top_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.top_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.total_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.turn_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.turn_rate_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.turn_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.turning_helps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.two_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.vault_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.vault_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.vaulted_buildable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.walk_of_linked' does not depend on any axioms
+'PackingGyroFab.wave_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.within_extent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.z2_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.z3_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingGyroFab.z4_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Editing.cavity_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Editing.corner_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Editing.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Editing.cut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Editing.elbow_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Editing.hidden_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Editing.hybrid_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Editing.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Editing.rank_one_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Editing.separated_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Editing.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Phase.eighth_slot_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Phase.gap_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Phase.grid_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Phase.insertion_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Phase.known_and_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Phase.ninth_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Phase.return_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Quantization.finite_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Quantization.guard_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Quantization.midpoint_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Quantization.planar_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Quantization.residual_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Quantization.six_contact_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Quantization.strict_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Quantization.table_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Updates.cayley_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Updates.control_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Updates.damping_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Updates.drift_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Updates.fading_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Updates.meridian_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Updates.opposite_readouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Updates.stalled_meridian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.Updates.three_step_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+== theorems per module
+0 PackingGyroFab.lean
+0 Transfer.lean
+82 PackingGyroFab/Basic.lean
+16 PackingGyroFab/Bearing.lean
+8 PackingGyroFab/Channel.lean
+32 PackingGyroFab/Checker.lean
+11 PackingGyroFab/Examples.lean
+21 PackingGyroFab/Fabrication.lean
+28 PackingGyroFab/Flip.lean
+72 PackingGyroFab/Golden.lean
+29 PackingGyroFab/GoldenGaps.lean
+12 PackingGyroFab/Kissing.lean
+36 PackingGyroFab/Lattice.lean
+27 PackingGyroFab/Rigid.lean
+16 PackingGyroFab/Rotation.lean
+22 PackingGyroFab/Sight.lean
+25 PackingGyroFab/Solid.lean
+17 PackingGyroFab/Tool.lean
+11 Transfer/Editing.lean
+7 Transfer/Phase.lean
+8 Transfer/Quantization.lean
+9 Transfer/Updates.lean
+== summary
+modules 22
+theory theorems 454
+transfer theorems 35
+theorems 489
+theorems without any axiom 40
+theorems without Classical.choice 48
+constants audited 4310
+compiler copies outside the logic 25
+axioms used: Classical.choice Quot.sound propext
+all checks passed
