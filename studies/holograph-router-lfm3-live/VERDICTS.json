@@ -1,0 +1,49 @@
+{
+  "E3": {
+    "fuzz": {
+      "elements": 1927168000,
+      "fallback": 448,
+      "mismatch": 0,
+      "n": 512,
+      "wrong_dispatch": 0
+    },
+    "gate3a": "PASS",
+    "gate3b": "PASS",
+    "gate3c": "PASS",
+    "structured": {
+      "base_J": 12.13982640944935,
+      "base_contrasts": 2,
+      "base_flips": 53,
+      "base_ms": 152.59403928660714,
+      "base_ok": 275,
+      "base_qWh": 296.54460274636597,
+      "energy_ratio": 5686.945798484693,
+      "invalid": 524,
+      "lift": 0.7544642857142857,
+      "n": 1120,
+      "routed_J": 0.002134682980921684,
+      "routed_ms": 0.07220933086734693,
+      "routed_qWh": 1686433.0826517583,
+      "router_contrasts": 560,
+      "router_flips": 0,
+      "router_ok": 1120
+    },
+    "text": {
+      "elements": 177664000,
+      "mismatch": 0,
+      "overhead": -0.0017272300220416703,
+      "stretch": true,
+      "times": {
+        "python": [
+          19.073226482,
+          19.003301805
+        ],
+        "wiki": [
+          16.986283951,
+          16.993925559
+        ]
+      }
+    }
+  },
+  "seal": "973a49793203341ffda38835990cb7f6fdaf7a774ed5de4a0dad3e86af4c270e"
+}
