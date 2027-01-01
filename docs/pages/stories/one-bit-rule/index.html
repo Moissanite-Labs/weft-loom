@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A one-bit learning rule with a narrow win · weft-loom</title>
+  <meta name="description" content="A rule found by blind search scored 91.44% on 64 fresh problems against 88.68% for Adam, and lost clearly on other tasks. A merged study from weft-loom.">
+  <link rel="canonical" href="https://moissanite-labs.github.io/weft-loom/stories/one-bit-rule/">
+  <meta name="theme-color" content="#08090a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="weft-loom">
+  <meta property="og:title" content="A one-bit learning rule with a narrow win · weft-loom">
+  <meta property="og:description" content="A rule found by blind search scored 91.44% on 64 fresh problems against 88.68% for Adam, and lost clearly on other tasks. A merged study from weft-loom.">
+  <meta property="og:url" content="https://moissanite-labs.github.io/weft-loom/stories/one-bit-rule/">
+  <meta property="og:image" content="https://moissanite-labs.github.io/weft-loom/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Woven cloth of teal, champagne and grey threads under the words: What held, and what didn’t. Research records from weft-loom, Moissanite Labs.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A one-bit learning rule with a narrow win · weft-loom">
+  <meta name="twitter:description" content="A rule found by blind search scored 91.44% on 64 fresh problems against 88.68% for Adam, and lost clearly on other tasks. A merged study from weft-loom.">
+  <meta name="twitter:image" content="https://moissanite-labs.github.io/weft-loom/share.png">
+  <meta name="twitter:image:alt" content="Woven cloth of teal, champagne and grey threads under the words: What held, and what didn’t. Research records from weft-loom, Moissanite Labs.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/theme.js"></script>
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../assets/favicon.svg" alt="" width="26" height="26">weft-loom</a>
+      <nav aria-label="Main">
+        <a class="keep" href="../../#stories">Stories</a>
+        <a href="../../#reading">How to read them</a>
+        <a href="../../#more">More records</a>
+      </nav>
+      <a class="icon" href="https://github.com/Moissanite-Labs/weft-loom" aria-label="weft-loom on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button class="icon" id="theme" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="title">
+        <a class="back" href="../../#stories">All stories</a>
+        <h1>A one-bit learning rule with a narrow win</h1>
+        <p class="lede">A search over short arithmetic programs, with no library of known rules to draw on, found a way to train networks whose weights are a single bit. On fresh problems it beat two standard backpropagation baselines. The win is narrow.</p>
+        <dl class="facts">
+          <div><dt>Record</dt><dd><a href="https://github.com/Moissanite-Labs/weft-loom/tree/main/studies/blind-primitive-1bit-local-learning">blind-primitive-1bit-local-learning</a></dd></div>
+          <div><dt>Merged</dt><dd>29 December 2026, <a href="https://github.com/Moissanite-Labs/weft-loom/pull/60">pull request 60</a></dd></div>
+          <div><dt>Evidence</dt><dd>Synthetic tasks, networks of 133 weights, CPU only</dd></div>
+          <div><dt>Plan</dt><dd>A written protocol for the search and a second one for the follow-up. Both are local, with no outside timestamp.</dd></div>
+        </dl>
+      </div>
+      <figure class="fig" data-chart="dots" data-axis="84,94,2" data-hot="0">
+        <h2>The follow-up on 64 fresh problems</h2>
+        <p class="sub">Mean accuracy on held-out inputs of a majority-vote task with one-bit weights. The axis starts at 84%.</p>
+        <details open>
+          <summary>All recorded values</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="The follow-up on 64 fresh problems, table"><table data-fig="one-bit">
+            <caption>Mean over 64 seeds, 256 test cases each</caption>
+            <thead><tr><th scope="col">Learning rule</th><th scope="col">Accuracy, 64 fresh seeds</th><th scope="col">Found rule wins / ties / losses</th><th scope="col">Adjusted p</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Found rule</th><td>91.44%</td><td></td><td></td></tr>
+              <tr><th scope="row">Ungated SGD</th><td>92.16%</td><td>34 / 2 / 28</td><td>0.5258</td></tr>
+              <tr><th scope="row">Centred contrastive</th><td>91.28%</td><td>32 / 1 / 31</td><td>0.5258</td></tr>
+              <tr><th scope="row">Adam</th><td>88.68%</td><td>42 / 1 / 21</td><td>0.0223</td></tr>
+              <tr><th scope="row">Feedback alignment</th><td>88.57%</td><td>41 / 1 / 22</td><td>0.0339</td></tr>
+              <tr><th scope="row">Contrastive</th><td>88.02%</td><td>46 / 0 / 18</td><td>0.0015</td></tr>
+              <tr><th scope="row">SGD</th><td>86.80%</td><td>47 / 0 / 17</td><td>0.0007</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+      </figure>
+      <figure class="fig" data-chart="dots" data-axis="40,100,10" data-pairs>
+        <h2>The same rule on other tasks</h2>
+        <p class="sub">From the earlier 24-seed comparison, which used different seeds and tuning.</p>
+        <ul class="key"><li><i class="a"></i>Found rule</li><li><i class="b"></i>Adam</li></ul>
+        <details open>
+          <summary>All recorded values</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="The same rule on other tasks, table"><table data-fig="one-bit-limits">
+            <caption>Mean accuracy over 24 seeds</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">Found rule</th><th scope="col">Adam</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Majority vote, one-bit weights</th><td>93.65%</td><td>87.68%</td></tr>
+              <tr><th scope="row">Memory, sequences of 32</th><td>88.64%</td><td>89.88%</td></tr>
+              <tr><th scope="row">Parity, 2 in 5 writes dropped</th><td>70.20%</td><td>100.00%</td></tr>
+              <tr><th scope="row">Parity</th><td>64.79%</td><td>100.00%</td></tr>
+              <tr><th scope="row">Majority vote, no stored master weights</th><td>51.95%</td><td>69.66%</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+      </figure>
+      <div class="body">
+        <div class="prose">
+          <h2>The question</h2>
+          <p>Backpropagation struggles in binary networks because a saturated unit passes no gradient. Can a rule that uses only local signals and a fixed return wire do better? The one found here updates on mistakes, keeps a fixed sign for each hidden unit and stores small changes between sign flips.</p>
+          <h2>What held</h2>
+          <ul class="threads">
+            <li>The rule got 14,982 of 16,384 held-out inputs right, or 91.44%. SGD reached 86.80% and Adam 88.68%.</li>
+            <li>Four of six registered comparisons passed after correction.</li>
+            <li>An independent integer check reproduced 176 binary training runs.</li>
+          </ul>
+          <h2>What didn’t</h2>
+          <ul class="threads">
+            <li class="no">Letting backpropagation update through saturated units gave 92.16%. That comparison and the one with centred contrastive learning were unresolved, at adjusted p = 0.53.</li>
+            <li class="no">On parity the rule scored 64.79% and Adam 100%. With two in five updates dropped it was 70.20% against 100%.</li>
+            <li class="no">It needs a higher-precision copy of each weight during training. Without one, the rule froze at 51.95%.</li>
+          </ul>
+          <h2>How it was chosen</h2>
+          <p>The search tried 2,084 programs. This one ranked third. The first two turned out to be equivalent to each other and passed only 2 of 40 tests, so the follow-up froze the third rule and tested it on new seeds.</p>
+          <h2>What this does not show</h2>
+          <p>The record reads the result as a hint about how to gate updates. It gives no evidence that the rule is broadly better than backpropagation.</p>
+        </div>
+        <aside class="aside" aria-labelledby="check">
+          <h2 id="check">Check it yourself</h2>
+          <ul>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/blind-primitive-1bit-local-learning/FINDINGS.md">Findings</a></li>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/blind-primitive-1bit-local-learning/METHODS.md">Methods and full tables</a></li>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/blind-primitive-1bit-local-learning/CONFIRMATION.md">Follow-up protocol</a></li>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/blind-primitive-1bit-local-learning/results.json">Measurements</a></li>
+          </ul>
+          <p class="small">The record’s README has the commands to replay it.</p>
+        </aside>
+      </div>
+      <nav class="turn" aria-label="More stories">
+        <a href="../signed-feedback/"><small>Previous</small>Does knowing how wrong you were help you fix it? Not decided.</a>
+        <a href="../router-read-the-format/"><small>Next</small>A perfect router that was reading the format</a>
+      </nav>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div>
+        <p>Figures were read from the records at commit <a href="https://github.com/Moissanite-Labs/weft-loom/commit/afa5913bbbbdb3e2600c799c8282a20636ddae2d">afa5913</a>. Where a page and a record disagree, the record is right.</p>
+        <p>Moissanite Labs. Records and prose are CC BY 4.0, code is Apache-2.0.</p>
+      </div>
+      <ul>
+        <li><a href="https://github.com/Moissanite-Labs/weft-loom">Repository</a></li>
+        <li><a href="https://github.com/Moissanite-Labs/weft">ML Weft</a></li>
+        <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/CONTRIBUTING.md">What a record needs</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

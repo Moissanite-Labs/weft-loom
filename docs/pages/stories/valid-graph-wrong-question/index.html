@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A valid graph can answer the wrong question · weft-loom</title>
+  <meta name="description" content="Checking that a graph is sound cut a classifier from 879 to 483 correct on 1,024 decoys. Asking whether it mattered won back 204. A merged study from weft-loom.">
+  <link rel="canonical" href="https://moissanite-labs.github.io/weft-loom/stories/valid-graph-wrong-question/">
+  <meta name="theme-color" content="#08090a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="weft-loom">
+  <meta property="og:title" content="A valid graph can answer the wrong question · weft-loom">
+  <meta property="og:description" content="Checking that a graph is sound cut a classifier from 879 to 483 correct on 1,024 decoys. Asking whether it mattered won back 204. A merged study from weft-loom.">
+  <meta property="og:url" content="https://moissanite-labs.github.io/weft-loom/stories/valid-graph-wrong-question/">
+  <meta property="og:image" content="https://moissanite-labs.github.io/weft-loom/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Woven cloth of teal, champagne and grey threads under the words: What held, and what didn’t. Research records from weft-loom, Moissanite Labs.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A valid graph can answer the wrong question · weft-loom">
+  <meta name="twitter:description" content="Checking that a graph is sound cut a classifier from 879 to 483 correct on 1,024 decoys. Asking whether it mattered won back 204. A merged study from weft-loom.">
+  <meta name="twitter:image" content="https://moissanite-labs.github.io/weft-loom/share.png">
+  <meta name="twitter:image:alt" content="Woven cloth of teal, champagne and grey threads under the words: What held, and what didn’t. Research records from weft-loom, Moissanite Labs.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/theme.js"></script>
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../assets/favicon.svg" alt="" width="26" height="26">weft-loom</a>
+      <nav aria-label="Main">
+        <a class="keep" href="../../#stories">Stories</a>
+        <a href="../../#reading">How to read them</a>
+        <a href="../../#more">More records</a>
+      </nav>
+      <a class="icon" href="https://github.com/Moissanite-Labs/weft-loom" aria-label="weft-loom on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button class="icon" id="theme" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="title">
+        <a class="back" href="../../#stories">All stories</a>
+        <h1>A valid graph can answer the wrong question</h1>
+        <p class="lede">Give a classifier an exact graph solver and it gains a source of certain answers. It also gains a way to be certain about the wrong thing. This study measured which checks stop that, and where they run out.</p>
+        <dl class="facts">
+          <div><dt>Record</dt><dd><a href="https://github.com/Moissanite-Labs/weft-loom/tree/main/studies/validity-relevance-dual-gate">validity-relevance-dual-gate</a></dd></div>
+          <div><dt>Merged</dt><dd>29 December 2026, <a href="https://github.com/Moissanite-Labs/weft-loom/pull/69">pull request 69</a></dd></div>
+          <div><dt>Evidence</dt><dd>Synthetic packets, 16 paired seeds, CPU only</dd></div>
+          <div><dt>Plan</dt><dd>Fixed and hashed locally before scoring. No outside timestamp.</dd></div>
+        </dl>
+      </div>
+      <figure class="fig" data-chart="gates">
+        <h2>Which check stops which decoy</h2>
+        <p class="sub">Each thread is 512 decoys. Its width is how many still get the graph’s answer written over the classifier’s. What gets past the last check is drawn in gold.</p>
+        <details open>
+          <summary>All recorded values</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Which check stops which decoy, table"><table data-fig="gates">
+            <caption>Decoys whose answer the graph still overwrites</caption>
+            <thead><tr><th scope="col">Kind of decoy</th><th scope="col">Decoys</th><th scope="col">After validity</th><th scope="col">After names</th><th scope="col">After context</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Broken graph</th><td>512</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row">Unrelated names</th><td>512</td><td>512</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row">Right names, visible cue</th><td>512</td><td>512</td><td>512</td><td>24</td></tr>
+              <tr><th scope="row">Right names, no cue</th><td>512</td><td>512</td><td>512</td><td>512</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+      </figure>
+      <figure class="fig" data-chart="bars" data-max="1024,1024,1024,1152,1024" data-hot="3" data-notes='[&quot;Out of 1,024. The context check wins back 204 answers, all on decoys with a visible cue. The classifier with no graph still leads by 192.&quot;, &quot;Out of 1,024. Matching names removes the damage that validity alone lets through. The full check then ties the classifier with no graph.&quot;, &quot;Out of 1,024. Every version that reads the graph gets all of them.&quot;, &quot;Out of 1,152. The full check gains 362 answers over the classifier with no graph, and gives up 19 against the validity check.&quot;, &quot;Out of 1,024. The checks leave the classifier’s scores untouched. Joint training does better by 31.&quot;]'>
+        <h2>What each check costs and saves</h2>
+        <p class="sub">Correct answers for seven versions of the same classifier. The full three-part check is marked in teal.</p>
+        <details open>
+          <summary>All recorded values</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="What each check costs and saves, table"><table data-fig="dual-gate">
+            <caption>Correct answers, pooled over 16 seeds. 1,152 cases for “Graph needed, noisy clue”, 1,024 for the rest.</caption>
+            <thead><tr><th scope="col">Version</th><th scope="col">Right names, wrong question</th><th scope="col">Broken or unrelated graph</th><th scope="col">Exact answer wanted</th><th scope="col">Graph needed, noisy clue</th><th scope="col">Pure noise</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">No graph (frozen classifier)</th><td>879</td><td>891</td><td>491</td><td>558</td><td>873</td></tr>
+              <tr><th scope="row">Validity check</th><td>483</td><td>687</td><td>1,024</td><td>939</td><td>873</td></tr>
+              <tr><th scope="row">Validity and names</th><td>483</td><td>891</td><td>1,024</td><td>939</td><td>873</td></tr>
+              <tr><th scope="row">Validity, names and context</th><td>687</td><td>891</td><td>1,024</td><td>920</td><td>873</td></tr>
+              <tr><th scope="row">Learned soft mixture</th><td>693</td><td>891</td><td>1,024</td><td>914</td><td>873</td></tr>
+              <tr><th scope="row">Joint training</th><td>690</td><td>914</td><td>1,024</td><td>944</td><td>904</td></tr>
+              <tr><th scope="row">Oracle told the relevance</th><td>879</td><td>891</td><td>1,024</td><td>939</td><td>873</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+      </figure>
+      <div class="body">
+        <div class="prose">
+          <h2>The question</h2>
+          <p>Picture a chain of statements from one person to another, once in an instruction and once inside a quotation. A solver can follow both chains correctly. Whether the quoted one should affect the answer is a separate matter. The rule tested here asks three things: is the graph valid, does it name the right endpoints, and does the context suggest it is relevant?</p>
+          <h2>What held</h2>
+          <ul class="threads">
+            <li>Validity rejected all 512 broken graphs. Matching names rejected the other 512 structural decoys.</li>
+            <li>On composition and same-name decoys together, the full check gained 170 answers over no graph and 185 over validity alone. It won both comparisons on every seed, with adjusted p = 1/2,048 each.</li>
+            <li>On pure noise it preserved every score of the original classifier.</li>
+          </ul>
+          <h2>What didn’t</h2>
+          <ul class="threads">
+            <li class="no">With a neutral cue the rule accepted all 512 decoys and got 252 right. The classifier with no graph got 435.</li>
+            <li class="no">On composition alone it lost 19 answers to the simpler validity check, with adjusted p = 7/1,024.</li>
+            <li class="no">A learned soft mixture tied it on every seed on the combined task. Joint training led by 27 answers, which the test left unresolved. The study found no reliable advantage for freezing the classifier.</li>
+            <li class="no">In a stress test with 90% decoys and half the cues neutral, the rule made 31.57% errors against 17.91% with no graph.</li>
+          </ul>
+          <h2>Why no rule could fix it</h2>
+          <p>The 512 neutral pairs contain 252 where two identical inputs have different answers. Any predictor that sees only the input must miss one of each. Even a perfect lookup table could get at most 772 of those 1,024 answers right. The rule got 664.</p>
+          <h2>What this does not show</h2>
+          <p>The cue here is a noisy signed symbol made by a generator, not language. The result says nothing about how often a deployed system meets such decoys.</p>
+        </div>
+        <aside class="aside" aria-labelledby="check">
+          <h2 id="check">Check it yourself</h2>
+          <ul>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/validity-relevance-dual-gate/FINDINGS.md">Findings</a></li>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/validity-relevance-dual-gate/VALIDITY_RELEVANCE_DUAL_GATE_REPORT.md">Full report</a></li>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/validity-relevance-dual-gate/totals.csv">Pooled counts</a></li>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/validity-relevance-dual-gate/primary.csv">Registered tests</a></li>
+          </ul>
+          <p class="small">The record’s README has the commands to replay it.</p>
+        </aside>
+      </div>
+      <nav class="turn" aria-label="More stories">
+        <a href="../router-read-the-format/"><small>Previous</small>A perfect router that was reading the format</a>
+        <a href="../better-baseline/"><small>Next</small>A speed-up that a better baseline overtook</a>
+      </nav>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div>
+        <p>Figures were read from the records at commit <a href="https://github.com/Moissanite-Labs/weft-loom/commit/afa5913bbbbdb3e2600c799c8282a20636ddae2d">afa5913</a>. Where a page and a record disagree, the record is right.</p>
+        <p>Moissanite Labs. Records and prose are CC BY 4.0, code is Apache-2.0.</p>
+      </div>
+      <ul>
+        <li><a href="https://github.com/Moissanite-Labs/weft-loom">Repository</a></li>
+        <li><a href="https://github.com/Moissanite-Labs/weft">ML Weft</a></li>
+        <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/CONTRIBUTING.md">What a record needs</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

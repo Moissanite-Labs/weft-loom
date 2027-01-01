@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The best reversible schedule still lost to one-way checkpointing · weft-loom</title>
+  <meta name="description" content="A better reversible split needed 50 block evaluations against 54. One-way checkpointing needed 18. A merged study from weft-loom on memory-limited backpropagation.">
+  <link rel="canonical" href="https://moissanite-labs.github.io/weft-loom/stories/reversible-checkpoints/">
+  <meta name="theme-color" content="#08090a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="weft-loom">
+  <meta property="og:title" content="The best reversible schedule still lost to one-way checkpointing · weft-loom">
+  <meta property="og:description" content="A better reversible split needed 50 block evaluations against 54. One-way checkpointing needed 18. A merged study from weft-loom on memory-limited backpropagation.">
+  <meta property="og:url" content="https://moissanite-labs.github.io/weft-loom/stories/reversible-checkpoints/">
+  <meta property="og:image" content="https://moissanite-labs.github.io/weft-loom/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Woven cloth of teal, champagne and grey threads under the words: What held, and what didn’t. Research records from weft-loom, Moissanite Labs.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The best reversible schedule still lost to one-way checkpointing · weft-loom">
+  <meta name="twitter:description" content="A better reversible split needed 50 block evaluations against 54. One-way checkpointing needed 18. A merged study from weft-loom on memory-limited backpropagation.">
+  <meta name="twitter:image" content="https://moissanite-labs.github.io/weft-loom/share.png">
+  <meta name="twitter:image:alt" content="Woven cloth of teal, champagne and grey threads under the words: What held, and what didn’t. Research records from weft-loom, Moissanite Labs.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/theme.js"></script>
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../assets/favicon.svg" alt="" width="26" height="26">weft-loom</a>
+      <nav aria-label="Main">
+        <a class="keep" href="../../#stories">Stories</a>
+        <a href="../../#reading">How to read them</a>
+        <a href="../../#more">More records</a>
+      </nav>
+      <a class="icon" href="https://github.com/Moissanite-Labs/weft-loom" aria-label="weft-loom on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button class="icon" id="theme" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="title">
+        <a class="back" href="../../#stories">All stories</a>
+        <h1>The best reversible schedule still lost to one-way checkpointing</h1>
+        <p class="lede">Backpropagation needs old states back. You can keep a few and recompute the rest, or undo each step so nothing has to be erased. This study found a better way to do the second, and it still cost more than the first.</p>
+        <dl class="facts">
+          <div><dt>Record</dt><dd><a href="https://github.com/Moissanite-Labs/weft-loom/tree/main/studies/reversible-pebbling-ml-transfer">reversible-pebbling-ml-transfer</a></dd></div>
+          <div><dt>Merged</dt><dd>29 December 2026, <a href="https://github.com/Moissanite-Labs/weft-loom/pull/71">pull request 71</a></dd></div>
+          <div><dt>Evidence</dt><dd>Counted operations on synthetic chains, 16 seeds, CPU only</dd></div>
+          <div><dt>Plan</dt><dd>Fixed and hashed locally before scoring. No outside timestamp.</dd></div>
+        </dl>
+      </div>
+      <figure class="fig" data-chart="budgets">
+        <h2>Work needed at each memory budget</h2>
+        <p class="sub">Block evaluations for one full training pass, fewer is better. A slot holds one layer’s state.</p>
+        <ul class="key"><li><i class="b"></i>One-way checkpointing</li><li><i class="a"></i>Best reversible split</li><li><i class=""></i>Bennett halving</li></ul>
+        <details open>
+          <summary>All recorded values</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Work needed at each memory budget, table"><table data-fig="checkpoints">
+            <caption>Block evaluations including the return trip</caption>
+            <thead><tr><th scope="col">Budget</th><th scope="col">One-way (revolve)</th><th scope="col">Best reversible split</th><th scope="col">Bennett halving</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">8 layers, 2 slots</th><td>22</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">8 layers, 3 slots</th><td>19</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">8 layers, 4 slots</th><td>18</td><td>50</td><td>54</td></tr>
+              <tr><th scope="row">8 layers, 5 slots</th><td>17</td><td>42</td><td>54</td></tr>
+              <tr><th scope="row">8 layers, 6 slots</th><td>16</td><td>38</td><td>54</td></tr>
+              <tr><th scope="row">8 layers, 8 slots</th><td>15</td><td>30</td><td>54</td></tr>
+              <tr><th scope="row">16 layers, 2 slots</th><td>61</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">16 layers, 3 slots</th><td>49</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">16 layers, 4 slots</th><td>43</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">16 layers, 5 slots</th><td>41</td><td>142</td><td>162</td></tr>
+              <tr><th scope="row">16 layers, 6 slots</th><td>40</td><td>102</td><td>162</td></tr>
+              <tr><th scope="row">16 layers, 8 slots</th><td>38</td><td>94</td><td>162</td></tr>
+              <tr><th scope="row">32 layers, 2 slots</th><td>172</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">32 layers, 3 slots</th><td>125</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">32 layers, 4 slots</th><td>107</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">32 layers, 5 slots</th><td>100</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">32 layers, 6 slots</th><td>92</td><td>386</td><td>486</td></tr>
+              <tr><th scope="row">32 layers, 8 slots</th><td>86</td><td>234</td><td>486</td></tr>
+              <tr><th scope="row">64 layers, 2 slots</th><td>484</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">64 layers, 3 slots</th><td>322</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">64 layers, 4 slots</th><td>264</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">64 layers, 5 slots</th><td>236</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">64 layers, 6 slots</th><td>220</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">64 layers, 8 slots</th><td>201</td><td>738</td><td>1458</td></tr>
+              <tr><th scope="row">128 layers, 2 slots</th><td>1368</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">128 layers, 3 slots</th><td>822</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">128 layers, 4 slots</th><td>644</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">128 layers, 5 slots</th><td>558</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">128 layers, 6 slots</th><td>520</td><td>cannot finish</td><td>cannot finish</td></tr>
+              <tr><th scope="row">128 layers, 8 slots</th><td>457</td><td>2862</td><td>4374</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+      </figure>
+      <div class="body">
+        <div class="prose">
+          <h2>The question</h2>
+          <p>A reversible schedule clears its stored states by running steps backwards, so it ends with only the output in memory. Bennett’s classic method splits the work in half each time. Can a better split save work, and does it compete with ordinary checkpointing, which simply overwrites?</p>
+          <h2>What held</h2>
+          <ul class="threads">
+            <li>With eight layers and four slots the best split needed 50 block evaluations. Bennett halving needed 54.</li>
+            <li>It beat Bennett in 11 of 11 cells where both could run, and uniform chunks in 7 of 7.</li>
+            <li>All 3,344 feasible one-way and clean gradient runs matched the stored reference.</li>
+          </ul>
+          <h2>What didn’t</h2>
+          <ul class="threads">
+            <li class="no">One-way checkpointing needed 18 evaluations in that same cell, and fewer than the best split in every shared cell.</li>
+            <li class="no">In 19 of 30 cells no clean reversible schedule could finish without erasing something.</li>
+            <li class="no">For a key and value cache, periodic replay moved 287,552 bytes per batch against 746,432 for the split, with the same answers.</li>
+            <li class="no">A formula for how often to refresh picked the cheapest interval on 0 of 16 activation chains, 0 of 16 cache chains and 2 of 16 inverse chains.</li>
+          </ul>
+          <h2>The full count</h2>
+          <p>Across 23 registered comparisons the candidates won 7, lost 9 and tied 2. Five were unresolved.</p>
+          <h2>What this does not show</h2>
+          <p>Work, time and heat are modelled by counting. No device was measured and no transformer was trained.</p>
+        </div>
+        <aside class="aside" aria-labelledby="check">
+          <h2 id="check">Check it yourself</h2>
+          <ul>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/reversible-pebbling-ml-transfer/FINDINGS.md">Findings</a></li>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/reversible-pebbling-ml-transfer/PEBBLING_ML_TRANSFER_REPORT.md">Full report</a></li>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/reversible-pebbling-ml-transfer/schedules.csv">Every schedule</a></li>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/reversible-pebbling-ml-transfer/primary.csv">Registered tests</a></li>
+            <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/studies/reversible-pebbling-ml-transfer/PREREGISTRATION.json">Preregistration</a></li>
+          </ul>
+          <p class="small">The record’s README has the commands to replay it.</p>
+        </aside>
+      </div>
+      <nav class="turn" aria-label="More stories">
+        <a href="../steady-current/"><small>Previous</small>A steady current calmed the average and slowed the mixing</a>
+        <a href="../signed-feedback/"><small>Next</small>Does knowing how wrong you were help you fix it? Not decided.</a>
+      </nav>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div>
+        <p>Figures were read from the records at commit <a href="https://github.com/Moissanite-Labs/weft-loom/commit/afa5913bbbbdb3e2600c799c8282a20636ddae2d">afa5913</a>. Where a page and a record disagree, the record is right.</p>
+        <p>Moissanite Labs. Records and prose are CC BY 4.0, code is Apache-2.0.</p>
+      </div>
+      <ul>
+        <li><a href="https://github.com/Moissanite-Labs/weft-loom">Repository</a></li>
+        <li><a href="https://github.com/Moissanite-Labs/weft">ML Weft</a></li>
+        <li><a href="https://github.com/Moissanite-Labs/weft-loom/blob/main/CONTRIBUTING.md">What a record needs</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
