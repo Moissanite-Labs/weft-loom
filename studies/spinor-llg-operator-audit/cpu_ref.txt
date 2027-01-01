@@ -1,0 +1,15 @@
+=== HexODE CPU-ONLY SYMMETRY, AVX2 PARITY & SOLVER VERIFICATION ===
+  [META] HexODE-Champ-RL    payload=127390 B (124.40 KiB <= 128,000 B) | disk=129386 B (<= 131,072 B) | params=175841 -> PASS
+  [SYM] HexODE-Champ-RL    11x11 | C2(lg=9.54e-06 v=2.98e-07 m=2.38e-07) | C2oSigma(lg=1.00e-05 v=4.17e-07 m=4.77e-07) | empty=3.34e-06 -> PASS
+  [SYM] HexODE-Champ-RL     9x 9 | C2(lg=7.87e-06 v=3.58e-07 m=3.87e-07) | C2oSigma(lg=8.11e-06 v=4.77e-07 m=4.77e-07) | empty=4.77e-06 -> PASS
+  [AVX2] HexODE-Champ-RL  (68 vectors): cold11=2.41e-05 w11=2.57e-05 w12=1.86e-05 w22=2.19e-05 cold9=1.14e-05 | from_parent=0.00e+00 | argmax_mm=0/68 -> PASS
+  [META] HexODE-S7-28ep     payload=127390 B (124.40 KiB <= 128,000 B) | disk=129386 B (<= 131,072 B) | params=175841 -> PASS
+  [SYM] HexODE-S7-28ep     11x11 | C2(lg=1.14e-05 v=2.38e-07 m=2.68e-07) | C2oSigma(lg=1.24e-05 v=3.58e-07 m=2.68e-07) | empty=6.68e-06 -> PASS
+  [SYM] HexODE-S7-28ep      9x 9 | C2(lg=1.05e-05 v=3.87e-07 m=4.47e-07) | C2oSigma(lg=1.72e-05 v=2.98e-07 m=2.68e-07) | empty=1.05e-05 -> PASS
+  [AVX2] HexODE-S7-28ep   (68 vectors): cold11=1.54e-05 w11=2.44e-05 w12=1.62e-05 w22=1.43e-05 cold9=2.00e-05 | from_parent=0.00e+00 | argmax_mm=0/68 -> PASS
+  [META] HexODE S8: payload=126726 B (123.76 KiB <= 128,000 B) | disk=128862 B (<= 131,072 B) | params=223333 -> PASS
+  [SYM] HexODE-S8          11x11 | C2(lg=8.58e-06 v=1.06e-06 m=9.16e-07) | C2oSigma(lg=7.63e-06 v=8.34e-07 m=5.36e-07) | empty=6.68e-06 -> PASS
+  [SYM] HexODE-S8           9x 9 | C2(lg=1.14e-05 v=3.73e-07 m=5.22e-07) | C2oSigma(lg=7.63e-06 v=5.07e-07 m=3.43e-07) | empty=5.72e-06 -> PASS
+  [AVX2] HexODE-S8        (68 vectors): cold11=2.96e-05 w11=2.43e-05 w12=2.96e-05 w22=2.43e-05 cold9=2.15e-05 | from_parent=0.00e+00 | argmax_mm=0/68 -> PASS
+  [SOLVER] Rules (200 playouts UF==BFS, 0 draws) + 2-bridge VC + 184-template H-Search + df-pn -> PASS
+=== SUMMARY: ALL PASS (fails=0) ===

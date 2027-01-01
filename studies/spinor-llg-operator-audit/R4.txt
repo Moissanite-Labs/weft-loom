@@ -1,0 +1,10 @@
+-I -B rc 0 bytes 2295 0 b7038b52e380ca99667807607fe3a7d4a6862e55dfccc43f55240d4c8d132d03
+-I -O -B rc 0 bytes 2295 0 b7038b52e380ca99667807607fe3a7d4a6862e55dfccc43f55240d4c8d132d03
+-I -B -W error rc 0 bytes 2295 0 b7038b52e380ca99667807607fe3a7d4a6862e55dfccc43f55240d4c8d132d03
+max verifier RSS KiB 24472
+mutation 2D wall rc 1 ArithmeticError: 2D wall
+mutation cancellation algebra rc 1 ArithmeticError: cancellation algebra
+mutation sphere rc 1 ArithmeticError: sphere
+mutation affine associativity rc 1 ArithmeticError: affine associativity
+mutation antipodes rc 1 ArithmeticError: antipodes
+R4 PASS
