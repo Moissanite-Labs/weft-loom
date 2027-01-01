@@ -1,0 +1,11 @@
+Exact checks passed for 289 position pairs and 25 recurrent reads
+torch.float16 exp(+/-100) [inf, 0.0]
+torch.bfloat16 exp(+/-100) [inf, 0.0]
+torch.float32 exp(+/-100) [inf, 3.783505853677006e-44]
+torch.float64 exp(+/-100) [2.6881171418161356e+43, 3.720075976020836e-44]
+float32 cosh^2-sinh^2 [1.0, 0.0, 8589934592.0]
+float64 cosh^2-sinh^2 [1.000000000001819, 0.9999999850988388, 0.0]
+Same lag at 10000 and 9999 0.990049833749
+Checked 34944 rotary, identity and Lorentz blocks
+Seven dense causal forward and backward comparisons passed
+252 contrasts verified, 106 reject at family level 0.05
