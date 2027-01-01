@@ -1,0 +1,6 @@
+name = "siliforge"
+version = "1.0.0"
+defaultTargets = ["SiliForge"]
+
+[[lean_lib]]
+name = "SiliForge"

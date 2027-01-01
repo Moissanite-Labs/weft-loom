@@ -1,0 +1,9 @@
+Reference environment for ./reproduce.sh
+  Linux x86-64, bash, GNU coreutils and diffutils
+  g++ 16.2.1 with AddressSanitizer and UndefinedBehaviorSanitizer, C++17
+  Python 3.12.16 and NumPy 2.5.5
+  Lean 4.37.1 with lake and $HOME/.local/bin/leanchecker already installed
+  Optional APROS_GATE points at an existing verify_apros_gate.py
+Set PYTHON to the desired interpreter. No installation, model files, network,
+PyTorch, accelerator or mathlib are required. Use a machine with a writable
+parent for temporary verification builds. Keep independent builds disjoint.
