@@ -1,0 +1,241 @@
+protocol 2c8e04b25850266d2d766a775878e33ec3dda852b70900033f067b2d385e44f1
+bare assertions 0
+sequence 12288
+trace 6144
+boundary 265
+graphs 2528
+stress 192
+interface 1200
+pairs 176
+primary 11
+summary 190
+flip 1/10 L 6 TV 4096/15625 total error 11529/15625
+horizon 3 permutation 1,1,1 funnel 1,0,0 late 1,1,1/2
+independent parser error 1/20 binary drift at 6 468559/2000000
+sequence endpoints 12288 prefix checks 6144 one-slip mismatches 6144
+language training 1024 transitions, 4 passes, hidden width 4, probability grid 1/1000
+64 trials per cell, 3 extractions, Q = 4/5 I + 1/5 U, two passes give 16/25
+S3 commutator index 4 parity 0
+rejected triangle posterior 779/838 > 1/2
+graph certificates 2528 {'consistent': 576, 'single': 576, 'random': 576, 'noisy': 768, 'odd': 32, 'tight_ring': 192}
+K4 4 triangles weight 1/2 disjoint 1 LP 2 minimum 2
+K5 10 triangles weight 1/3 disjoint 2 LP 10/3 minimum 4
+graph budget 12 train and 6 test per clean generator, 8 noisy per cell, 6 rounds, 24 passes
+confidence 3/5 or 19/20, 1/2 decision threshold
+widths k=3,5,7, 1, half, one below, full, plus 3 public bits at k=7
+bit training 256 examples 4 passes, 127 and 128 both cost 7 bits
+subthreshold failures and full passes {('deterministic', 'below'): 432, ('private', 'below'): 432, ('deterministic', 'full'): 144, ('private', 'full'): 144, ('public_xor', 'below'): 48}
+24 bits, 4096 per stratum per seed, public parity bits 7 mask bits 168 law 1/128 delta 1/100 pooled 525/65536 meets target True subset single-overlap law 17/24
+24 bits, 4096 per stratum per seed, public parity bits 10 mask bits 240 law 1/1024 delta 1/1000 pooled 63/65536 meets target True subset single-overlap law 7/12
+supplemental interactive check equality k 3 grid diagonal 8 distinct transcripts 22 max bits 6
+supplemental interactive check disjointness k 3 grid diagonal 8 distinct transcripts 15 max bits 6
+supplemental interactive check fan_connectivity k 3 grid diagonal 8 distinct transcripts 15 max bits 6
+supplemental interactive check equality k 5 grid diagonal 32 distinct transcripts 94 max bits 10
+supplemental interactive check disjointness k 5 grid diagonal 32 distinct transcripts 63 max bits 10
+supplemental interactive check fan_connectivity k 5 grid diagonal 32 distinct transcripts 63 max bits 10
+supplemental interactive check equality k 7 grid diagonal 128 distinct transcripts 382 max bits 14
+supplemental interactive check disjointness k 7 grid diagonal 128 distinct transcripts 255 max bits 14
+supplemental interactive check fan_connectivity k 7 grid diagonal 128 distinct transcripts 255 max bits 14
+16 seeds 176 pairs 11 tests, alpha 1/20, rejections 9
+filter_rigid 16 0 0 445/1024 1/32768 1 11/32768 1
+full_deterministic 16 0 0 49/49152 1/32768 2 11/32768 1
+full_private 16 0 0 49/32768 1/32768 3 11/32768 1
+full_xor 16 0 0 525/65536 1/32768 4 11/32768 1
+lp_greedy 16 0 0 295/5184 1/32768 5 11/32768 1
+parallel_pure 16 0 0 2021/3072 1/32768 6 11/32768 1
+parallel_series 16 0 0 2021/3072 1/32768 7 11/32768 1
+soft_hard 16 0 0 3097/9216 1/32768 8 11/32768 1
+vote_rigid 16 0 0 1321/3072 1/32768 9 11/32768 1
+audit_soft 0 0 16 0 1 10 1 0
+series_pure 0 0 16 0 1 11 1 0
+sequence all_1 product 3072 3072 1
+sequence all_1 pure 2344 3072 293/384
+sequence all_1 series 2344 3072 293/384
+sequence all_1 rigid 2891 3072 2891/3072
+sequence all_1 vote 3050 3072 1525/1536
+sequence all_1 filter 3050 3072 1525/1536
+sequence all_1 brier 8614907/31250 3072 8614907/96000000
+sequence all_6 product 3072 3072 1
+sequence all_6 pure 1128 3072 47/128
+sequence all_6 series 1128 3072 47/128
+sequence all_6 rigid 2282 3072 1141/1536
+sequence all_6 vote 2952 3072 123/128
+sequence all_6 filter 2960 3072 185/192
+sequence all_6 brier 1909522499/6000000 3072 1909522499/18432000000
+sequence all_32 product 3072 3072 1
+sequence all_32 pure 1011 3072 337/1024
+sequence all_32 series 1011 3072 337/1024
+sequence all_32 rigid 1208 3072 151/384
+sequence all_32 vote 2529 3072 843/1024
+sequence all_32 filter 2543 3072 2543/3072
+sequence all_32 brier 11113583703/32000000 3072 3704527901/32768000000
+sequence all_128 product 3072 3072 1
+sequence all_128 pure 1051 3072 1051/3072
+sequence all_128 series 1051 3072 1051/3072
+sequence all_128 rigid 1028 3072 257/768
+sequence all_128 vote 1685 3072 1685/3072
+sequence all_128 filter 1681 3072 1681/3072
+sequence all_128 brier 22544472087/64000000 3072 7514824029/65536000000
+sequence Z2_1 product 1024 1024 1
+sequence Z2_1 pure 855 1024 855/1024
+sequence Z2_1 series 855 1024 855/1024
+sequence Z2_1 rigid 963 1024 963/1024
+sequence Z2_1 vote 1018 1024 509/512
+sequence Z2_1 filter 1018 1024 509/512
+sequence Z2_1 brier 5981313/62500 1024 5981313/64000000
+sequence Z2_6 product 1024 1024 1
+sequence Z2_6 pure 512 1024 1/2
+sequence Z2_6 series 512 1024 1/2
+sequence Z2_6 rigid 771 1024 771/1024
+sequence Z2_6 vote 975 1024 975/1024
+sequence Z2_6 filter 975 1024 975/1024
+sequence Z2_6 brier 656348291/6000000 1024 656348291/6144000000
+sequence Z2_32 product 1024 1024 1
+sequence Z2_32 pure 520 1024 65/128
+sequence Z2_32 series 520 1024 65/128
+sequence Z2_32 rigid 517 1024 517/1024
+sequence Z2_32 vote 826 1024 413/512
+sequence Z2_32 filter 826 1024 413/512
+sequence Z2_32 brier 463976617/4000000 1024 463976617/4096000000
+sequence Z2_128 product 1024 1024 1
+sequence Z2_128 pure 520 1024 65/128
+sequence Z2_128 series 520 1024 65/128
+sequence Z2_128 rigid 526 1024 263/512
+sequence Z2_128 vote 577 1024 577/1024
+sequence Z2_128 filter 577 1024 577/1024
+sequence Z2_128 brier 3749304637/32000000 1024 3749304637/32768000000
+sequence Z3_1 product 1024 1024 1
+sequence Z3_1 pure 789 1024 789/1024
+sequence Z3_1 series 789 1024 789/1024
+sequence Z3_1 rigid 968 1024 121/128
+sequence Z3_1 vote 1015 1024 1015/1024
+sequence Z3_1 filter 1015 1024 1015/1024
+sequence Z3_1 brier 2890219/31250 1024 2890219/32000000
+sequence Z3_6 product 1024 1024 1
+sequence Z3_6 pure 393 1024 393/1024
+sequence Z3_6 series 393 1024 393/1024
+sequence Z3_6 rigid 745 1024 745/1024
+sequence Z3_6 vote 984 1024 123/128
+sequence Z3_6 filter 983 1024 983/1024
+sequence Z3_6 brier 3955037/37500 1024 3955037/38400000
+sequence Z3_32 product 1024 1024 1
+sequence Z3_32 pure 340 1024 85/256
+sequence Z3_32 series 340 1024 85/256
+sequence Z3_32 rigid 413 1024 413/1024
+sequence Z3_32 vote 844 1024 211/256
+sequence Z3_32 filter 850 1024 425/512
+sequence Z3_32 brier 734717241/6400000 1024 734717241/6553600000
+sequence Z3_128 product 1024 1024 1
+sequence Z3_128 pure 358 1024 179/512
+sequence Z3_128 series 358 1024 179/512
+sequence Z3_128 rigid 343 1024 343/1024
+sequence Z3_128 vote 568 1024 71/128
+sequence Z3_128 filter 571 1024 571/1024
+sequence Z3_128 brier 15021960789/128000000 1024 15021960789/131072000000
+sequence S3_1 product 1024 1024 1
+sequence S3_1 pure 700 1024 175/256
+sequence S3_1 series 700 1024 175/256
+sequence S3_1 rigid 960 1024 15/16
+sequence S3_1 vote 1017 1024 1017/1024
+sequence S3_1 filter 1017 1024 1017/1024
+sequence S3_1 brier 5468063/62500 1024 5468063/64000000
+sequence S3_6 product 1024 1024 1
+sequence S3_6 pure 223 1024 223/1024
+sequence S3_6 series 223 1024 223/1024
+sequence S3_6 rigid 766 1024 383/512
+sequence S3_6 vote 993 1024 993/1024
+sequence S3_6 filter 1002 1024 501/512
+sequence S3_6 brier 19386509/187500 1024 19386509/192000000
+sequence S3_32 product 1024 1024 1
+sequence S3_32 pure 151 1024 151/1024
+sequence S3_32 series 151 1024 151/1024
+sequence S3_32 rigid 278 1024 139/512
+sequence S3_32 vote 859 1024 859/1024
+sequence S3_32 filter 867 1024 867/1024
+sequence S3_32 brier 1864092281/16000000 1024 1864092281/16384000000
+sequence S3_128 product 1024 1024 1
+sequence S3_128 pure 173 1024 173/1024
+sequence S3_128 series 173 1024 173/1024
+sequence S3_128 rigid 159 1024 159/1024
+sequence S3_128 vote 540 1024 135/256
+sequence S3_128 filter 533 1024 533/1024
+sequence S3_128 brier 15069764837/128000000 1024 15069764837/131072000000
+clean all audit_bad 1728 1728 1
+clean all soft_bad 1728 1728 1
+clean all greedy 1728 1728 1
+bound all lp 4339/3 1728 4339/5184
+tight all lp 1591 1728 1591/1728
+bound all greedy 1348 1728 337/432
+tight all greedy 1551 1728 517/576
+bound all minimum 1569 1728 523/576
+tight all minimum 1728 1728 1
+noisy all bp_hits 2492 3072 623/768
+noisy all covered 860 3072 215/768
+noisy all hard_hits 733 3072 733/3072
+noisy all fallback 4379/3 3072 4379/9216
+noisy all posterior_hits 2497 3072 2497/3072
+noisy all selective 733 860 733/860
+clean Z2 audit_bad 864 864 1
+clean Z2 soft_bad 864 864 1
+clean Z2 greedy 864 864 1
+bound Z2 lp 1895/3 864 1895/2592
+tight Z2 lp 862 864 431/432
+bound Z2 greedy 618 864 103/144
+tight Z2 greedy 853 864 853/864
+bound Z2 minimum 633 864 211/288
+tight Z2 minimum 864 864 1
+noisy Z2 bp_hits 1236 1536 103/128
+noisy Z2 covered 462 1536 77/256
+noisy Z2 hard_hits 375 1536 125/512
+noisy Z2 fallback 912 1536 19/32
+noisy Z2 posterior_hits 1242 1536 207/256
+noisy Z2 selective 375 462 125/154
+clean S3 audit_bad 864 864 1
+clean S3 soft_bad 864 864 1
+clean S3 greedy 864 864 1
+bound S3 lp 2444/3 864 611/648
+tight S3 lp 729 864 27/32
+bound S3 greedy 730 864 365/432
+tight S3 greedy 698 864 349/432
+bound S3 minimum 936 864 13/12
+tight S3 minimum 864 864 1
+noisy S3 bp_hits 1256 1536 157/192
+noisy S3 covered 398 1536 199/768
+noisy S3 hard_hits 358 1536 179/768
+noisy S3 fallback 1643/3 1536 1643/4608
+noisy S3 posterior_hits 1255 1536 1255/1536
+noisy S3 selective 358 398 179/199
+interface below deterministic_zero_error 0 432 0
+interface full deterministic_zero_error 144 144 1
+interface below private_zero_error 0 432 0
+interface full private_zero_error 144 144 1
+interface below public_xor_zero_error 0 48 0
+accuracy all deterministic127 49103/1024 48 49103/49152
+accuracy all private127 98157/2048 48 32719/32768
+accuracy all deterministic128 48 48 1
+accuracy all public_xor8 22469/512 48 22469/24576
+accuracy equality deterministic127 8191/512 16 8191/8192
+accuracy equality private127 6143/384 16 6143/6144
+accuracy equality deterministic128 16 16 1
+accuracy equality public_xor8 127/8 16 127/128
+accuracy disjointness deterministic127 32721/2048 16 32721/32768
+accuracy disjointness private127 196183/12288 16 196183/196608
+accuracy disjointness deterministic128 16 16 1
+accuracy disjointness public_xor8 14341/1024 16 14341/16384
+accuracy fan_connectivity deterministic127 32721/2048 16 32721/32768
+accuracy fan_connectivity private127 196183/12288 16 196183/196608
+accuracy fan_connectivity deterministic128 16 16 1
+accuracy fan_connectivity public_xor8 14341/1024 16 14341/16384
+stress disjointness_apart 7 0 65536 0
+stress disjointness_apart 10 0 65536 0
+stress disjointness_one 7 46521 65536 46521/65536
+stress disjointness_one 10 38303 65536 38303/65536
+stress equality_equal 7 0 65536 0
+stress equality_equal 10 0 65536 0
+stress equality_unequal 7 525 65536 525/65536
+stress equality_unequal 10 63 65536 63/65536
+stress fan_connectivity_apart 7 0 65536 0
+stress fan_connectivity_apart 10 0 65536 0
+stress fan_connectivity_one 7 46521 65536 46521/65536
+stress fan_connectivity_one 10 38303 65536 38303/65536
+Exact checks passed.

@@ -1,0 +1,320 @@
+toolchain: leanprover/lean4:v4.37.1
+98835cd573c4f8cf18edee4bf6bb9c887f6ba66532a0d8f149e5c756f3be0130  HybridAlgebra.lean
+93ed45a33ce4b7fbaac56924cdf57e19cd915c0f81ab67462bff537bcd1d3124  HybridAlgebra/Boundary.lean
+4337949cd690559ed14b6bc49c6e5b4132d1332de7958e7ae4e19fe6adfcf81e  HybridAlgebra/Coupling.lean
+3fede892749ace6770acf3c1fe85821106c22b335c025a23c593a1a55ce03c2e  HybridAlgebra/Dobrushin.lean
+04615d02c6375a53ad2169d4165d6a43a17056c83a9971c6f4f19256ed004271  HybridAlgebra/Group.lean
+e5da25152b3dfadb96822c338673e12eeea1a7fb160bfcd172518f006ccded2b  HybridAlgebra/Holonomy.lean
+89c1226be279338292cef0af62f12056a0f2d99fb6bb4613a03c17258d6077ed  HybridAlgebra/Interface.lean
+6fb4bca58f170e91e7610962bbab339cef5e54d515468080e41c2b2609971dea  HybridAlgebra/Kernel.lean
+9183d8adcb53f85ed80c13bedbb3489c789641c4aa9500ec341d7f79d7f97a1e  HybridAlgebra/Packing.lean
+8edb240ef179249ae3f6642149618b5ba06244cda13bca77a08eaebba6f447e2  HybridAlgebra/SplitStream.lean
+92b1fa1fd58e76c66d8393d99f03927aea4bacd41e81ca51ba7fa205e72b2949  HybridAlgebra/Sum.lean
+8cbc4b991b677c5939aab9634a930ac31356888d0d756ce64fdd9a56f9cc098b  HybridAlgebra/Transfer.lean
+3dd394eee4fa9c98a45219e269118a2ee90131537d5e0579abe046903278224c  Check.lean
+8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205  lean-toolchain
+ed6b53b6823e3d4bce8e7c7a4950d4d8243a74bddb79e24afce6dd0ca10f2fbb  lake-manifest.json
+e9a57b154fda1820381a5252f2d47c4aef8b398ed156c2dc9c5de6948174b32d  lakefile.lean
+60482dbc7106b49d3469f34a1ae6c597eb032c9dbf957e84dc34ff3631ccc5a6  check.sh
+lake build --wfail
+✔ [3/27] Built HybridAlgebra.Sum (330ms)
+✔ [5/27] Built HybridAlgebra.Kernel (287ms)
+✔ [7/27] Built HybridAlgebra.Dobrushin (659ms)
+✔ [9/27] Built HybridAlgebra.Boundary (633ms)
+✔ [11/27] Built HybridAlgebra.SplitStream (505ms)
+✔ [13/27] Built HybridAlgebra.Group (528ms)
+✔ [15/27] Built HybridAlgebra.Holonomy (386ms)
+✔ [17/27] Built HybridAlgebra.Packing (548ms)
+✔ [19/27] Built HybridAlgebra.Interface (777ms)
+✔ [21/27] Built HybridAlgebra.Coupling (161ms)
+✔ [23/27] Built HybridAlgebra.Transfer (5.4s)
+✔ [25/27] Built HybridAlgebra (104ms)
+Build completed successfully (27 jobs).
+source scan: ok, no forbidden token, no import from outside the project (Init only)
+leanchecker --fresh HybridAlgebra
+compiled constants in 12 modules: 730 theorems and 423 other constants, none an axiom; axioms used overall: Classical.choice, Quot.sound, propext
+fresh kernel replay of HybridAlgebra and all its imports: ok, every declaration rechecked from an empty environment
+axioms: 280 of 280 named theorems use at most propext, Classical.choice, Quot.sound
+  28 does not depend
+  252 depends on axioms
+'HybridAlgebra.push_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.run_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.meets_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.exists_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.meets_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.meets_mono_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.meets_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.meets_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.meetCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.meetCount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.meetCount_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.meets_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.alpha_lt_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Shield.not_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Shield.eternal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sharp_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.eternal_requires_alpha_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.run_iterate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.eternal_or_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.keepsClasses_iff_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.keepsClasses_eternal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.alpha_one_not_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.horizon_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.early_letter_fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.exact_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.guarded_graph_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.rowGap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.tv_row_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.alpha_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.alpha_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.alpha_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.alpha_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.contraction_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.dobrushin_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.tv_push_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.dobrushin_contraction_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.tv_run_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.alpha_comp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.alpha_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.pow_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.pow_succ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.pow_mul_linear_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.mul_den_eq_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.pow_eventually_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.erasure_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.erasure_error_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.erasure_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.exact_invariant_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.bsc_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.alpha_bsc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.run_bsc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.bsc_exact_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Grp.mul_assoc' does not depend on any axioms
+'HybridAlgebra.Grp.one_mul'' does not depend on any axioms
+'HybridAlgebra.Grp.inv_mul'' does not depend on any axioms
+'HybridAlgebra.Grp.mul_left_cancel' does not depend on any axioms
+'HybridAlgebra.Grp.mul_inv' does not depend on any axioms
+'HybridAlgebra.Grp.mul_one' does not depend on any axioms
+'HybridAlgebra.Grp.inv_eq_of_mul' does not depend on any axioms
+'HybridAlgebra.Grp.inv_inv' does not depend on any axioms
+'HybridAlgebra.Grp.inv_mul_rev' does not depend on any axioms
+'HybridAlgebra.Grp.inv_one' does not depend on any axioms
+'HybridAlgebra.Grp.inv_mul_eq_one' does not depend on any axioms
+'HybridAlgebra.Grp.mul_right_cancel' does not depend on any axioms
+'HybridAlgebra.Grp.conj_eq_one' depends on axioms: [propext]
+'HybridAlgebra.Grp.word_append' does not depend on any axioms
+'HybridAlgebra.Grp.act_step' does not depend on any axioms
+'HybridAlgebra.Grp.step_injective' does not depend on any axioms
+'HybridAlgebra.card_Z' depends on axioms: [propext, Quot.sound]
+'HybridAlgebra.S3.app_mul' depends on axioms: [propext, Classical.choice]
+'HybridAlgebra.S3.app_faithful' depends on axioms: [propext]
+'HybridAlgebra.S3.app_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.S3.not_commutative' depends on axioms: [propext, Classical.choice]
+'HybridAlgebra.S3.sign_mul' depends on axioms: [propext, Classical.choice]
+'HybridAlgebra.fiber_word_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.fiber_word_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.isWalk_append' does not depend on any axioms
+'HybridAlgebra.LGraph.hol_append' depends on axioms: [propext]
+'HybridAlgebra.LGraph.hol_cons' does not depend on any axioms
+'HybridAlgebra.LGraph.hol_nil' does not depend on any axioms
+'HybridAlgebra.LGraph.val_flip' does not depend on any axioms
+'HybridAlgebra.LGraph.isWalk_rev' depends on axioms: [propext]
+'HybridAlgebra.LGraph.hol_rev' depends on axioms: [propext]
+'HybridAlgebra.LGraph.transport' depends on axioms: [propext, Quot.sound]
+'HybridAlgebra.LGraph.frustrated_of_closed_walk' depends on axioms: [propext, Quot.sound]
+'HybridAlgebra.LGraph.exists_violated_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.hol_rotate' depends on axioms: [propext]
+'HybridAlgebra.LGraph.hol_gauge' does not depend on any axioms
+'HybridAlgebra.LGraph.Frame.cycle_walk' depends on axioms: [propext]
+'HybridAlgebra.LGraph.Frame.hol_cycle' depends on axioms: [propext]
+'HybridAlgebra.LGraph.Frame.satEdge_iff' depends on axioms: [propext]
+'HybridAlgebra.LGraph.Forest.climb_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.Forest.path_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.Forest.tree_edge_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.satisfiable_iff_fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.Joined.refl' does not depend on any axioms
+'HybridAlgebra.LGraph.Joined.symm' depends on axioms: [propext]
+'HybridAlgebra.LGraph.Joined.trans' does not depend on any axioms
+'HybridAlgebra.LGraph.joined_edge' does not depend on any axioms
+'HybridAlgebra.LGraph.isWalk_last' depends on axioms: [propext]
+'HybridAlgebra.LGraph.exists_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.exists_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.satisfiable_iff_holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.isWalk_split' does not depend on any axioms
+'HybridAlgebra.LGraph.split_of_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.exists_short_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.uses_every_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.ring_needs_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.solutions_torsor' depends on axioms: [propext, Quot.sound]
+'HybridAlgebra.LGraph.verdict_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Fooling.distinctRows' does not depend on any axioms
+'HybridAlgebra.fooling_of_identity' depends on axioms: [propext]
+'HybridAlgebra.interface_must_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.fooling_must_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.messages_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.errorProb_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.stochastic_must_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.noisy_interface_is_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Protocol.length_scripts' depends on axioms: [propext]
+'HybridAlgebra.Protocol.transcript_mem' depends on axioms: [propext, Quot.sound]
+'HybridAlgebra.Protocol.leaves_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Protocol.rectangle' depends on axioms: [propext]
+'HybridAlgebra.Protocol.fooling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.allBits_injective' does not depend on any axioms
+'HybridAlgebra.eq_fooling' depends on axioms: [propext]
+'HybridAlgebra.equality_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.disj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.disj_fooling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.disjointness_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.group_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.reach_iff_not_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.connectivity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.probe_reads' depends on axioms: [propext, Classical.choice]
+'HybridAlgebra.partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.norm1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.norm1_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.tv_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.push_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.push_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.push_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.push_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.push_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.IsDist.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.IsDist.dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.IsDist.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Stochastic.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Stochastic.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.IsDist.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Stochastic.mpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.run_eq_push_mpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.run_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.tv_eq_one_sub_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.min_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.tv_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.tv_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.tv_lt_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.says_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.totalError_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.totalError_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.weighted_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.disjoint_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.LGraph.floor_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.windmill_family' depends on axioms: [propext]
+'HybridAlgebra.windmill_disjoint' depends on axioms: [propext]
+'HybridAlgebra.windmill_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.windmill_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.k4_family' depends on axioms: [propext]
+'HybridAlgebra.oddK4_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.oddK4_split' depends on axioms: [propext, Quot.sound]
+'HybridAlgebra.oddK4_no_disjoint_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.hol_all_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.commutator_needs_order' depends on axioms: [propext, Classical.choice]
+'HybridAlgebra.act_append' does not depend on any axioms
+'HybridAlgebra.runWord_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.runWord_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.IsDist.runWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.chain_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.serial_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.alpha_serial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.serial_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.serial_strict_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.serial_no_exact_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.driver_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.guarded_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.split_eq_guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.margS_prodLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.margX_prodLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.IsDist.prodLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.margS_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.zero_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.zero_drift_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.fiber_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.margX_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.zero_interference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.split_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.guarded_push_prodLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.guarded_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.driven_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.IsDist.driven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.driven_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.interference_washout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.outLaw_prodLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.readout_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.readout_abstain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.guarded_keepsClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_flatMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.mul_lsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.le_lsum_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.abs_lsum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lsum_ite_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.mul_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.abs_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_ite_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.exists_pos_of_sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.le_lmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lmax_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lmax_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.lmax_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.nodup_map' depends on axioms: [propext, Quot.sound]
+'HybridAlgebra.nodup_prod' depends on axioms: [propext, Quot.sound]
+'HybridAlgebra.sum_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.sum_bool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.card_fin' depends on axioms: [propext, Quot.sound]
+'HybridAlgebra.card_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.card_le_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.surjective_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.persistent_slip' does not depend on any axioms
+'HybridAlgebra.Transfer.parser_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.binary_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.positive_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.sharp_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.matched_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.private_coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.fans_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.no_false_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.public_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.triangles' depends on axioms: [propext]
+'HybridAlgebra.Transfer.primal5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.k5_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.k5_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.support_or_cut' depends on axioms: [propext]
+'HybridAlgebra.Transfer.contains_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.no_disjoint_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.two_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.cover5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.lp5_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.lp4_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.product_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridAlgebra.Transfer.rejected_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+all checks passed
