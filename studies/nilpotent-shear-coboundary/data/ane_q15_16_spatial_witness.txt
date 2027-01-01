@@ -1,0 +1,75 @@
+plan ane=6 cpu=3 gpu=0
+    op[01] ios18.cast                       out=cast_1           -> CPU
+    op[03] ios18.cast                       out=cast_0           -> CPU
+    op[10] ios18.conv                       out=conv_0           -> ANE
+    op[17] ios18.conv                       out=conv_1           -> ANE
+    op[24] ios18.conv                       out=conv_2           -> ANE
+    op[31] ios18.conv                       out=conv_3           -> ANE
+    op[38] ios18.conv                       out=conv_4           -> ANE
+    op[41] ios18.concat                     out=out__pre__output__fp32__cast -> ANE
+    op[43] ios18.cast                       out=out              -> CPU
+ane0_rd=43644928 dcs=39911424 calls=5
+slot 0 1500 0100 70e2
+slot 1 1900 0300 74e2
+slot 2 9500 8100 70e2
+slot 3 9900 8300 74e2
+slot 4 1880 0200 70e2
+slot 5 1c80 0500 74e2
+slot 6 9880 8200 70e2
+slot 7 9c80 8500 74e2
+slot 8 1a80 0300 70e2
+slot 9 1e80 0700 74e2
+slot 10 9a80 8300 70e2
+slot 11 9e80 8700 74e2
+slot 12 1c40 0400 70e2
+slot 13 2040 0880 74e2
+slot 14 9c40 8400 70e2
+slot 15 a040 8880 74e2
+slot 16 1d40 0500 70e2
+slot 17 2140 0980 74e2
+slot 18 9d40 8500 70e2
+slot 19 a140 8980 74e2
+slot 20 1e40 0600 70e2
+slot 21 2240 0a80 74e2
+slot 22 9e40 8600 70e2
+slot 23 a240 8a80 74e2
+slot 24 1f40 0700 70e2
+slot 25 2340 0b80 74e2
+slot 26 9f40 8700 70e2
+slot 27 a340 8b80 74e2
+slot 28 2020 0800 70e2
+slot 29 2420 0c40 74e2
+slot 30 a020 8800 70e2
+slot 31 a420 8c40 74e2
+slot 32 1700 0200 70e2
+slot 33 1b00 0400 74e2
+slot 34 9700 8200 70e2
+slot 35 9b00 8400 74e2
+slot 36 1980 0300 70e2
+slot 37 1d80 0600 74e2
+slot 38 9980 8300 70e2
+slot 39 9d80 8600 74e2
+slot 40 1b80 0400 70e2
+slot 41 1f80 0800 74e2
+slot 42 9b80 8400 70e2
+slot 43 9f80 8800 74e2
+slot 44 1cc0 0500 70e2
+slot 45 20c0 0900 74e2
+slot 46 9cc0 8500 70e2
+slot 47 a0c0 8900 74e2
+slot 48 1dc0 0600 70e2
+slot 49 21c0 0a00 74e2
+slot 50 9dc0 8600 70e2
+slot 51 a1c0 8a00 74e2
+slot 52 1ec0 0700 70e2
+slot 53 22c0 0b00 74e2
+slot 54 9ec0 8700 70e2
+slot 55 a2c0 8b00 74e2
+slot 56 1fc0 0800 70e2
+slot 57 23c0 0c00 74e2
+slot 58 9fc0 8800 70e2
+slot 59 a3c0 8c00 74e2
+slot 60 2060 0880 70e2
+slot 61 2460 0c80 74e2
+slot 62 a060 8880 70e2
+slot 63 a460 8c80 74e2
