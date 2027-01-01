@@ -1,0 +1,6 @@
+name = "local42"
+version = "1.0.0"
+defaultTargets = ["Local42"]
+
+[[lean_lib]]
+name = "Local42"

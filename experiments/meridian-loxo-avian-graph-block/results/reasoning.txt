@@ -1,0 +1,3 @@
+seed 424242 lengths 4081 S5 learned entries 600
+full matches for pointer, S5, boundary, cycle flip, rejection, decimal: 4144 4144 4144 4144 4144 4144
+All comparisons passed in NumPy and C++.

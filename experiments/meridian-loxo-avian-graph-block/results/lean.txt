@@ -1,0 +1,34 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+✔ [3/5] Built Local42 (478ms)
+Build completed successfully (5 jobs).
+replaying Local42 with --fresh
+fresh replay passed
+28 theorems checked for custom axioms
+'Local42.mul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.sq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.unit_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.relative_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.gain_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.total_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.scale_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.spectral_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.graph_sound' depends on axioms: [propext, Quot.sound]
+'Local42.pointer_jump' depends on axioms: [propext]
+'Local42.boundary_add' depends on axioms: [propext, Quot.sound]
+'Local42.path_step' does not depend on any axioms
+'Local42.telescope' depends on axioms: [propext]
+'Local42.cycle_invariance' depends on axioms: [propext, Quot.sound]
+'Local42.certificate' depends on axioms: [propext, Quot.sound]
+'Local42.valid_difference' depends on axioms: [propext, Quot.sound]
+'Local42.power_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.power_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.strict_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.consensus_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.transport_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local42.noncommuting' depends on axioms: [propext, Classical.choice, Quot.sound]

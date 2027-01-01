@@ -1,0 +1,15 @@
+{
+  "cpu": "11th Gen Intel(R) Core(TM) i9-11900H @ 2.50GHz",
+  "os": "Linux",
+  "kernel": "7.2.15-1-omarchy",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "compiler": "g++ (GCC) 16.2.1 20260810",
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  }
+}
