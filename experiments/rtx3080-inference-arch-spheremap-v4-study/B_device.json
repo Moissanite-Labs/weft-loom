@@ -1,0 +1,17 @@
+{
+  "start": 152350.638692029,
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+  "sm": 86,
+  "memory": 8277196800,
+  "driver": "615.78.08",
+  "memory_clock_mhz": 6001,
+  "bus_bits": 256,
+  "peak_gbs": 384.064,
+  "triton": "3.9.0",
+  "final_allocated_bytes": 0,
+  "end": 152383.991253355,
+  "elapsed_s": 33.35256132599898,
+  "board_peak_mib": 597
+}
