@@ -1,0 +1,639 @@
+'ZRC.Z1A.q_le_iff' does not depend on any axioms
+'ZRC.Z1A.q_arith' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.nceil_spec' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part1_reenc_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part1_rank_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part1_coord_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part1_sub_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part1_subset_encloses' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part2_reenc_obstruction' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part2_coord_obstruction' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part2_sub_obstruction' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part2_exact' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part2_uniform_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part3_uniform_bound' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part3_simple_bound' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part3_tau_attained' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part3_auerbach' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part4_diamond_lower' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part4_betaU' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part4_planar_upper' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part4_constant_two' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part5_helly_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part5_jd_rank1' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part5_jd_coord_lower' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part5_jd_coord_sharp' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part5_jd_sub_lower_one' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part5_jd_sub_lower' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part5_jd_sub_sharp' depends on axioms: [propext, Quot.sound]
+'ZRC.Z1A.part5_coord_claim_refuted' depends on axioms: [propext, Quot.sound]
+'ZRC.CSemi.toAdd' does not depend on any axioms
+'ZRC.CSemi.toMul' does not depend on any axioms
+'ZRC.CSemi.nat' does not depend on any axioms
+'ZRC.CSemi.add_assoc' does not depend on any axioms
+'ZRC.CSemi.add_comm' does not depend on any axioms
+'ZRC.CSemi.mul_assoc' does not depend on any axioms
+'ZRC.CSemi.mul_comm' does not depend on any axioms
+'ZRC.CSemi.mul_add' does not depend on any axioms
+'ZRC.CSemi.zero_add' does not depend on any axioms
+'ZRC.CSemi.zero_mul' does not depend on any axioms
+'ZRC.CSemi.one_mul' does not depend on any axioms
+'ZRC.CSemi.nat_succ' does not depend on any axioms
+'ZRC.CRing.toCSemi' does not depend on any axioms
+'ZRC.CRing.toNeg' does not depend on any axioms
+'ZRC.CRing.toSub' does not depend on any axioms
+'ZRC.CRing.add_neg' does not depend on any axioms
+'ZRC.CRing.sub_eq' does not depend on any axioms
+'ZRC.instOfNatCSemi' does not depend on any axioms
+'ZRC.npow' does not depend on any axioms
+'ZRC.instPowCSemi' does not depend on any axioms
+'ZRC.add_zero'' does not depend on any axioms
+'ZRC.mul_zero'' does not depend on any axioms
+'ZRC.mul_one'' does not depend on any axioms
+'ZRC.add_mul'' does not depend on any axioms
+'ZRC.add_left_comm'' does not depend on any axioms
+'ZRC.mul_left_comm'' does not depend on any axioms
+'ZRC.add_add_comm'' does not depend on any axioms
+'ZRC.mul_mul_comm'' does not depend on any axioms
+'ZRC.nat_add' does not depend on any axioms
+'ZRC.nat_mul' does not depend on any axioms
+'ZRC.lk' does not depend on any axioms
+'ZRC.evM' does not depend on any axioms
+'ZRC.evP' does not depend on any axioms
+'ZRC.mergeAux' does not depend on any axioms
+'ZRC.merge' does not depend on any axioms
+'ZRC.cmpM' does not depend on any axioms
+'ZRC.addAux' does not depend on any axioms
+'ZRC.addP' does not depend on any axioms
+'ZRC.insP' does not depend on any axioms
+'ZRC.scaleP' does not depend on any axioms
+'ZRC.mulP' does not depend on any axioms
+'ZRC.eqM' does not depend on any axioms
+'ZRC.eqP' does not depend on any axioms
+'ZRC.beq_sound' does not depend on any axioms
+'ZRC.cmpM_eq' does not depend on any axioms
+'ZRC.eqM_sound' does not depend on any axioms
+'ZRC.eqP_sound' does not depend on any axioms
+'ZRC.evM_mergeAux' does not depend on any axioms
+'ZRC.evM_merge' does not depend on any axioms
+'ZRC.evP_addAux' does not depend on any axioms
+'ZRC.evP_addP' does not depend on any axioms
+'ZRC.evP_scaleP' does not depend on any axioms
+'ZRC.evP_mulP' does not depend on any axioms
+'ZRC.powP' does not depend on any axioms
+'ZRC.evP_one' does not depend on any axioms
+'ZRC.evP_powP' does not depend on any axioms
+'ZRC.numP' does not depend on any axioms
+'ZRC.Ex.nf' does not depend on any axioms
+'ZRC.Ex.nf.go' does not depend on any axioms
+'ZRC.chk' does not depend on any axioms
+'ZRC.Ex.ev' does not depend on any axioms
+'ZRC.add_right_cancel'' does not depend on any axioms
+'ZRC.Rp' does not depend on any axioms
+'ZRC.Rp.add' does not depend on any axioms
+'ZRC.neg_mul'' does not depend on any axioms
+'ZRC.Rp.neg' does not depend on any axioms
+'ZRC.Rp.mul' does not depend on any axioms
+'ZRC.Rp.one' does not depend on any axioms
+'ZRC.Rp.powGo' does not depend on any axioms
+'ZRC.nf_sound' does not depend on any axioms
+'ZRC.chk_sound' does not depend on any axioms
+'ZRC.Lk.eq' does not depend on any axioms
+'ZRC.lkZero' does not depend on any axioms
+'ZRC.lkSucc' does not depend on any axioms
+'ZRC.Rf.eq' does not depend on any axioms
+'ZRC.rfAdd' does not depend on any axioms
+'ZRC.rfMul' does not depend on any axioms
+'ZRC.rfSub' does not depend on any axioms
+'ZRC.rfNeg' does not depend on any axioms
+'ZRC.rfPow' does not depend on any axioms
+'ZRC.rfNum0' does not depend on any axioms
+'ZRC.rfNum1' does not depend on any axioms
+'ZRC.rfNum2' does not depend on any axioms
+'ZRC.rfNum3' does not depend on any axioms
+'ZRC.rfNum4' does not depend on any axioms
+'ZRC.rfNat' does not depend on any axioms
+'ZRC.rfVar' does not depend on any axioms
+'ZRC.ring_eq' does not depend on any axioms
+'ZRC.lc1' does not depend on any axioms
+'ZRC.stepc' does not depend on any axioms
+'ZRC.lc2' does not depend on any axioms
+'ZRC.lc3' does not depend on any axioms
+'ZRC.lc4' does not depend on any axioms
+'ZRC.CRing.casesOn' does not depend on any axioms
+'ZRC.CRing.ctorIdx' does not depend on any axioms
+'ZRC.CRing.mk.noConfusion' does not depend on any axioms
+'ZRC.CRing.noConfusion' does not depend on any axioms
+'ZRC.CRing.noConfusionType' does not depend on any axioms
+'ZRC.CRing.recOn' does not depend on any axioms
+'ZRC.CSemi.casesOn' does not depend on any axioms
+'ZRC.CSemi.ctorIdx' does not depend on any axioms
+'ZRC.CSemi.mk.noConfusion' does not depend on any axioms
+'ZRC.CSemi.noConfusion' does not depend on any axioms
+'ZRC.CSemi.noConfusionType' does not depend on any axioms
+'ZRC.CSemi.recOn' does not depend on any axioms
+'ZRC.Ex.add.elim' does not depend on any axioms
+'ZRC.Ex.add.inj' does not depend on any axioms
+'ZRC.Ex.add.injEq' depends on axioms: [propext]
+'ZRC.Ex.add.noConfusion' does not depend on any axioms
+'ZRC.Ex.add.sizeOf_spec' does not depend on any axioms
+'ZRC.Ex.below' does not depend on any axioms
+'ZRC.Ex.brecOn' does not depend on any axioms
+'ZRC.Ex.brecOn.eq' does not depend on any axioms
+'ZRC.Ex.brecOn.go' does not depend on any axioms
+'ZRC.Ex.casesOn' does not depend on any axioms
+'ZRC.Ex.ctorElim' does not depend on any axioms
+'ZRC.Ex.ctorElimType' does not depend on any axioms
+'ZRC.Ex.ctorIdx' does not depend on any axioms
+'ZRC.Ex.mul.elim' does not depend on any axioms
+'ZRC.Ex.mul.inj' does not depend on any axioms
+'ZRC.Ex.mul.injEq' depends on axioms: [propext]
+'ZRC.Ex.mul.noConfusion' does not depend on any axioms
+'ZRC.Ex.mul.sizeOf_spec' does not depend on any axioms
+'ZRC.Ex.neg.elim' does not depend on any axioms
+'ZRC.Ex.neg.inj' does not depend on any axioms
+'ZRC.Ex.neg.injEq' depends on axioms: [propext]
+'ZRC.Ex.neg.noConfusion' does not depend on any axioms
+'ZRC.Ex.neg.sizeOf_spec' does not depend on any axioms
+'ZRC.Ex.noConfusion' does not depend on any axioms
+'ZRC.Ex.noConfusionType' does not depend on any axioms
+'ZRC.Ex.num.elim' does not depend on any axioms
+'ZRC.Ex.num.inj' does not depend on any axioms
+'ZRC.Ex.num.injEq' depends on axioms: [propext]
+'ZRC.Ex.num.noConfusion' does not depend on any axioms
+'ZRC.Ex.num.sizeOf_spec' does not depend on any axioms
+'ZRC.Ex.pow.elim' does not depend on any axioms
+'ZRC.Ex.pow.inj' does not depend on any axioms
+'ZRC.Ex.pow.injEq' depends on axioms: [propext]
+'ZRC.Ex.pow.noConfusion' does not depend on any axioms
+'ZRC.Ex.pow.sizeOf_spec' does not depend on any axioms
+'ZRC.Ex.recOn' does not depend on any axioms
+'ZRC.Ex.sub.elim' does not depend on any axioms
+'ZRC.Ex.sub.inj' does not depend on any axioms
+'ZRC.Ex.sub.injEq' depends on axioms: [propext]
+'ZRC.Ex.sub.noConfusion' does not depend on any axioms
+'ZRC.Ex.sub.sizeOf_spec' does not depend on any axioms
+'ZRC.Ex.var.elim' does not depend on any axioms
+'ZRC.Ex.var.inj' does not depend on any axioms
+'ZRC.Ex.var.injEq' depends on axioms: [propext]
+'ZRC.Ex.var.noConfusion' does not depend on any axioms
+'ZRC.Ex.var.sizeOf_spec' does not depend on any axioms
+'ZRC.Lk.casesOn' does not depend on any axioms
+'ZRC.Lk.recOn' does not depend on any axioms
+'ZRC.Rf.casesOn' does not depend on any axioms
+'ZRC.Rf.recOn' does not depend on any axioms
+'ZRC.addAux.eq_def' does not depend on any axioms
+'ZRC.cmpM.eq_def' does not depend on any axioms
+'ZRC.eqM.eq_def' does not depend on any axioms
+'ZRC.eqP.eq_def' does not depend on any axioms
+'ZRC.mergeAux.eq_def' does not depend on any axioms
+'ZRC.OField.toCRing' does not depend on any axioms
+'ZRC.OField.toLE' does not depend on any axioms
+'ZRC.OField.inv' does not depend on any axioms
+'ZRC.OField.mul_inv' does not depend on any axioms
+'ZRC.OField.decLe' does not depend on any axioms
+'ZRC.OField.le_refl' does not depend on any axioms
+'ZRC.OField.le_trans' does not depend on any axioms
+'ZRC.OField.le_antisymm' does not depend on any axioms
+'ZRC.OField.le_total' does not depend on any axioms
+'ZRC.OField.add_le' does not depend on any axioms
+'ZRC.OField.mul_nn' does not depend on any axioms
+'ZRC.OField.one_pos' does not depend on any axioms
+'ZRC.instLTOField' does not depend on any axioms
+'ZRC.instDecLe' does not depend on any axioms
+'ZRC.instDecLt' does not depend on any axioms
+'ZRC.instDecEqO' does not depend on any axioms
+'ZRC.le_rfl'' does not depend on any axioms
+'ZRC.le_tr' does not depend on any axioms
+'ZRC.le_eq' does not depend on any axioms
+'ZRC.not_le'' does not depend on any axioms
+'ZRC.le_of_lt'' does not depend on any axioms
+'ZRC.lt_or_ge'' does not depend on any axioms
+'ZRC.lt_irrefl'' does not depend on any axioms
+'ZRC.not_lt_le' does not depend on any axioms
+'ZRC.lt_of_lt_of_le'' does not depend on any axioms
+'ZRC.lt_of_le_of_lt'' does not depend on any axioms
+'ZRC.ne_of_lt'' does not depend on any axioms
+'ZRC.lt_of_le_ne' does not depend on any axioms
+'ZRC.sub_nn' does not depend on any axioms
+'ZRC.le_of_sub_nn' does not depend on any axioms
+'ZRC.le_by' does not depend on any axioms
+'ZRC.sub_pos'' does not depend on any axioms
+'ZRC.lt_by' does not depend on any axioms
+'ZRC.nn_add' does not depend on any axioms
+'ZRC.nn_mul' does not depend on any axioms
+'ZRC.one_pos'' does not depend on any axioms
+'ZRC.one_nn' does not depend on any axioms
+'ZRC.one_ne' does not depend on any axioms
+'ZRC.pos_add_nn' does not depend on any axioms
+'ZRC.nn_add_pos' does not depend on any axioms
+'ZRC.add_le_add'' does not depend on any axioms
+'ZRC.mul_le_l' does not depend on any axioms
+'ZRC.mul_le_r' does not depend on any axioms
+'ZRC.nat_nn' does not depend on any axioms
+'ZRC.nat_pos'' does not depend on any axioms
+'ZRC.nat_le' depends on axioms: [propext]
+'ZRC.two_pos'' does not depend on any axioms
+'ZRC.mul_inv'' does not depend on any axioms
+'ZRC.mul_eq_zero'' does not depend on any axioms
+'ZRC.mul_ne' does not depend on any axioms
+'ZRC.neg_ne' does not depend on any axioms
+'ZRC.pos_mul' does not depend on any axioms
+'ZRC.inv_ne' does not depend on any axioms
+'ZRC.sq_nn' does not depend on any axioms
+'ZRC.inv_pos'' does not depend on any axioms
+'ZRC.le_of_mul_le' does not depend on any axioms
+'ZRC.mul_lt_l' does not depend on any axioms
+'ZRC.add_lt_add'' does not depend on any axioms
+'ZRC.left_zero' does not depend on any axioms
+'ZRC.right_zero' does not depend on any axioms
+'ZRC.ab' does not depend on any axioms
+'ZRC.ab_nn'' does not depend on any axioms
+'ZRC.ab_np' does not depend on any axioms
+'ZRC.ab_cases' does not depend on any axioms
+'ZRC.ab_nn' does not depend on any axioms
+'ZRC.le_ab' does not depend on any axioms
+'ZRC.neg_le_ab' does not depend on any axioms
+'ZRC.ab_le' does not depend on any axioms
+'ZRC.ab_zero' does not depend on any axioms
+'ZRC.ab_neg' does not depend on any axioms
+'ZRC.ab_add' does not depend on any axioms
+'ZRC.ab_sub' does not depend on any axioms
+'ZRC.ab_mul' does not depend on any axioms
+'ZRC.ab_eq_zero' does not depend on any axioms
+'ZRC.ab_pos' does not depend on any axioms
+'ZRC.ab_ab' does not depend on any axioms
+'ZRC.ab_one' does not depend on any axioms
+'ZRC.S' does not depend on any axioms
+'ZRC.S_congr' does not depend on any axioms
+'ZRC.S_zero' does not depend on any axioms
+'ZRC.S_add' does not depend on any axioms
+'ZRC.S_mul' does not depend on any axioms
+'ZRC.S_mul_r' does not depend on any axioms
+'ZRC.S_neg' does not depend on any axioms
+'ZRC.S_sub' does not depend on any axioms
+'ZRC.S_le' does not depend on any axioms
+'ZRC.S_nn' does not depend on any axioms
+'ZRC.S_term' depends on axioms: [propext, Quot.sound]
+'ZRC.S_all_zero' depends on axioms: [propext, Quot.sound]
+'ZRC.S_single' depends on axioms: [propext, Quot.sound]
+'ZRC.S_pick' depends on axioms: [propext, Quot.sound]
+'ZRC.S_pick_r' depends on axioms: [propext, Quot.sound]
+'ZRC.S_swap' does not depend on any axioms
+'ZRC.S_tail' depends on axioms: [propext, Quot.sound]
+'ZRC.ab_S' does not depend on any axioms
+'ZRC.S_const' does not depend on any axioms
+'ZRC.search' depends on axioms: [propext, Quot.sound]
+'ZRC.ne_search' depends on axioms: [propext, Quot.sound]
+'ZRC.fin_choice' depends on axioms: [propext, Quot.sound]
+'ZRC.cnt' does not depend on any axioms
+'ZRC.cnt_mono' depends on axioms: [propext, Quot.sound]
+'ZRC.cnt_le' depends on axioms: [propext, Quot.sound]
+'ZRC.cnt_compl' depends on axioms: [propext, Quot.sound]
+'ZRC.cnt_or' depends on axioms: [propext, Quot.sound]
+'ZRC.cnt_lt' depends on axioms: [propext, Quot.sound]
+'ZRC.S_cnt' does not depend on any axioms
+'ZRC.OField.casesOn' does not depend on any axioms
+'ZRC.OField.ctorIdx' does not depend on any axioms
+'ZRC.OField.mk.noConfusion' does not depend on any axioms
+'ZRC.OField.noConfusion' does not depend on any axioms
+'ZRC.OField.noConfusionType' does not depend on any axioms
+'ZRC.OField.recOn' does not depend on any axioms
+'ZRC.instCRingInt' depends on axioms: [propext]
+'ZRC.rfIntLit0' depends on axioms: [propext]
+'ZRC.rfIntLit1' depends on axioms: [propext]
+'ZRC.Q.num' does not depend on any axioms
+'ZRC.Q.den' does not depend on any axioms
+'ZRC.Q.den_pos' does not depend on any axioms
+'ZRC.Q.red' does not depend on any axioms
+'ZRC.Q.ext'' does not depend on any axioms
+'ZRC.Q.den_ne' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.den_dvd' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.eq_of_cross' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.Rep' does not depend on any axioms
+'ZRC.Q.Rep.congr' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.Rep.uniq' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.Rep.self' does not depend on any axioms
+'ZRC.Q.natAbs_div' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.mk'' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.Rep.mk' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.add' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.mul' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.neg' does not depend on any axioms
+'ZRC.Q.ofNat' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.invAux' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.inv' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.instAdd' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.instMul' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.instNeg' does not depend on any axioms
+'ZRC.Q.instSub' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.Rep.add' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.Rep.mul' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.Rep.neg' depends on axioms: [propext]
+'ZRC.Q.Rep.nat' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.Rep.zero_num' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.mul_inv''' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.instCRing' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.le' does not depend on any axioms
+'ZRC.Q.instLE' does not depend on any axioms
+'ZRC.Q.Rep.le_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.nonneg_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.instOField' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.frac' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.mul_den' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.instInhabited' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.eval_test' depends on axioms: [propext, Quot.sound]
+'ZRC.Q.casesOn' does not depend on any axioms
+'ZRC.Q.ctorIdx' does not depend on any axioms
+'ZRC.Q.mk.inj' does not depend on any axioms
+'ZRC.Q.mk.injEq' depends on axioms: [propext]
+'ZRC.Q.mk.noConfusion' does not depend on any axioms
+'ZRC.Q.mk.sizeOf_spec' does not depend on any axioms
+'ZRC.Q.noConfusion' does not depend on any axioms
+'ZRC.Q.noConfusionType' does not depend on any axioms
+'ZRC.Q.recOn' does not depend on any axioms
+'ZRC.dot' does not depend on any axioms
+'ZRC.sup' does not depend on any axioms
+'ZRC.box' does not depend on any axioms
+'ZRC.code' does not depend on any axioms
+'ZRC.nnz' does not depend on any axioms
+'ZRC.Sparse' does not depend on any axioms
+'ZRC.Encloses' does not depend on any axioms
+'ZRC.DistortionLe' does not depend on any axioms
+'ZRC.HasFiniteDistortion' does not depend on any axioms
+'ZRC.CReenc' does not depend on any axioms
+'ZRC.keep' does not depend on any axioms
+'ZRC.dropped' does not depend on any axioms
+'ZRC.CCoord' does not depend on any axioms
+'ZRC.CSub' does not depend on any axioms
+'ZRC.KernelSupport' does not depend on any axioms
+'ZRC.RankLe' does not depend on any axioms
+'ZRC.RowsDependent' does not depend on any axioms
+'ZRC.NonzeroColsLe' does not depend on any axioms
+'ZRC.HellyCondition' does not depend on any axioms
+'ZRC.JdMinusId' does not depend on any axioms
+'ZRC.col' does not depend on any axioms
+'ZRC.unit' does not depend on any axioms
+'ZRC.dot_add' does not depend on any axioms
+'ZRC.dot_smul' does not depend on any axioms
+'ZRC.dot_unit' depends on axioms: [propext, Quot.sound]
+'ZRC.dot_sum' does not depend on any axioms
+'ZRC.dot_rows' depends on axioms: [propext, Quot.sound]
+'ZRC.sup_nn' does not depend on any axioms
+'ZRC.sup_congr_dot' does not depend on any axioms
+'ZRC.sup_congr' does not depend on any axioms
+'ZRC.sup_add' does not depend on any axioms
+'ZRC.sup_smul' does not depend on any axioms
+'ZRC.sup_zero_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.sup_unit' depends on axioms: [propext, Quot.sound]
+'ZRC.box_nn' does not depend on any axioms
+'ZRC.code_nn' does not depend on any axioms
+'ZRC.sup_pad' depends on axioms: [propext, Quot.sound]
+'ZRC.sup_le_box' does not depend on any axioms
+'ZRC.sup_split' does not depend on any axioms
+'ZRC.nnz_mono' depends on axioms: [propext, Quot.sound]
+'ZRC.skip' does not depend on any axioms
+'ZRC.skip_lt' does not depend on any axioms
+'ZRC.skip_ge' depends on axioms: [propext, Quot.sound]
+'ZRC.S_skip' depends on axioms: [propext, Quot.sound]
+'ZRC.dep' depends on axioms: [propext, Quot.sound]
+'ZRC.ip' does not depend on any axioms
+'ZRC.ip_lin' does not depend on any axioms
+'ZRC.ip_lin_l' does not depend on any axioms
+'ZRC.ip_sum' does not depend on any axioms
+'ZRC.ip_sum_l' does not depend on any axioms
+'ZRC.ip_congr' does not depend on any axioms
+'ZRC.ip_unit' depends on axioms: [propext, Quot.sound]
+'ZRC.RowBasis.n' does not depend on any axioms
+'ZRC.RowBasis.q' does not depend on any axioms
+'ZRC.RowBasis.C' does not depend on any axioms
+'ZRC.RowBasis.X' does not depend on any axioms
+'ZRC.RowBasis.le' does not depend on any axioms
+'ZRC.RowBasis.mem' does not depend on any axioms
+'ZRC.RowBasis.span' does not depend on any axioms
+'ZRC.RowBasis.dual' does not depend on any axioms
+'ZRC.rowBasis' depends on axioms: [propext, Quot.sound]
+'ZRC.RowBasis.indep' depends on axioms: [propext, Quot.sound]
+'ZRC.RowBasis.le_of_dep' depends on axioms: [propext, Quot.sound]
+'ZRC.RowBasis.casesOn' does not depend on any axioms
+'ZRC.RowBasis.ctorIdx' does not depend on any axioms
+'ZRC.RowBasis.mk.inj' does not depend on any axioms
+'ZRC.RowBasis.mk.injEq' depends on axioms: [propext]
+'ZRC.RowBasis.mk.noConfusion' does not depend on any axioms
+'ZRC.RowBasis.mk.sizeOf_spec' does not depend on any axioms
+'ZRC.RowBasis.noConfusion' does not depend on any axioms
+'ZRC.RowBasis.noConfusionType' does not depend on any axioms
+'ZRC.RowBasis.recOn' does not depend on any axioms
+'ZRC.instInhK' does not depend on any axioms
+'ZRC.sgn' does not depend on any axioms
+'ZRC.sgn_ne' does not depend on any axioms
+'ZRC.det' does not depend on any axioms
+'ZRC.det_congr' depends on axioms: [propext, Quot.sound]
+'ZRC.upd' does not depend on any axioms
+'ZRC.upd_same' does not depend on any axioms
+'ZRC.upd_ne' does not depend on any axioms
+'ZRC.upd_self' depends on axioms: [Quot.sound]
+'ZRC.upd_skip_self' depends on axioms: [propext, Quot.sound]
+'ZRC.unskip' does not depend on any axioms
+'ZRC.upd_skip' depends on axioms: [propext, Quot.sound]
+'ZRC.det_functional' depends on axioms: [propext, Quot.sound]
+'ZRC.det_add' depends on axioms: [propext, Quot.sound]
+'ZRC.det_comb' depends on axioms: [propext, Quot.sound]
+'ZRC.S_adj' depends on axioms: [propext, Quot.sound]
+'ZRC.det_adj' depends on axioms: [propext, Quot.sound]
+'ZRC.upd_comm' depends on axioms: [Quot.sound]
+'ZRC.det_swap' depends on axioms: [propext, Quot.sound]
+'ZRC.det_rows_eq' depends on axioms: [propext, Quot.sound]
+'ZRC.det_two_eq' depends on axioms: [propext, Quot.sound]
+'ZRC.det_replace' depends on axioms: [propext, Quot.sound]
+'ZRC.det_zero_row' depends on axioms: [propext, Quot.sound]
+'ZRC.det_span' depends on axioms: [propext, Quot.sound]
+'ZRC.det_one_ne' depends on axioms: [propext, Quot.sound]
+'ZRC.trunc' does not depend on any axioms
+'ZRC.argmax' depends on axioms: [propext, Quot.sound]
+'ZRC.bs' does not depend on any axioms
+'ZRC.ab_bs' does not depend on any axioms
+'ZRC.sg' does not depend on any axioms
+'ZRC.bs_sg' does not depend on any axioms
+'ZRC.vert' does not depend on any axioms
+'ZRC.auerbach_vertices' depends on axioms: [propext, Quot.sound]
+'ZRC.pair' does not depend on any axioms
+'ZRC.ab_pair_le' does not depend on any axioms
+'ZRC.pair_le' does not depend on any axioms
+'ZRC.pair_sg' does not depend on any axioms
+'ZRC.auerbach' depends on axioms: [propext, Quot.sound]
+'ZRC.maxOn' depends on axioms: [propext]
+'ZRC.between' depends on axioms: [propext]
+'ZRC.ev' does not depend on any axioms
+'ZRC.ext' does not depend on any axioms
+'ZRC.ev_ext' depends on axioms: [propext, Quot.sound]
+'ZRC.comb' does not depend on any axioms
+'ZRC.ev_comb' does not depend on any axioms
+'ZRC.elim' does not depend on any axioms
+'ZRC.elim_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.ev_congr' does not depend on any axioms
+'ZRC.lp_min' depends on axioms: [propext, Quot.sound]
+'ZRC.pats' does not depend on any axioms
+'ZRC.pats_false' depends on axioms: [propext, Quot.sound]
+'ZRC.pats_all' depends on axioms: [propext, Quot.sound]
+'ZRC.pair_congr' does not depend on any axioms
+'ZRC.l1_min' depends on axioms: [propext, Quot.sound]
+'ZRC.minRel' depends on axioms: [propext]
+'ZRC.tau_attained' depends on axioms: [propext, Quot.sound]
+'ZRC.kernelSupport_iff_sup' depends on axioms: [propext, Quot.sound]
+'ZRC.kernel_or_tau' depends on axioms: [propext, Quot.sound]
+'ZRC.not_kernel_of_tau' depends on axioms: [propext, Quot.sound]
+'ZRC.kernel_mask' depends on axioms: [propext, Quot.sound]
+'ZRC.mask_true' depends on axioms: [propext, Quot.sound]
+'ZRC.rho_zero' depends on axioms: [propext, Quot.sound]
+'ZRC.finite_of' depends on axioms: [propext, Quot.sound]
+'ZRC.sup_perturb' does not depend on any axioms
+'ZRC.maskRows' does not depend on any axioms
+'ZRC.maskRho' does not depend on any axioms
+'ZRC.maskRho_nn' does not depend on any axioms
+'ZRC.mask_le' depends on axioms: [Quot.sound]
+'ZRC.rowsDependent_of_rankLe' depends on axioms: [propext, Quot.sound]
+'ZRC.rankLe_of_rowsDependent' depends on axioms: [propext, Quot.sound]
+'ZRC.rankLe_iff_rowsDependent' depends on axioms: [propext, Quot.sound]
+'ZRC.kernelSupport_dec' depends on axioms: [propext, Quot.sound]
+'ZRC.dependent_of_rho_zero' depends on axioms: [propext, Quot.sound]
+'ZRC.creenc_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.dropped_nn' does not depend on any axioms
+'ZRC.keep_le' does not depend on any axioms
+'ZRC.keep_encloses' does not depend on any axioms
+'ZRC.dropped_zero' depends on axioms: [propext, Quot.sound]
+'ZRC.keep_finite_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.ccoord_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.csub_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.ccoord_of_csub' does not depend on any axioms
+'ZRC.nceil' does not depend on any axioms
+'ZRC.cliffMatrix' does not depend on any axioms
+'ZRC.blockQuery' does not depend on any axioms
+'ZRC.cnt_single' depends on axioms: [propext, Quot.sound]
+'ZRC.cnt_interval' depends on axioms: [propext, Quot.sound]
+'ZRC.blockQuery_sparse' depends on axioms: [propext, Quot.sound]
+'ZRC.blockQuery_kernel' depends on axioms: [propext, Quot.sound]
+'ZRC.blocks_fit' depends on axioms: [propext, Quot.sound]
+'ZRC.reenc_obstruction' depends on axioms: [propext, Quot.sound]
+'ZRC.onesMatrix' does not depend on any axioms
+'ZRC.diffQuery' does not depend on any axioms
+'ZRC.diffQuery_sparse' depends on axioms: [propext, Quot.sound]
+'ZRC.dot_diff' depends on axioms: [propext, Quot.sound]
+'ZRC.coord_obstruction' depends on axioms: [propext, Quot.sound]
+'ZRC.sub_obstruction' depends on axioms: [propext, Quot.sound]
+'ZRC.not_finite_of_witness' does not depend on any axioms
+'ZRC.box_zero' does not depend on any axioms
+'ZRC.reenc_exact' depends on axioms: [propext, Quot.sound]
+'ZRC.sub_exact' depends on axioms: [propext, Quot.sound]
+'ZRC.coord_exact' depends on axioms: [propext, Quot.sound]
+'ZRC.finite_of_exact' does not depend on any axioms
+'ZRC.ccoord_uniform_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.csub_uniform_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.cliffRank' does not depend on any axioms
+'ZRC.kappa' does not depend on any axioms
+'ZRC.piv' does not depend on any axioms
+'ZRC.piv_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.piv_false_of_inj' depends on axioms: [propext, Quot.sound]
+'ZRC.S_piv' depends on axioms: [propext, Quot.sound]
+'ZRC.cnt_piv' depends on axioms: [propext, Quot.sound]
+'ZRC.pivots' depends on axioms: [propext, Quot.sound]
+'ZRC.pow_sum' does not depend on any axioms
+'ZRC.elimination' depends on axioms: [propext, Quot.sound]
+'ZRC.active_weight' depends on axioms: [propext, Quot.sound]
+'ZRC.nceil_mul_lt' depends on axioms: [propext, Quot.sound]
+'ZRC.nceil_le' depends on axioms: [propext, Quot.sound]
+'ZRC.uniform_bound' depends on axioms: [propext, Quot.sound]
+'ZRC.kappa_le' depends on axioms: [propext, Quot.sound]
+'ZRC.uniform_bound_simple' depends on axioms: [propext, Quot.sound]
+'ZRC.creenc_uniform_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.sup_col' does not depend on any axioms
+'ZRC.ab_unit' does not depend on any axioms
+'ZRC.box_unit' depends on axioms: [propext, Quot.sound]
+'ZRC.helly_iff' depends on axioms: [propext, Quot.sound]
+'ZRC.encloses_iff_helly' depends on axioms: [propext, Quot.sound]
+'ZRC.S_two' does not depend on any axioms
+'ZRC.diamond' does not depend on any axioms
+'ZRC.vec2' does not depend on any axioms
+'ZRC.dot_vec2' does not depend on any axioms
+'ZRC.sup_diamond' depends on axioms: [propext, Quot.sound]
+'ZRC.code_vec2' does not depend on any axioms
+'ZRC.planar_lower' depends on axioms: [propext, Quot.sound]
+'ZRC.width0' does not depend on any axioms
+'ZRC.phi' does not depend on any axioms
+'ZRC.UpRay' does not depend on any axioms
+'ZRC.DownRay' does not depend on any axioms
+'ZRC.sup2_eq' depends on axioms: [propext, Quot.sound]
+'ZRC.sup2_comb' depends on axioms: [propext, Quot.sound]
+'ZRC.phi_nn' does not depend on any axioms
+'ZRC.width0_nn' does not depend on any axioms
+'ZRC.phi_lip' depends on axioms: [propext, Quot.sound]
+'ZRC.phi_spread' depends on axioms: [propext, Quot.sound]
+'ZRC.phi_convex' depends on axioms: [propext, Quot.sound]
+'ZRC.rays_cover' depends on axioms: [propext, Quot.sound]
+'ZRC.phi_pieces' depends on axioms: [propext, Quot.sound]
+'ZRC.width0_eq' does not depend on any axioms
+'ZRC.tilt_min' depends on axioms: [propext, Quot.sound]
+'ZRC.tilt_min.nn_of' does not depend on any axioms
+'ZRC.betaU_exact' depends on axioms: [propext, Quot.sound]
+'ZRC.planar_upper' depends on axioms: [propext, Quot.sound]
+'ZRC.addQuery' does not depend on any axioms
+'ZRC.Octagonal' does not depend on any axioms
+'ZRC.b2' does not depend on any axioms
+'ZRC.S_b2' does not depend on any axioms
+'ZRC.S_unit' depends on axioms: [propext, Quot.sound]
+'ZRC.S_ones' does not depend on any axioms
+'ZRC.jd_eq' does not depend on any axioms
+'ZRC.jd_diag' does not depend on any axioms
+'ZRC.jd_off' does not depend on any axioms
+'ZRC.ab_jd' does not depend on any axioms
+'ZRC.jd_row' depends on axioms: [propext, Quot.sound]
+'ZRC.ab_diffQuery' does not depend on any axioms
+'ZRC.ab_addQuery' does not depend on any axioms
+'ZRC.S_units' depends on axioms: [propext, Quot.sound]
+'ZRC.box_diff' depends on axioms: [propext, Quot.sound]
+'ZRC.box_add' depends on axioms: [propext, Quot.sound]
+'ZRC.dot_addQ' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_sup_diff' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_nn' does not depend on any axioms
+'ZRC.jd_sup_add' depends on axioms: [propext, Quot.sound]
+'ZRC.nat_sub_eq' depends on axioms: [propext, Quot.sound]
+'ZRC.jdGen' does not depend on any axioms
+'ZRC.jd_rank1_encloses' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_rank1_exact' depends on axioms: [propext, Quot.sound]
+'ZRC.colCost' does not depend on any axioms
+'ZRC.code_diff' depends on axioms: [propext, Quot.sound]
+'ZRC.ab01' does not depend on any axioms
+'ZRC.ab10' does not depend on any axioms
+'ZRC.ab00' does not depend on any axioms
+'ZRC.ab11' does not depend on any axioms
+'ZRC.cost_01' does not depend on any axioms
+'ZRC.cost_10' does not depend on any axioms
+'ZRC.cost_11' does not depend on any axioms
+'ZRC.jd_cost' does not depend on any axioms
+'ZRC.unit_t' does not depend on any axioms
+'ZRC.unit_f' does not depend on any axioms
+'ZRC.b2_t' does not depend on any axioms
+'ZRC.b2_f' does not depend on any axioms
+'ZRC.b2_nn' does not depend on any axioms
+'ZRC.b2_le_one' does not depend on any axioms
+'ZRC.b2_and_le' does not depend on any axioms
+'ZRC.S_profile' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_empty_row' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_coord_lower' depends on axioms: [propext, Quot.sound]
+'ZRC.two_or_one' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_two_kept' depends on axioms: [propext, Quot.sound]
+'ZRC.two_le_cnt' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_sub_lower_one' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_sub_lower' depends on axioms: [propext, Quot.sound]
+'ZRC.sharpKeep' does not depend on any axioms
+'ZRC.cnt_below' depends on axioms: [propext, Quot.sound]
+'ZRC.sharpKeep_cnt' depends on axioms: [propext, Quot.sound]
+'ZRC.keep_part' does not depend on any axioms
+'ZRC.keep_row' does not depend on any axioms
+'ZRC.sharp_diff' depends on axioms: [propext, Quot.sound]
+'ZRC.oct_of_diff' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_coord_sharp' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_diff_le' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_prefix_diff' depends on axioms: [propext, Quot.sound]
+'ZRC.jd_sub_sharp' depends on axioms: [propext, Quot.sound]
+'ZRC.coord_claim_refuted' depends on axioms: [propext, Quot.sound]

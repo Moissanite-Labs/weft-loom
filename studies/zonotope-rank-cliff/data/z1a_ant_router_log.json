@@ -1,0 +1,11 @@
+{
+  "applied_restricted": [],
+  "author_family": "claude-opus-5-6",
+  "clean_room_verification_reserved": "regular-codex-gpt-6.3-astra-and-gpt-6.2-sol",
+  "destination": "opus-5-6",
+  "domain": "convex-geometry",
+  "domain_tier": "ROUTE_GREEN",
+  "route": "ROUTE_AMBER_FAIL_CLOSED",
+  "task_modified": false,
+  "task_sha256": "c72fe892e433bdc4f13a36997597030b9d0013e7781043eec094e372562917b1"
+}
