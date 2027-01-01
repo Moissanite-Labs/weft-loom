@@ -1,0 +1,28 @@
+$ python3 -I -B verify_exact_oracle.py
+PASS registration, measurement hashes, Python syntax, 38 Lean dependency records
+PASS interpreter, closure, independent proof rejection and cut fixtures, 14 expected exceptions
+PASS results and all execution bytes da41ddf696099ab54c7b5cbcc99c6a8251d94804108a5044123666c36409256f
+PASS independent scoring of 33344 traces and 104 bank checks before and after
+PASS 870 paired tests, exact sign enumeration, intervals and Holm correction
+PASS rank, weighted cut, switching, joint ablations, order and supplementary checks
+PASS 108 Pareto points, timing records and all seven decisions
+exit 0, stdout SHA-256 abdb9bd41d5f66d4343d3b64fa7b15c12409f3efe9978e0d1f797e549c84ef06
+$ python3 -I -O -B verify_exact_oracle.py
+PASS registration, measurement hashes, Python syntax, 38 Lean dependency records
+PASS interpreter, closure, independent proof rejection and cut fixtures, 14 expected exceptions
+PASS results and all execution bytes da41ddf696099ab54c7b5cbcc99c6a8251d94804108a5044123666c36409256f
+PASS independent scoring of 33344 traces and 104 bank checks before and after
+PASS 870 paired tests, exact sign enumeration, intervals and Holm correction
+PASS rank, weighted cut, switching, joint ablations, order and supplementary checks
+PASS 108 Pareto points, timing records and all seven decisions
+exit 0, stdout SHA-256 abdb9bd41d5f66d4343d3b64fa7b15c12409f3efe9978e0d1f797e549c84ef06
+$ python3 -I -B -W error verify_exact_oracle.py
+PASS registration, measurement hashes, Python syntax, 38 Lean dependency records
+PASS interpreter, closure, independent proof rejection and cut fixtures, 14 expected exceptions
+PASS results and all execution bytes da41ddf696099ab54c7b5cbcc99c6a8251d94804108a5044123666c36409256f
+PASS independent scoring of 33344 traces and 104 bank checks before and after
+PASS 870 paired tests, exact sign enumeration, intervals and Holm correction
+PASS rank, weighted cut, switching, joint ablations, order and supplementary checks
+PASS 108 Pareto points, timing records and all seven decisions
+exit 0, stdout SHA-256 abdb9bd41d5f66d4343d3b64fa7b15c12409f3efe9978e0d1f797e549c84ef06
+Both byte comparisons passed.

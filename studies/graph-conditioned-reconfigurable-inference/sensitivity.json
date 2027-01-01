@@ -1,0 +1,695 @@
+{
+  "adapter_audit": [
+    {
+      "arm": "fixed_adapt",
+      "counts": {
+        "both": 1,
+        "changed_pair": 8,
+        "gained": 0,
+        "lost": 5,
+        "neither": 6
+      },
+      "seed": 61
+    },
+    {
+      "arm": "topology_plus_adapt",
+      "counts": {
+        "both": 7,
+        "changed_pair": 8,
+        "gained": 0,
+        "lost": 5,
+        "neither": 0
+      },
+      "seed": 61
+    },
+    {
+      "arm": "fixed_adapt",
+      "counts": {
+        "both": 8,
+        "changed_pair": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 4
+      },
+      "seed": 137
+    },
+    {
+      "arm": "topology_plus_adapt",
+      "counts": {
+        "both": 12,
+        "changed_pair": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 0
+      },
+      "seed": 137
+    },
+    {
+      "arm": "fixed_adapt",
+      "counts": {
+        "both": 4,
+        "changed_pair": 8,
+        "gained": 1,
+        "lost": 0,
+        "neither": 7
+      },
+      "seed": 211
+    },
+    {
+      "arm": "topology_plus_adapt",
+      "counts": {
+        "both": 5,
+        "changed_pair": 8,
+        "gained": 0,
+        "lost": 7,
+        "neither": 0
+      },
+      "seed": 211
+    },
+    {
+      "arm": "fixed_adapt",
+      "counts": {
+        "both": 8,
+        "changed_pair": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 4
+      },
+      "seed": 293
+    },
+    {
+      "arm": "topology_plus_adapt",
+      "counts": {
+        "both": 12,
+        "changed_pair": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 0
+      },
+      "seed": 293
+    },
+    {
+      "arm": "fixed_adapt",
+      "counts": {
+        "both": 0,
+        "changed_pair": 4,
+        "gained": 0,
+        "lost": 4,
+        "neither": 8
+      },
+      "seed": 367
+    },
+    {
+      "arm": "topology_plus_adapt",
+      "counts": {
+        "both": 8,
+        "changed_pair": 4,
+        "gained": 0,
+        "lost": 4,
+        "neither": 0
+      },
+      "seed": 367
+    },
+    {
+      "arm": "fixed_adapt",
+      "counts": {
+        "both": 1,
+        "changed_pair": 8,
+        "gained": 0,
+        "lost": 7,
+        "neither": 4
+      },
+      "seed": 449
+    },
+    {
+      "arm": "topology_plus_adapt",
+      "counts": {
+        "both": 5,
+        "changed_pair": 8,
+        "gained": 0,
+        "lost": 7,
+        "neither": 0
+      },
+      "seed": 449
+    },
+    {
+      "arm": "fixed_adapt",
+      "counts": {
+        "both": 5,
+        "changed_pair": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 7
+      },
+      "seed": 523
+    },
+    {
+      "arm": "topology_plus_adapt",
+      "counts": {
+        "both": 12,
+        "changed_pair": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 0
+      },
+      "seed": 523
+    },
+    {
+      "arm": "fixed_adapt",
+      "counts": {
+        "both": 0,
+        "changed_pair": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 12
+      },
+      "seed": 601
+    },
+    {
+      "arm": "topology_plus_adapt",
+      "counts": {
+        "both": 12,
+        "changed_pair": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 0
+      },
+      "seed": 601
+    }
+  ],
+  "costs": {
+    "frontier": {
+      "cut": [
+        [
+          "fixed_frozen",
+          2
+        ],
+        [
+          "fixed_frozen",
+          4
+        ],
+        [
+          "fixed_frozen",
+          6
+        ],
+        [
+          "random_frozen",
+          2
+        ],
+        [
+          "random_frozen",
+          4
+        ],
+        [
+          "random_frozen",
+          6
+        ],
+        [
+          "learned_rewire_frozen",
+          2
+        ],
+        [
+          "learned_rewire_frozen",
+          4
+        ],
+        [
+          "learned_rewire_frozen",
+          6
+        ],
+        [
+          "graph_only_exact",
+          2
+        ],
+        [
+          "graph_only_exact",
+          4
+        ],
+        [
+          "graph_only_exact",
+          6
+        ],
+        [
+          "neural_policy_checker",
+          2
+        ],
+        [
+          "neural_policy_checker",
+          4
+        ],
+        [
+          "neural_policy_checker",
+          6
+        ],
+        [
+          "retrieval_matched",
+          2
+        ],
+        [
+          "retrieval_matched",
+          4
+        ],
+        [
+          "retrieval_matched",
+          6
+        ],
+        [
+          "fixed_extra_budget",
+          2
+        ],
+        [
+          "fixed_extra_budget",
+          4
+        ],
+        [
+          "fixed_extra_budget",
+          6
+        ],
+        [
+          "topology_plus_adapt",
+          2
+        ],
+        [
+          "topology_plus_adapt",
+          4
+        ],
+        [
+          "topology_plus_adapt",
+          6
+        ]
+      ],
+      "joint": [
+        [
+          "random_frozen",
+          2
+        ],
+        [
+          "random_frozen",
+          4
+        ],
+        [
+          "random_frozen",
+          6
+        ],
+        [
+          "learned_rewire_frozen",
+          2
+        ],
+        [
+          "learned_rewire_frozen",
+          4
+        ],
+        [
+          "learned_rewire_frozen",
+          6
+        ],
+        [
+          "graph_only_exact",
+          2
+        ],
+        [
+          "graph_only_exact",
+          4
+        ],
+        [
+          "graph_only_exact",
+          6
+        ],
+        [
+          "retrieval_matched",
+          2
+        ],
+        [
+          "retrieval_matched",
+          4
+        ],
+        [
+          "retrieval_matched",
+          6
+        ],
+        [
+          "fixed_extra_budget",
+          2
+        ],
+        [
+          "fixed_extra_budget",
+          4
+        ],
+        [
+          "fixed_extra_budget",
+          6
+        ],
+        [
+          "topology_plus_adapt",
+          2
+        ],
+        [
+          "topology_plus_adapt",
+          4
+        ],
+        [
+          "topology_plus_adapt",
+          6
+        ]
+      ],
+      "ood": [
+        [
+          "fixed_frozen",
+          2
+        ],
+        [
+          "fixed_frozen",
+          4
+        ],
+        [
+          "fixed_frozen",
+          6
+        ],
+        [
+          "random_frozen",
+          2
+        ],
+        [
+          "learned_rewire_frozen",
+          2
+        ],
+        [
+          "learned_rewire_frozen",
+          4
+        ],
+        [
+          "learned_rewire_frozen",
+          6
+        ],
+        [
+          "graph_only_exact",
+          2
+        ],
+        [
+          "graph_only_exact",
+          4
+        ],
+        [
+          "graph_only_exact",
+          6
+        ],
+        [
+          "retrieval_matched",
+          2
+        ],
+        [
+          "retrieval_matched",
+          4
+        ],
+        [
+          "retrieval_matched",
+          6
+        ],
+        [
+          "topology_plus_adapt",
+          2
+        ],
+        [
+          "topology_plus_adapt",
+          4
+        ],
+        [
+          "topology_plus_adapt",
+          6
+        ]
+      ],
+      "retention": [
+        [
+          "fixed_frozen",
+          4
+        ],
+        [
+          "fixed_frozen",
+          6
+        ],
+        [
+          "random_frozen",
+          2
+        ],
+        [
+          "random_frozen",
+          4
+        ],
+        [
+          "random_frozen",
+          6
+        ],
+        [
+          "learned_rewire_frozen",
+          4
+        ],
+        [
+          "learned_rewire_frozen",
+          6
+        ],
+        [
+          "graph_only_exact",
+          2
+        ],
+        [
+          "graph_only_exact",
+          4
+        ],
+        [
+          "graph_only_exact",
+          6
+        ],
+        [
+          "neural_policy_checker",
+          4
+        ],
+        [
+          "neural_policy_checker",
+          6
+        ],
+        [
+          "retrieval_matched",
+          2
+        ],
+        [
+          "retrieval_matched",
+          4
+        ],
+        [
+          "retrieval_matched",
+          6
+        ],
+        [
+          "topology_plus_adapt",
+          2
+        ],
+        [
+          "topology_plus_adapt",
+          4
+        ],
+        [
+          "topology_plus_adapt",
+          6
+        ]
+      ]
+    },
+    "maximize": [
+      "accuracy",
+      "certified"
+    ],
+    "minimize": [
+      "calls",
+      "flops",
+      "proposals",
+      "checks",
+      "integer_ops",
+      "comparisons",
+      "route_integer_ops",
+      "lookup_comparisons",
+      "priority_comparisons",
+      "state_bytes",
+      "graph_bytes",
+      "failed_branches"
+    ]
+  },
+  "frame": {
+    "channel_cap": "5/6",
+    "decoder": "transpose / 12",
+    "encoder": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1
+      ]
+    ],
+    "exact_product": "I10",
+    "width": 12,
+    "width_11_max_mass": "55/6"
+  },
+  "task_utility": {
+    "entropy_effective_rank": [
+      1,
+      1
+    ],
+    "exact_bit_recovery": [
+      false,
+      true
+    ],
+    "observed_classes": [
+      1,
+      2
+    ],
+    "projections": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "rank": [
+      1,
+      1
+    ]
+  }
+}
