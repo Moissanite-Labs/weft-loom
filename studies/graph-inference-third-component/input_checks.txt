@@ -1,0 +1,9 @@
+{
+  "absolute_clean_margin": 4558,
+  "distinct_nodes": 4450,
+  "matched_signed_pairs": 384,
+  "quotient_unchanged": 768,
+  "rename_changes_cut_set": 0,
+  "space_changes_cut_set": 677,
+  "zero_clean_margin": 78
+}

@@ -1,0 +1,77 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+$ lake build
+info: graphInferenceFoundations: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [3/5] Built GraphInferenceFoundations (1.2s)
+Build completed successfully (5 jobs).
+lake build exited 0
+$ lake env leanchecker --fresh --verbose
+replaying GraphInferenceFoundations with --fresh
+leanchecker exited 0
+$ lake env lean CheckAxioms.lean
+'GraphInference.exponentialYield' depends on axioms: [propext]
+'GraphInference.tableComplete' depends on axioms: [propext]
+'GraphInference.shorterEntries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.quotientSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.offsetInvariant' depends on axioms: [propext]
+'GraphInference.embedded' depends on axioms: [propext, Quot.sound]
+'GraphInference.partitionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.dictionarySeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.pairPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.boundaryDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.regularBlind' depends on axioms: [propext]
+'GraphInference.wlWitness' depends on axioms: [propext, Quot.sound]
+'GraphInference.triangleDistinguishes' depends on axioms: [propext]
+'GraphInference.noIsomorphism' depends on axioms: [propext]
+'GraphInference.harmonic' does not depend on any axioms
+'GraphInference.uniqueInterior' does not depend on any axioms
+'GraphInference.schurSolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.greenBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.resistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.boundaryForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.completeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.schurSubtract' does not depend on any axioms
+'GraphInference.blockTriangular' does not depend on any axioms
+'GraphInference.pivotDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.twoPivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.determinantTelescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.seriesLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.unitCurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.weightedMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.jensenRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.dirichletContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.binaryMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.pathFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.parallelIff' does not depend on any axioms
+'GraphInference.fullFlatness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.commonFixed' depends on axioms: [Quot.sound]
+'GraphInference.fixedFreeObstruction' does not depend on any axioms
+'GraphInference.nonflatKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.energyZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.laplacianKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.signedFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.loopDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.triangleGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.sharpFrustration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.frustratedCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.walkBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.cycleCoercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.cancelGauge' does not depend on any axioms
+'GraphInference.triangleGauge' depends on axioms: [propext]
+'GraphInference.surfaceGauge' depends on axioms: [propext, Quot.sound]
+'GraphInference.faceWitness' does not depend on any axioms
+'GraphInference.pairOnlyFails' does not depend on any axioms
+'GraphInference.cycleBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.rankOneMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.twoBindings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.mutableSlot' depends on axioms: [propext]
+'GraphInference.cutObstruction' does not depend on any axioms
+'GraphInference.keyedUpdate' depends on axioms: [propext]
+'GraphInference.frozenExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphInference.noAdvantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+42581d20179a7759ec7ed4bc493a33ef9c9d60944c24dcfcac867a595dc1f7a1  GraphInferenceFoundations.lean
+46b52708e1caa24bd9d97811070ce7e18baae582408d8618c8d165401c46eeb0  CheckAxioms.lean
+3745fe918fdaf5d1eb98982510e6b761ad5b818e9d6719b5e35dc9de9a0d5860  lakefile.lean
+e5c89d4e4f8e6f6e4ebf6012d55909008fe835f8e8e675a323d9f37d9757be9d  lake-manifest.json
+8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205  lean-toolchain
