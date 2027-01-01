@@ -1,0 +1,53 @@
+{
+  "matmul": {
+    "chain": {
+      "baseline_cpu_over_elites": 0.93308,
+      "cpu_ns": 31624740086,
+      "proposals_per_cpu_second": 1036.15
+    },
+    "elites": {
+      "baseline_cpu_over_elites": 1.0,
+      "cpu_ns": 33893006158,
+      "proposals_per_cpu_second": 966.81
+    },
+    "random": {
+      "baseline_cpu_over_elites": 1.10398,
+      "cpu_ns": 37417136827,
+      "proposals_per_cpu_second": 875.75
+    }
+  },
+  "q3": {
+    "chain": {
+      "baseline_cpu_over_elites": 0.96247,
+      "cpu_ns": 6669943725,
+      "proposals_per_cpu_second": 3684.59
+    },
+    "elites": {
+      "baseline_cpu_over_elites": 1.0,
+      "cpu_ns": 6930029379,
+      "proposals_per_cpu_second": 3546.31
+    },
+    "random": {
+      "baseline_cpu_over_elites": 0.65143,
+      "cpu_ns": 4514449985,
+      "proposals_per_cpu_second": 5443.85
+    }
+  },
+  "q4": {
+    "chain": {
+      "baseline_cpu_over_elites": 0.98411,
+      "cpu_ns": 7855959481,
+      "proposals_per_cpu_second": 3128.33
+    },
+    "elites": {
+      "baseline_cpu_over_elites": 1.0,
+      "cpu_ns": 7982804376,
+      "proposals_per_cpu_second": 3078.62
+    },
+    "random": {
+      "baseline_cpu_over_elites": 0.41952,
+      "cpu_ns": 3348909691,
+      "proposals_per_cpu_second": 7338.51
+    }
+  }
+}

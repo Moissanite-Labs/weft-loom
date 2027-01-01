@@ -1,0 +1,74 @@
+{
+  "matmul": {
+    "cap_ns": 900000000,
+    "chain": {
+      "difference": 87,
+      "losses": 1,
+      "one_sided": "9/8388608",
+      "passed": true,
+      "ties": 8,
+      "wins": 23
+    },
+    "random": {
+      "difference": 117,
+      "losses": 4,
+      "one_sided": "519/33554432",
+      "passed": true,
+      "ties": 6,
+      "wins": 22
+    },
+    "totals": {
+      "chain": 5811,
+      "elites": 5724,
+      "random": 5841
+    }
+  },
+  "q3": {
+    "cap_ns": 200000000,
+    "chain": {
+      "difference": 8635106285,
+      "losses": 3,
+      "one_sided": "15/262144",
+      "passed": true,
+      "ties": 14,
+      "wins": 15
+    },
+    "random": {
+      "difference": 27295061170,
+      "losses": 0,
+      "one_sided": "1/4294967296",
+      "passed": true,
+      "ties": 0,
+      "wins": 32
+    },
+    "totals": {
+      "chain": 80336508590,
+      "elites": 71701402305,
+      "random": 98996463475
+    }
+  },
+  "q4": {
+    "cap_ns": 200000000,
+    "chain": {
+      "difference": 2086091085,
+      "losses": 10,
+      "one_sided": "718227/1073741824",
+      "passed": true,
+      "ties": 2,
+      "wins": 20
+    },
+    "random": {
+      "difference": 9967610250,
+      "losses": 1,
+      "one_sided": "21/4294967296",
+      "passed": true,
+      "ties": 0,
+      "wins": 31
+    },
+    "totals": {
+      "chain": 26546276770,
+      "elites": 24460185685,
+      "random": 34427795935
+    }
+  }
+}

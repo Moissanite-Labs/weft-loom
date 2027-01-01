@@ -1,0 +1,6 @@
+name = "cascade"
+version = "1.0.0"
+defaultTargets = ["CascadeProofs"]
+
+[[lean_lib]]
+name = "CascadeProofs"

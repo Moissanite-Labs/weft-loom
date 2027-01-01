@@ -1,0 +1,8 @@
+Reproduced matmul
+Reproduced q3
+Reproduced q4
+Paired gate: True
+Time comparison q3 {'cap_ns': 200000000, 'totals': {'elites': 71701402305, 'chain': 80336508590, 'random': 98996463475}, 'chain': {'wins': 15, 'ties': 14, 'losses': 3, 'difference': 8635106285, 'one_sided': '15/262144', 'passed': True}, 'random': {'wins': 32, 'ties': 0, 'losses': 0, 'difference': 27295061170, 'one_sided': '1/4294967296', 'passed': True}}
+Time comparison q4 {'cap_ns': 200000000, 'totals': {'elites': 24460185685, 'chain': 26546276770, 'random': 34427795935}, 'chain': {'wins': 20, 'ties': 2, 'losses': 10, 'difference': 2086091085, 'one_sided': '718227/1073741824', 'passed': True}, 'random': {'wins': 31, 'ties': 0, 'losses': 1, 'difference': 9967610250, 'one_sided': '21/4294967296', 'passed': True}}
+Time comparison matmul {'cap_ns': 900000000, 'totals': {'elites': 5724, 'chain': 5811, 'random': 5841}, 'chain': {'wins': 23, 'ties': 8, 'losses': 1, 'difference': 87, 'one_sided': '9/8388608', 'passed': True}, 'random': {'wins': 22, 'ties': 6, 'losses': 4, 'difference': 117, 'one_sided': '519/33554432', 'passed': True}}
+All evidence replayed.
