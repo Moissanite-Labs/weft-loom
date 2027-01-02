@@ -1,0 +1,67 @@
+{
+  "T_eval": 512,
+  "id_acc_definition": "strict raw best_id_bpb / model_id_bpb (un-inflated; raw BPB & tok_acc declared alongside)",
+  "candidate": {
+    "kind": "SCAL_Engram_Hybrid",
+    "d_model": 192,
+    "n_layers": 3,
+    "n_heads": 6,
+    "d_ff": 448,
+    "vocab": 256,
+    "tied_embed": true,
+    "train_wallclock_sec": 25.011,
+    "id_acc": 0.9406,
+    "raw_bpb_1x": 2.0679,
+    "raw_bpb_4x_tail": 1.9625,
+    "raw_tok_acc_1x": 0.6198,
+    "window": 16,
+    "loop_steps": 1,
+    "lut_entries": 0,
+    "lut_dim": 0,
+    "codebook_K": 0
+  },
+  "baselines": [
+    {
+      "kind": "RoPE",
+      "d_model": 192,
+      "n_layers": 4,
+      "n_heads": 6,
+      "d_ff": 512,
+      "vocab": 256,
+      "tied_embed": true,
+      "train_wallclock_sec": 25.003,
+      "id_acc": 0.9719,
+      "raw_bpb_1x": 2.0013,
+      "raw_bpb_4x_tail": 5.2686,
+      "raw_tok_acc_1x": 0.6381
+    },
+    {
+      "kind": "ALiBi",
+      "d_model": 192,
+      "n_layers": 4,
+      "n_heads": 6,
+      "d_ff": 512,
+      "vocab": 256,
+      "tied_embed": true,
+      "train_wallclock_sec": 25.011,
+      "id_acc": 1.0,
+      "raw_bpb_1x": 1.9451,
+      "raw_bpb_4x_tail": 1.8033,
+      "raw_tok_acc_1x": 0.6415
+    },
+    {
+      "kind": "NoPE",
+      "d_model": 192,
+      "n_layers": 4,
+      "n_heads": 6,
+      "d_ff": 512,
+      "vocab": 256,
+      "tied_embed": true,
+      "train_wallclock_sec": 25.01,
+      "id_acc": 0.7563,
+      "raw_bpb_1x": 2.5717,
+      "raw_bpb_4x_tail": 3.637,
+      "raw_tok_acc_1x": 0.5221
+    }
+  ]
+}
