@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "amp_dtype": "torch.bfloat16",
+    "timing_note": "UNCONTROLLED_LAPTOP_NOT_CLAIMED",
+    "weights_saved": 0,
+    "confounds_closed": [
+      "G1_L3_2layer_900step_parity",
+      "G2_L4_executable_unlabeled_router",
+      "G4_L1_wallclock_and_noncrippled_parity",
+      "G4_NoPE_noncrippled",
+      "L2_wallclock_matched",
+      "L4_equal_length_decoy_n16"
+    ],
+    "total_sec_uncontrolled": 320.97,
+    "patch_v3_sec_uncontrolled": 140.14
+  },
+  "L1_length_ood": {
+    "SCAL-Delta-O1": {
+      "params": 83848,
+      "steps": 380,
+      "train_sec_uncontrolled": 31.761,
+      "peak_vram_mb": 126.18,
+      "acc_T48_1x": 1.0,
+      "acc_T96_2x": 0.9994,
+      "acc_T192_4x": 0.9978
+    },
+    "SCAL-Landmark-r16": {
+      "params": 93209,
+      "steps": 380,
+      "train_sec_uncontrolled": 31.217,
+      "peak_vram_mb": 139.95,
+      "acc_T48_1x": 1.0,
+      "acc_T96_2x": 0.9996,
+      "acc_T192_4x": 0.9986
+    },
+    "Transformer-RoPE": {
+      "params": 88832,
+      "steps": 2084,
+      "train_sec_uncontrolled": 31.772,
+      "peak_vram_mb": 74.55,
+      "acc_T48_1x": 1.0,
+      "acc_T96_2x": 0.8922,
+      "acc_T192_4x": 0.5858
+    },
+    "Transformer-ALiBi": {
+      "params": 88832,
+      "steps": 2109,
+      "train_sec_uncontrolled": 31.763,
+      "peak_vram_mb": 74.53,
+      "acc_T48_1x": 0.9995,
+      "acc_T96_2x": 0.9957,
+      "acc_T192_4x": 0.982
+    },
+    "Transformer-NoPE": {
+      "params": 88832,
+      "steps": 2097,
+      "train_sec_uncontrolled": 31.768,
+      "peak_vram_mb": 74.51,
+      "acc_T48_1x": 0.993,
+      "acc_T96_2x": 0.8997,
+      "acc_T192_4x": 0.6545
+    }
+  },
+  "L2_dense_needles": {
+    "Transformer-ALiBi": {
+      "params": 43296,
+      "steps": 4573,
+      "train_sec_uncontrolled": 48.008,
+      "acc_M4": 1.0,
+      "acc_M8": 0.9993,
+      "acc_M14": 0.9974
+    },
+    "Transformer-NoPE": {
+      "params": 43296,
+      "steps": 4940,
+      "train_sec_uncontrolled": 48.003,
+      "acc_M4": 0.5547,
+      "acc_M8": 0.2891,
+      "acc_M14": 0.2096
+    },
+    "SCAL-Delta-O1": {
+      "params": 39968,
+      "steps": 550,
+      "train_sec_uncontrolled": 61.681,
+      "acc_M4": 0.9349,
+      "acc_M8": 0.7507,
+      "acc_M14": 0.5365
+    },
+    "SCAL-Landmark-r16": {
+      "params": 44161,
+      "steps": 550,
+      "train_sec_uncontrolled": 59.723,
+      "acc_M4": 0.9616,
+      "acc_M8": 0.8229,
+      "acc_M14": 0.627
+    }
+  },
+  "L3_out_of_hull_bankB": {
+    "separating_margin": 2.009826,
+    "protocol": "Frozen-Core Adapter Re-Alignment (5,734 Bank-B pairs, 900 steps matched, 0 Bank-A replay)",
+    "Full-FT-Unfrozen": {
+      "adapter_params": 34224,
+      "A_init": 0.9941,
+      "B_out_of_hull": 0.103,
+      "A_after": 0.0927,
+      "forgetting": 0.9014,
+      "val_probe150_B": 0.0636,
+      "val_probe150_A": 0.1687
+    },
+    "Raw-Graft-2LayerMLP-Frozen": {
+      "adapter_params": 3168,
+      "A_init": 0.9941,
+      "B_out_of_hull": 0.9317,
+      "A_after": 0.9941,
+      "forgetting": 0.0,
+      "val_probe150_B": 0.1125,
+      "val_probe150_A": 0.9829
+    },
+    "ConvexHull-2Layer-BankA": {
+      "adapter_params": 5248,
+      "A_init": 0.9941,
+      "B_out_of_hull": 0.6091,
+      "A_after": 0.9941,
+      "forgetting": 0.0,
+      "val_probe150_B": 0.1394,
+      "val_probe150_A": 0.9829
+    },
+    "AffineVQ-OutOfHull-Adapter": {
+      "adapter_params": 2128,
+      "A_init": 0.0517,
+      "B_out_of_hull": 0.0659,
+      "A_after": 0.0517,
+      "forgetting": 0.0,
+      "val_probe150_B": 0.0636,
+      "val_probe150_A": 0.0782
+    }
+  },
+  "L4_integrator_split": {
+    "halting": {
+      "overdamped": {
+        "id_d3": 0.8066,
+        "ood_d6": 0.5469
+      },
+      "symplectic": {
+        "id_d3": 0.7207,
+        "ood_d6": 0.5039
+      }
+    },
+    "orbital": {
+      "overdamped": {
+        "id_k3_edrift": 0.19918,
+        "ood_k20_mse": 0.78369,
+        "ood_k20_edrift": 0.43819
+      },
+      "symplectic": {
+        "id_k3_edrift": 0.19712,
+        "ood_k20_mse": 0.62936,
+        "ood_k20_edrift": 0.32823
+      }
+    },
+    "split": {
+      "router_unlabeled_acc": 0.9766,
+      "overdamped_only": {
+        "id_d3": 0.8066,
+        "id_k3_edrift": 0.19918,
+        "halt_d6": 0.5469,
+        "orb_edrift20": 0.43819
+      },
+      "symplectic_only": {
+        "id_d3": 0.7207,
+        "id_k3_edrift": 0.19712,
+        "halt_d6": 0.5039,
+        "orb_edrift20": 0.32823
+      },
+      "info_geo_split_routed": {
+        "id_d3": 0.7812,
+        "id_k3_edrift": 0.19708,
+        "halt_d6": 0.5312,
+        "orb_edrift20": 0.32922
+      }
+    }
+  }
+}
