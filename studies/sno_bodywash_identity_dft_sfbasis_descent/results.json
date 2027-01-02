@@ -1,0 +1,217 @@
+{
+  "checks": {
+    "C01_elliptic_descent_supersingular_curve": {
+      "Delta": -340736,
+      "c4": 3712,
+      "curve": "y^2 = x^3 - x^2 - 77x + 289",
+      "field_degree_F_over_Q": 210,
+      "p29_point_count_and_trace": [
+        30,
+        0
+      ],
+      "p29_supersingular": true,
+      "paired_map_1_1_rank_over_F29": 10,
+      "passed": true,
+      "pole_l11_conditions_satisfied": true
+    },
+    "C02_projective_cap_game_complete_arcs": {
+      "PG2_11_explicit_complete_odd_7arc_verified": true,
+      "PG2_5_forced_pairing": {
+        "all_games_end_move_6": true,
+        "forced_pairs": 3,
+        "legal_after_frame": 6,
+        "points": 31
+      },
+      "PG2_7_exhaustive_complete_sizes": [
+        6,
+        8
+      ],
+      "first_odd_prime_player1_win_q": 31,
+      "passed": true,
+      "small_planes": {
+        "PG2_2": {
+          "complete_sizes": [
+            4
+          ],
+          "legal_after_frame": 0,
+          "points": 7
+        },
+        "PG2_3": {
+          "complete_sizes": [
+            4
+          ],
+          "legal_after_frame": 0,
+          "points": 13
+        }
+      }
+    },
+    "C03_impagliazzo_five_worlds_and_smooth_order_crt": {
+      "forbidden_boolean_states": 11,
+      "impagliazzo_valid_worlds": [
+        "Algorithmica",
+        "Heuristica",
+        "Pessiland",
+        "Minicrypt",
+        "Cryptomania"
+      ],
+      "passed": true,
+      "safe_prime_227_dh_verified": true,
+      "smooth_241_pohlig_hellman_recovered_secret": 173
+    },
+    "C04_exact_dft_radix4_kronecker_packing_and_bluestein": {
+      "H16_2stage_radix4_and_parseval_exact": true,
+      "H4_packed_output": [
+        -1,
+        17,
+        3,
+        1
+      ],
+      "bluestein_N5_dft": [
+        6,
+        10,
+        9,
+        0,
+        2
+      ],
+      "bluestein_N5_over_F11_exact": true,
+      "kronecker_4way_single_mul_safe_B41_exact": true,
+      "passed": true
+    },
+    "C05_sf_basis_x2_x3_and_intensional_destructors": {
+      "X2_eF2_steps": 7,
+      "X2_eS2_steps": 23,
+      "X3_eF3_exact_6_steps": 6,
+      "X3_eS3_exact_3_steps": 3,
+      "intensional_destructors_separate_SKS_vs_SKK": true,
+      "passed": true
+    },
+    "C06_mitnc_sno_formal_metrics_and_lgdisc_variance_law": {
+      "LGD_v1_r4": "1/40",
+      "LGDisc_K3_exact_variance_identity": "296/585",
+      "LGDisc_aligned_orth_opposing": [
+        "0",
+        "1/2",
+        "1"
+      ],
+      "PSE_v1_base": "23/800",
+      "PS_v1_base": "777/800",
+      "SO_v1_valid": "6993/10000",
+      "alpha_F_disjoint_cal": "2",
+      "passed": true
+    },
+    "C07_bodywash_lgdisc_complement_and_rosati_bridge": {
+      "bodywash_kappa_half_eq_1_minus_LGDisc_5_of_5": true,
+      "matched_pairs": [
+        {
+          "LGDisc": "1/2",
+          "c": "0",
+          "w_BW_half": "1/2"
+        },
+        {
+          "LGDisc": "4/5",
+          "c": "3/5",
+          "w_BW_half": "1/5"
+        },
+        {
+          "LGDisc": "9/13",
+          "c": "5/13",
+          "w_BW_half": "4/13"
+        },
+        {
+          "LGDisc": "25/34",
+          "c": "8/17",
+          "w_BW_half": "9/34"
+        },
+        {
+          "LGDisc": "1",
+          "c": "1",
+          "w_BW_half": "0"
+        }
+      ],
+      "p29_rosati_det_4p_minus_a29_squared": 116,
+      "passed": true
+    },
+    "C08_unified_verification_registry": {
+      "cross_check_links": {
+        "cap_game_parity": "PG2_2_3_5_7_even_complete_vs_PG2_11_odd_7arc",
+        "descent_vs_rosati": "supersingular_a29_0_rosati_det_116",
+        "exact_dft_packing": "radix4_H16_2stage_and_4way_kronecker_safe_B41",
+        "five_worlds_vs_crt": "impagliazzo_5_worlds_plus_smooth_241_secret_recovery",
+        "lgdisc_vs_bodywash": "exact_identity_w_BW_half_eq_1_minus_LGDisc",
+        "sf_basis_reducer": "3step_S_6step_F_and_intensional_leftSF_rightSF"
+      },
+      "passed": true,
+      "verified_pillars": "7/7"
+    }
+  },
+  "checks_passed": "8/8",
+  "mission": "Exact-operator convergence study: SNO LGDisc_v1 x BodyWash complement identity, exact-DFT radix-4 Kronecker packing and prime-length Bluestein, SF-basis combinator operational semantics, simultaneous elliptic descent, projective cap-game parity, and Impagliazzo five-worlds smooth-order CRT invariants",
+  "payload_sha256_12": "959f44e595b6",
+  "traps": {
+    "T01_ordinary_prime_descent_breakdown_trap": {
+      "fired": true,
+      "ordinary_prime_traces_nonzero": {
+        "13": -4,
+        "17": 6,
+        "19": -8,
+        "23": 3,
+        "5": -3,
+        "7": -2
+      }
+    },
+    "T02_odd_complete_arc_not_sufficient_trap": {
+      "PG2_11_has_odd_complete_7arc": true,
+      "fired": true,
+      "first_odd_prime_player1_win": 31
+    },
+    "T03_impagliazzo_forbidden_and_pohlig_hellman_trap": {
+      "fired": true,
+      "forbidden_states_violating_chain": 11,
+      "p241_recovered_secret_via_CRT": 173
+    },
+    "T04_kronecker_packing_radix_overflow_aliasing_trap": {
+      "corrupted_B20_H4_v": [
+        -1,
+        -4,
+        3,
+        1
+      ],
+      "fired": true,
+      "true_H4_v": [
+        -1,
+        17,
+        3,
+        1
+      ]
+    },
+    "T05_sf_basis_degenerate_fs_onlyfs_trap": {
+      "FS_trees_up_to_4_copies_checked": 9,
+      "fired": true,
+      "generates_S_or_F": false
+    },
+    "T06_mitnc_insample_fit_and_additive_so_trap": {
+      "broken_topo_mult_SO_vs_legacy_add": [
+        "0",
+        "27/40"
+      ],
+      "fired": true,
+      "pse_disjoint_vs_insample": [
+        "23/800",
+        "1587/55960"
+      ]
+    },
+    "T07_extensional_vs_intensional_sks_skk_trap": {
+      "extensionally_identical_yet_rightSF_separates": true,
+      "fired": true
+    },
+    "T08_bodywash_lgdisc_wrong_kappa_mismatch_trap": {
+      "fired": true,
+      "w_kappa1_vs_1_minus_LGDisc": [
+        "2/5",
+        "1/5"
+      ]
+    }
+  },
+  "traps_fired": "8/8",
+  "verdict": "PASS"
+}
