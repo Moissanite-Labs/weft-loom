@@ -1,0 +1,71 @@
+{
+  "T_eval": 512,
+  "id_acc_definition": "strict raw best_id_bpb / model_id_bpb (un-inflated; raw BPB, compression parity, and tok_acc declared alongside)",
+  "candidate": {
+    "kind": "SCAL_Engram_Hybrid",
+    "d_model": 192,
+    "n_layers": 3,
+    "n_heads": 6,
+    "d_ff": 448,
+    "vocab": 256,
+    "tied_embed": true,
+    "train_wallclock_sec": 25.032,
+    "id_acc": 0.8333,
+    "id_compression_parity": 0.9349,
+    "raw_bpb_1x": 2.3563,
+    "raw_bpb_4x_tail": 2.2894,
+    "raw_tok_acc_1x": 0.569,
+    "window": 16,
+    "loop_steps": 1,
+    "lut_entries": 0,
+    "lut_dim": 0,
+    "codebook_K": 0
+  },
+  "baselines": [
+    {
+      "kind": "RoPE",
+      "d_model": 192,
+      "n_layers": 4,
+      "n_heads": 6,
+      "d_ff": 512,
+      "vocab": 256,
+      "tied_embed": true,
+      "train_wallclock_sec": 25.007,
+      "id_acc": 0.987,
+      "id_compression_parity": 0.9957,
+      "raw_bpb_1x": 1.9894,
+      "raw_bpb_4x_tail": 5.1111,
+      "raw_tok_acc_1x": 0.6342
+    },
+    {
+      "kind": "ALiBi",
+      "d_model": 192,
+      "n_layers": 4,
+      "n_heads": 6,
+      "d_ff": 512,
+      "vocab": 256,
+      "tied_embed": true,
+      "train_wallclock_sec": 25.003,
+      "id_acc": 1.0,
+      "id_compression_parity": 1.0,
+      "raw_bpb_1x": 1.9635,
+      "raw_bpb_4x_tail": 1.8084,
+      "raw_tok_acc_1x": 0.6442
+    },
+    {
+      "kind": "NoPE",
+      "d_model": 192,
+      "n_layers": 4,
+      "n_heads": 6,
+      "d_ff": 512,
+      "vocab": 256,
+      "tied_embed": true,
+      "train_wallclock_sec": 25.009,
+      "id_acc": 0.7498,
+      "id_compression_parity": 0.8914,
+      "raw_bpb_1x": 2.6188,
+      "raw_bpb_4x_tail": 3.5104,
+      "raw_tok_acc_1x": 0.5126
+    }
+  ]
+}
