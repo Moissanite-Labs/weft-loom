@@ -1,0 +1,156 @@
+{
+  "checks": {
+    "C01_bodywash_signed_cross_gram_vs_plain_muon": {
+      "bodywash_equals_multiplicative_polar_QP": true,
+      "case_A_bodywash_v0_v1_alignment": [
+        "3",
+        "0"
+      ],
+      "case_A_cross_gram_eigs": [
+        "9",
+        "-20"
+      ],
+      "case_A_muon_singular_vals_before_polar": [
+        "6",
+        "1"
+      ],
+      "case_A_muon_v1_alignment_flipped": "-4",
+      "case_B_bodywash_v0_v1_alignment": [
+        "3",
+        "1"
+      ],
+      "case_B_conflict_cosine_c1": "3/5",
+      "case_B_cross_gram_eigs": [
+        "9",
+        "-15"
+      ],
+      "case_B_damping_weight_w1": "1/5",
+      "passed": true
+    },
+    "C02_bodywash_1d_uncancelled_variance_and_mmse_kappa": {
+      "bodywash_uncancelled_v": "1998001/1000000",
+      "g1_g2_conflict": [
+        "1",
+        "-999/1000"
+      ],
+      "mmse_unique_optimum_kappa_half": true,
+      "naive_adam_v_collapsed": "1/1000000",
+      "passed": true,
+      "variance_preservation_ratio": "1998001"
+    },
+    "C03_xsa_gated_reflection_and_l24_explosion_law": {
+      "L24_contractive_g_half_norm": "1",
+      "L24_neg_tanh_g_m0p35_exact_dec": "1342.797",
+      "contractivity_window": "[0, 2]",
+      "passed": true,
+      "spectrum_1_1_1minusg_and_det_verified": true,
+      "step0_identity_at_g0": true,
+      "textbook_xsa_idempotent_and_sink_invariant": true
+    },
+    "C04_engram_crt_multihead_ngram_hashing": {
+      "crt_8prime_product": 435656388001,
+      "engram_demo_nominal_lut_params": 1323827200,
+      "multihead_8prime_joint_collision_pairs_of_4950": 0,
+      "odd_vs_even_mult_image_size_mod256": [
+        256,
+        128
+      ],
+      "passed": true,
+      "single_head_p17_collision_pairs_of_4950": 382
+    },
+    "C05_cplm_rank_escape_and_sink_rollback": {
+      "dynamic_CPLM_copy_matrix_rank": 6,
+      "dynamic_CPLM_det_exact": "1024/3125",
+      "effective_gate_lam": "3/5",
+      "p_mix_sum_and_positive": true,
+      "passed": true,
+      "static_LM_head_max_rank_D2_V6": 3
+    },
+    "C06_icll_lti_bilinearity_wall_vs_ngram_attention": {
+      "empirical_bigram_count_recovery": [
+        "0",
+        "1/2",
+        "1/4",
+        "1/4"
+      ],
+      "induction_head_alternating_delta": [
+        "0",
+        "2",
+        "0",
+        "-2"
+      ],
+      "lti_alternating_delta_identically_0_5_kernels": true,
+      "passed": true
+    },
+    "C07_three_axis_memory_copy_context_factorization": {
+      "axis1_static_O1_LUT_engram_crt_zero_coll": true,
+      "axis2_dynamic_copy_cplm_rank_escape_and_ind_cut": "7/2",
+      "axis3_contextual_orth_xsa_sink_and_contractive": true,
+      "passed": true,
+      "sw_cplm_kv_memory_cut_reported": "12x"
+    },
+    "C08_bodywash_vs_global_pcgrad_and_sp2_polar_bridge": {
+      "bodywash_per_mode_spectral_isolation_exact": true,
+      "frob_inner_product_tr_S": "-11",
+      "muon_on_sym_pcgrad_still_flips_v1": "-4",
+      "passed": true,
+      "sym_pcgrad_v1_alignment": "-1458/425",
+      "sym_pcgrad_v1_coeff_still_negative": "-729/850"
+    }
+  },
+  "checks_passed": "8/8",
+  "mission": "Exact zero-float rational verification of four published operator studies (BodyWash, XSA gated reflection, DeepSeek Engram CRT LUT, CPLM, ICLL)",
+  "payload_sha256_12": "43336cb543f4",
+  "traps": {
+    "T01_plain_muon_polar_direction_flip_trap": {
+      "fired": true,
+      "muon_amplifies_6x_smaller_conflict_to_full_flip": true,
+      "muon_v1_align_vs_bodywash": [
+        "-4",
+        "0"
+      ]
+    },
+    "T02_naive_adam_1d_second_moment_cancellation_trap": {
+      "fired": true,
+      "uncancelled_over_naive_v_ratio": "1998001"
+    },
+    "T03_negative_tanh_xsa_l24_explosion_trap": {
+      "L24_neg_g_m0p35_amp": "1342.797",
+      "L24_pos_g_half_amp": "1",
+      "fired": true
+    },
+    "T04_engram_palindrome_zero_and_even_mult_trap": {
+      "even_mult_loses_half_mod256_residues": true,
+      "fired": true,
+      "identical_mult_50_palindromes_unique_hashes": 1
+    },
+    "T05_sink_free_cplm_novel_token_zero_prob_trap": {
+      "fired": true,
+      "p_novel_with_sink_1_4": "1/24",
+      "p_novel_without_sink": "0"
+    },
+    "T06_lti_in_context_bigram_blindness_trap": {
+      "fired": true,
+      "induction_head_delta": [
+        "0",
+        "2",
+        "0",
+        "-2"
+      ],
+      "lti_delta_identically_zero": true
+    },
+    "T07_step0_break_and_compile_tax_trap": {
+      "3stage_curriculum_net_wall_gain_sec": "-3/2",
+      "fired": true,
+      "nonzero_init_step0_distortion_sq": "1/4"
+    },
+    "T08_global_sym_pcgrad_trace_blindness_trap": {
+      "fired": true,
+      "muon_sym_pcgrad_v1_alignment": "-4",
+      "sym_pcgrad_v1_still_negative": "-729/850",
+      "tr_S_negative": "-11"
+    }
+  },
+  "traps_fired": "8/8",
+  "verdict": "PASS"
+}
