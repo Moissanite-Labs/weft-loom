@@ -1,0 +1,199 @@
+{
+  "checks": {
+    "C01_frontier_rsi_scoring_and_theoremsmith_dag": {
+      "higher_is_better_ref80": {
+        "cap_raw": "92",
+        "cutoff": "56",
+        "ratio_cap_over_ref": "23/20"
+      },
+      "lower_is_better_ref14": {
+        "cap_base18": "12",
+        "cap_no_base": "11",
+        "cutoff_no_base": "20",
+        "ratio_cap_over_ref": "11/14"
+      },
+      "passed": true,
+      "shared_lemmas_preserved": [
+        "lem_base",
+        "lem_shared"
+      ],
+      "theoremsmith_exclusive_cut": [
+        "lem_priv1",
+        "lem_priv2",
+        "thm_main"
+      ]
+    },
+    "C02_surgery_protected_ridge_and_whitening_woodbury": {
+      "leak_suppression_ratio_0_to_36": "1149807988681/781482025",
+      "passed": true,
+      "primal_equals_dual_all_alphas": true,
+      "protected_leak_sq_alpha0_4_36": {
+        "0": "475109209/781482025",
+        "36": "475109209/1149807988681",
+        "4": "4275982881/186604128529"
+      },
+      "whitened_direction_woodbury_exact": true
+    },
+    "C03_surgery_mahalanobis_orthogonal_and_stage5a": {
+      "d2_exact": "272/9",
+      "mahalanobis_direct_equals_woodbury": true,
+      "passed": true,
+      "sparse_norm_matched_orthogonal_control_exact": true,
+      "stage5a_P_perp_idempotent_and_protected_null": true,
+      "unit_mahalanobis_scale_invariant": true
+    },
+    "C04_cyborg_lm_causal_prefix_splicing_and_census": {
+      "causal_autoregressive_invariance": true,
+      "clm_prefix_program_mse": "0",
+      "gemma3_sae_census_verified": true,
+      "pair_list_latent_fraction": "8123/16384",
+      "passed": true,
+      "unigram_token_map_mse_floor": "4"
+    },
+    "C05_arxiv_2612_47880_signed_tree_homomorphisms": {
+      "T_chain3_dominates_both_antichain_elements": true,
+      "non_antisymmetric_pair_T_pm_vs_T_fork": true,
+      "passed": true,
+      "preorder_reflexive_and_transitive_512_triples": true,
+      "strict_antichain_T_pm_vs_T_mp": true,
+      "strict_chain_T_plus_lt_T_pm_lt_T_chain3": true,
+      "suite_size": 8
+    },
+    "C06_arxiv_2612_47081_dyson_walsh_spectrum_and_rsb": {
+      "interface_growth_factor_4r": "3/2",
+      "overlap_var_q2_zero_weak_strong_field": [
+        "2.2607e-01",
+        "2.2607e-01",
+        "2.0123e-10"
+      ],
+      "passed": true,
+      "per_spin_variance_limit_r_3_8": "3/2",
+      "strong_field_crushes_fluctuations_ratio": "1.1234e+09",
+      "walsh_hadamard_spectrum": {
+        "mf_r_7_16": {
+          "exact_diagonal": true,
+          "max_eig": "1695/512",
+          "min_eig": "1",
+          "strictly_positive_definite": true
+        },
+        "non_mf_r_3_8": {
+          "exact_diagonal": true,
+          "max_eig": "175/64",
+          "min_eig": "1",
+          "strictly_positive_definite": true
+        }
+      }
+    },
+    "C07_dsarho_schirokauer_homomorphism_and_trace_norm": {
+      "eps": 120,
+      "homomorphism_exact": true,
+      "lambda_g1_3_minus_alpha": [
+        1,
+        2,
+        2
+      ],
+      "lambda_g2_5_minus_2alpha": [
+        7,
+        6,
+        9
+      ],
+      "lambda_unit_alpha_minus_1": [
+        0,
+        1,
+        6
+      ],
+      "non_constant_maps_full_rank_on_unit": true,
+      "passed": true,
+      "poly": "x^3 - 2",
+      "q": 11,
+      "trace_norm_law_exact": true
+    },
+    "C08_dsarho_montgomery_redc_and_pollard_rho_dp": {
+      "montgomery_N_R_bits": [
+        10007,
+        16
+      ],
+      "montgomery_redc_50_pairs_exact": true,
+      "passed": true,
+      "pollard_rho_dp_stored": 7,
+      "pollard_rho_group": {
+        "g": 4,
+        "h": 789,
+        "p": 1019,
+        "q": 509
+      },
+      "pollard_rho_recovered_dlog": 317,
+      "pollard_rho_total_steps": 67,
+      "zenodo_25848114_fetch_status": "HTTP_403_BLOCKED_NOT_BYPASSED"
+    }
+  },
+  "oracle_discipline": {
+    "R_core": "1",
+    "R_trap": "1",
+    "all_passed": true,
+    "core_passed": 8,
+    "core_total": 8,
+    "pure_stdlib_zero_float": true,
+    "score_exact": "1",
+    "traps_caught": 8,
+    "traps_total": 8
+  },
+  "payload_sha256_before_self": "7ebe0ab24cf51ec98d185b09e9272c4fb4895460cbd4b7f92782b3634ce8296c",
+  "suite": "abundant_surgery_clm_fraisse_dyson_dsarho_exact_operators",
+  "traps": {
+    "T01_frontier_rsi_zero_window_and_theoremsmith_bad_axiom": {
+      "caught": true,
+      "custom_axiom_rejected": true,
+      "degenerate_base_eq_ref_returns_None": true
+    },
+    "T02_surgery_unprotected_leakage_and_think_rotation_collapse": {
+      "caught": true,
+      "post_think_squared_alignment_lost": "621/625",
+      "unprotected_over_alpha36_leak_ratio": "1.4713e+03"
+    },
+    "T03_surgery_raw_mahalanobis_scale_blowup_and_nonorth_control": {
+      "caught": true,
+      "raw_mahalanobis_4x_scale_factor": "16",
+      "unprojected_control_inner_product": "24"
+    },
+    "T04_clm_noncausal_future_peeking_program": {
+      "caught": true,
+      "identical_prefix_different_future_output": [
+        1,
+        0
+      ]
+    },
+    "T05_signed_tree_weak_collapse_and_sign_drop_merge": {
+      "caught": true,
+      "dropping_signs_merges_antichain": true,
+      "strict_rejects_chain3_into_root": true,
+      "weak_collapses_chain3_into_root": true
+    },
+    "T06_dyson_rho_boundary_divergence_and_short_range_decay": {
+      "caught": true,
+      "r_eighth_interface_k8_decay": "1/256",
+      "r_half_per_spin_var_L10_L20": [
+        "5",
+        "10"
+      ]
+    },
+    "T07_dsarho_schirokauer_q_divides_d_rank_loss": {
+      "caught": true,
+      "f_x3_minus_x_plus_1_q3_lambda_alpha": [
+        1,
+        1,
+        0
+      ],
+      "lambda_2_invisible_without_lam0": [
+        1,
+        0,
+        0
+      ]
+    },
+    "T08_dsarho_even_montgomery_and_degenerate_rho_collision": {
+      "caught": true,
+      "degenerate_db0_gcd_with_q": 509,
+      "gcd_10008_and_65536": 8
+    }
+  }
+}
