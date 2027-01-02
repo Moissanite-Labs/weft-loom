@@ -1,0 +1,61 @@
+# Pure-Physics Architecture Tomography: Exact Geometry and Capacity Bounds Report
+
+**Mode:** CPU-ONLY, ZERO GPU, `WEIGHTS=0` (config/code-level audit, no binary weights), local files only
+**Verifier:** `verify_pure_physics_geometry_bounds.py` (100% Python stdlib, `0` bare asserts AST-verified, `0` host-path leaks, 3-mode byte-identical stdout, `6/6 CHECKS PASS`, `6/6 TRAPS CAUGHT`, stdout SHA-256 `67c2e2016ca561b6b6aa48433c58a96a3d9a0f2dfeca0d0c3178d3a807ff9bae`, payload `dd51d4882379`)
+
+## 1. Scope and Method
+
+A public portal's "three-organ pure-physics architecture" claims were audited and reduced to bare, coordinate-free geometry and information theory, then re-verified in exact rational arithmetic (`int`/`Fraction`), rigorous interval bounds, and IEEE-754 bit patterns via `struct`. Every claim below is machine-checked by the shipped verifier; every negative claim is an adversarial trap that must be *caught* for the module to pass. Fixed-seed deterministic integer LCG throughout; stdout is byte-identical across `python3 -I -B`, `python3 -I -O -B`, and `python3 -I -B -W error`.
+
+Portal claims audited:
+- Organ 1: 14.63 MiB L2-resident S^2 states, BAOAB Langevin, glial homeostasis.
+- Organ 2: H^2 Poincare uncrowding + 4*pi*T^3 Bohr spirals, constant O(1) memory.
+- Organ 3: 3.12 KiB S^7/G_2 router + Spin(6) tracker.
+- Global: 0% attention, 0% buried MLPs, 9,961+ tok/s, O(1) recurrent state, zero-retrain multi-LLM grafting via an Active EIG filter.
+
+## 2. Stage A — Claim-by-Claim Tomography Verdicts
+
+| # | Portal claim | Verdict | Exact witness (verifier module) |
+|---|---|---|---|
+| A1 | "3.12 KiB `S^7/G_2` router" | **Falsified as stated; repairable** | dim(G_2)=14 > dim(S^7)=7: no free G_2-action on S^7 exists (orbit dim <= 7 implies stabilizer dim >= 7), so the quotient is not a manifold. Correct identities: S^6 = G_2/SU(3) (14-8=6), S^7 = Spin(7)/G_2 (21-14=7), Spin(6) ~= SU(4) (15=15) acting on C^4 ~= R^8 preserving S^7. Also 3.12 KiB = 79872/25 = **3194.88 bytes — non-integer** (B1, T1). |
+| A2 | "14.63 MiB L2-resident O(1) state" | **Byte slip + capacity wall** | 14.63 MiB = 383516672/25 = **15340666.88 bytes — non-integer** (floor 15340666 B = 122725328 bits). Certified verbatim-recall horizon: with V=50257, log2 V in a rigorous rational interval (width < 2^-60, atanh series + exact remainder bound), **L_max = 7,858,425 tokens** with two-sided certificates (L*hi <= B < (L+1)*lo). Beyond L_max, verbatim recall is *provably* impossible for any O(1) state; Fano/pigeonhole min-error eps >= 1 - 2^B/V^L verified exactly at demo scale (B=12, V=4, L=7 gives eps = 3/4, buckets exactly size 4) (B2, B6). |
+| A3 | "9,961+ tokens/sec" | **Bandwidth tension** | Full-state read+write per token = 2 x 15340666 B x 9961/s = **305.62 GB/s** (exact fraction) vs 224 GB/s reference L2 (64 B/cycle @ 3.5 GHz) — ratio **1.3644 > 1** (exact). The claim requires partial-state updates or aggregate multi-core L2 bandwidth; not disprovable but unproven as stated (B2, T6). For contrast, a shipped hybrid token-store design moves only its 266 KiB O(1) KV per token (~97.9 GB/s equivalent) and hits 179,760 tok/s on a consumer GPU — 18x the claimed rate with 55x less O(1) state. |
+| A4 | "H^2 Poincare uncrowding, constant O(1) non-expanding memory" | **Half-gold: real math, precision-walled** | Exact collapse threshold: fl(\|z\|^2) rounds to 1.0 iff \|z\|^2 >= 1 - u/2 (round-half-even), so the conformal factor 2/(1-\|z\|^2) divides by zero at r_max = sqrt(1-u/2) — verified empirically per format via IEEE bit patterns. Depth caps d_collapse = ln((1+r)^2/e) ~ (k+3)*ln2: **FP64 38.82, FP32 18.72, FP16 9.70, BF16 7.62 nats**. Hyperbolic area 4*pi*sinh^2(d/2) beats Euclidean pi*d^2 by 4.8x10^13 at the FP64 wall but only **35.2x at BF16** (binary-tree depth 61 vs 16). The exponential uncrowding gold is real but collapses to ~34x and ~16 tree levels in the BF16/FP16 formats a 3.12 KiB router implies (B3, T2). |
+| A5 | "4*pi*T^3 Bohr spirals" | **Category error + polynomial packing** | 4*pi is the *area of S^2* (coeff 4, pi-power 1); vol(T^3) = (2*pi)^3 (coeff 8, pi-power 3) — dimensional category error (exact integer check). Bohr windings are 1-D curves: measured min-separation ratio sep(256)/sep(512) = **2.0000000000000266** — exact 1/N polynomial scaling, zero exponential uncrowding (B3, T1). |
+| A6 | "BAOAB Langevin on S^2, glial homeostasis" | **Hidden gold — genuinely correct physics** | Geodesic (Rodrigues) A-step BAOAB vs Euler-Maruyama, fixed-seed deterministic: unit-norm invariant max \|\|x\|^2-1\| = **5.2x10^-15 over 20,000 noisy steps** (EM without renorm blows past \|x\|^2=2 at **step 18**); free-geodesic exactness ~10^-15 (EM: 2.5x10^-2, order-1 ratio 1.98); strong order vs fine reference: **BAOAB ratios 4.02/4.08 (order 2) vs EM 1.90/1.95 (order 1)**; noise-free energy: BAOAB bounded (max dev 2.1x10^-3, Q4/Q1 = 0.97) vs EM-renorm **secular drift** (Q1 0.31 -> Q4 1.19, final -1.27); stationary moments consistent with uniform (E[z^2]=0.3293 vs 1/3); exact rational witness: Pythagorean rotation (cos=3/5, sin=4/5) preserves \|x\|^2=1 and det=1 **exactly over Q** (B4, T3). Leimkuhler-Matthews splitting on the sphere is real, publishable-grade integrator design. |
+| A7 | "0% attention, 0% buried MLPs" + Spin(6) tracker | **Falsified as stated; steelman rescued** | Exact Schur witness via fraction-free Bareiss rank: the commutant of so(6) on R^6 (540x36 integer system) has **nullity exactly 1** — any strictly Spin(6)-equivariant *linear* router is a scalar (1 DOF, cannot route); a 2-DOF diagonal witness violates commutation exactly. Hyperoctahedral (signed-permutation) commutant on R^6 also nullity 1, and at n=8 the sign-flip kills the J-component exactly (DJ-JD != 0). **Steelman:** the only compact equivariant router is *nonlinear* prototype routing — argmax_k <x, p_k> — which is exactly O(8)-equivariant (verified over Q with signed permutations) and budget-fits: **190 prototypes x 8 FP16 (3040 B) + SU(4) tracker 4x4 complex FP16 (64 B) + SO(6) tracker 6x6 FP16 (72 B) = 3176 B <= 3194 B**. But note T6: prototype scores are **op-count-identical to single-query attention logits** (K*8 mults + K*7 adds) — "0% attention" is true only in the softmax-free hard-routing sense (B1, B5, T5, T6). |
+| A8 | "Zero-retrain multi-LLM grafting via Active EIG filter" | **Conditionally valid; exact failure modes identified** | Exact over Q (A = diag(1,4), w* = (1,1)): graft Delta-L(alpha) = alpha<u,grad L> + (alpha^2/2)<u,Au> helps iff <u,grad L> < 0 and alpha < -2<u,grad L>/<u,Au> (formula verified exactly). An EIG/variance filter ranks source direction u1 (var 100) first, but alignment scores are 1/17 (u1) vs 16/17 (u2) — grafting along u1 with source step alpha=3 gives **Delta-L = +3/2 (negative transfer, exact)** while the alignment-aware (Trimmed-LEV-style) pick u2 with beta=1 gives **Delta-L = -2**. Rank collapse: top-2 EIG selection from cov diag(100,1,0) gives det(UU^T) = 0 exactly vs required det = 30 != 0. Aligned case (source subspace = flat direction): grafting harmless for all alpha in [0,2] (exact). **Law:** zero-retrain EIG grafting works iff high-information source directions lie in the target's descent cone; it fails under misalignment (negative transfer) and rank collapse (B6/T4). |
+| A9 | "Constant O(1) recurrent state + verbatim retrieval" | **Information-theoretically impossible beyond L_max; hybrid wins** | Exact crossover: hybrid bit budget B_hyb(T) = 16T + 2*4096 (2-bit Kalman gauge) + 8*3194 (router) equals the pure O(1) state's 122725328 bits at **T\* = 7,668,224 exactly** (B_hyb(T\*) = B_const, B_hyb(T\*+1) > B_const). Below T\* the O(1) state has more raw bits; but the hybrid achieves *zero-error* verbatim recall at any T (honest linear token store + O(1) gauge, 8x exact BF16->2-bit KV cut vs 7.11x shipped with metadata) while the pure O(1) state hits the certified Fano wall at L_max = 7,858,425 — and associative/dynamical recall (the BAOAB state must also *compute*) has far lower effective capacity than raw Shannon (B2, B6; cf. the Bit-Budget Law B_min(T,lambda,eps)). |
+
+## 3. Stage B — Hidden-Gold Rescue (what is actually worth keeping)
+
+1. **Geodesic Rodrigues BAOAB on S^2 (Organ 1)** — the strongest genuine component. Exact unit-norm invariant (5.2x10^-15 over 20k steps), exact free-geodesic motion, order-2 strong convergence, bounded energy, exact rational rotation witness. This is a real recurrent-state integrator design, not vaporware.
+2. **Compact equivariant prototype router (Organ 3 repaired)** — 3176 B configuration (190 S^7 prototypes + SU(4) + SO(6) trackers) that is *provably* O(8)-equivariant over Q and ~11,000x fewer flops/token than a dense 4096-router (exact ratio 1048576/95). The Schur nullity-1 result tells us exactly why the router must be nonlinear prototype-based.
+3. **Precision-guarded hyperbolic index (Organ 2 repaired)** — H^2 uncrowding is real exponential capacity *within* the precision horizon; the repair is an explicit guard: reject/renormalize any index with 1-\|z\|^2 below c*u (format-aware), and never run the memory core in BF16/FP16 (depth cap 7.6-9.7 nats destroys the advantage; FP64-guarded H^2 tree gives depth-61 binary capacity vs BF16's depth-16).
+4. **Honest negative results (discipline):** (a) stationary-moment tests **cannot** separate geodesic-BAOAB from EM-renorm (both E[z^2] within 4x10^-3 of 1/3) — the decisive separators are norm invariance, energy secular drift, and convergence order; (b) raw Shannon capacity of 14.63 MiB (~7.86M tokens verbatim) does *not* by itself refute practical context windows — the refutation is the O(1)-vs-growth contradiction plus associative-recall degradation plus the bandwidth tension; (c) "0% attention" survives only as "0% softmax attention."
+
+## 4. Verifier Module / Trap Index
+
+- **B1** Lie audit + steelman budget (dims, byte slips, so(6) Bareiss commutant nullity 1, bracket witness [G01,G12]=G02, 3176 B <= 3194 B).
+- **B2** Capacity wall (rigorous log2 interval width < 2^-60; certified L_max = 7,858,425; Fano demo eps = 3/4; saturation table; 305.62 GB/s exact).
+- **B3** H^2 precision horizon (per-format exact thresholds + empirical IEEE collapse bit patterns + positive controls; d_collapse FP64 38.82 / FP32 18.72 / BF16 7.62 / FP16 9.70; area ratios; Bohr ratio 2.0000000000000266).
+- **B4** BAOAB vs EM (norm 5.2x10^-15; blowup step 18; geodesic exactness; order ratios; energy Q4/Q1 0.97 vs 3.85; moments; exact Q-witness det=1).
+- **B5** Router (dense byte impossibility at d >= 512; flop ratio 1048576/95; deterministic op-count micro-benchmark with hex checksums; O(8)-equivariance over Q; hyperoctahedral nullity 1; DJ-JD != 0 at n=8).
+- **B6** O(1) saturation vs hybrid store (enumerated pigeonhole: 4096 distinct hashes, buckets of 4, eps = 3/4, explicit collision pair; crossover T\* = 7,668,224 exact).
+- **T1-T6** adversarial traps: impossible quotient + byte slips + 4*pi*T^3 category error; BF16 wall collapse; EM norm/energy/order breakage; EIG negative transfer (+3/2) + rank collapse (det 0) + exact graft condition; Schur scalar trap (nullity 1, 2-DOF witness violates); throughput ratio 1.3644 > 1 + attention op-count identity.
+
+## 5. Reproduction and Hygiene
+
+```sh
+python3 -I -B verify_pure_physics_geometry_bounds.py
+python3 -I -O -B verify_pure_physics_geometry_bounds.py
+python3 -I -B -W error verify_pure_physics_geometry_bounds.py
+```
+
+All three modes exit `0` with zero stderr and byte-identical stdout: verdict `PASS`, `checks_passed` = `6/6`, `traps_caught` = `6/6`, stdout SHA-256 `67c2e2016ca561b6b6aa48433c58a96a3d9a0f2dfeca0d0c3178d3a807ff9bae`. The script is pure standard library, CPU-only, `WEIGHTS=0` (no binary weights loaded), with `0` bare `assert` statements (AST-verified) and `0` absolute host paths.
+
+## 6. Limits
+
+- Deterministic fixed-seed CPU benchmarks; floating-point values can vary across platforms and Python builds.
+- The audit covers the *claims as stated* on the portal; repaired/steelman configurations are derived here, not benchmarked end-to-end as a working system.
+- Throughput figures are bandwidth tomography (exact fractions against a reference L2 bandwidth), not hardware measurements of the portal system.
