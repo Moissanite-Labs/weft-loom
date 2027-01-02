@@ -1,0 +1,270 @@
+{
+  "checks": {
+    "C01_exact_cayley_det_law_n2_n3_n4_and_sign_duality": {
+      "passed": true,
+      "sign_duality_U_minus_eq_U_plus_dag": true,
+      "su2_det_identically_1": {
+        "all_ok": true,
+        "samples": [
+          {
+            "P": "9/2",
+            "det_cayley_minus": "1",
+            "det_cayley_plus": "1",
+            "e2": "-14",
+            "e3": "0"
+          },
+          {
+            "P": "15/2",
+            "det_cayley_minus": "1",
+            "det_cayley_plus": "1",
+            "e2": "-26",
+            "e3": "0"
+          }
+        ],
+        "verified_count": "4/4"
+      },
+      "su3_gell_mann_formula": {
+        "all_ok": true,
+        "samples": [
+          {
+            "P": "13/4",
+            "det_cayley_minus": "165/173 - 52/173*i",
+            "det_cayley_plus": "165/173 + 52/173*i",
+            "e2": "-9",
+            "e3": "-4"
+          },
+          {
+            "P": "11/2",
+            "det_cayley_minus": "435/533 - 308/533*i",
+            "det_cayley_plus": "435/533 + 308/533*i",
+            "e2": "-18",
+            "e3": "-14"
+          }
+        ],
+        "verified_count": "5/5"
+      },
+      "su4_cubic_casimir_formula": {
+        "all_ok": true,
+        "samples": [
+          {
+            "P": "37/16",
+            "det_cayley_minus": "1113/1625 + 1184/1625*i",
+            "det_cayley_plus": "1113/1625 - 1184/1625*i",
+            "e2": "-6",
+            "e3": "8"
+          },
+          {
+            "P": "97/16",
+            "det_cayley_minus": "9345/9473 - 1552/9473*i",
+            "det_cayley_plus": "9345/9473 + 1552/9473*i",
+            "e2": "-14",
+            "e3": "-4"
+          }
+        ],
+        "verified_count": "6/6"
+      }
+    },
+    "C02_exact_sp2_10gen_clifford_coset_and_cubic_collapse": {
+      "basis_10_plus_5_exact_orthogonality": true,
+      "clifford_symplectic_cubic_collapse_e3_eq_tr_A2B": true,
+      "coset_5D_clifford_anticommutators_25_of_25": true,
+      "mixed_e3_samples": [
+        {
+          "B2_scalar": "1",
+          "e3_exact": "8",
+          "tr_A2B": "8"
+        },
+        {
+          "B2_scalar": "8",
+          "e3_exact": "-56",
+          "tr_A2B": "-56"
+        },
+        {
+          "B2_scalar": "10",
+          "e3_exact": "16",
+          "tr_A2B": "16"
+        },
+        {
+          "B2_scalar": "7",
+          "e3_exact": "24",
+          "tr_A2B": "24"
+        }
+      ],
+      "passed": true,
+      "sp2_dense_cayley_det1_and_symplectic_8_of_8": true
+    },
+    "C03_cartan_symmetric_space_and_sp2_iso_so5": {
+      "Lambda2_0_5D_basis_valid": true,
+      "bracket_m_m_in_sp_25_of_25": true,
+      "bracket_sp_m_in_m_50_of_50": true,
+      "bracket_sp_sp_in_sp_100_of_100": true,
+      "cartan_bracket_isomorphism_100_of_100": true,
+      "passed": true,
+      "so5_image_rank": 10,
+      "so5_real_skew_10_of_10": true
+    },
+    "C04_d512_exact_param_expressivity_budget": {
+      "SO8_cayley": {
+        "lie_fp32_KiB": "7",
+        "lie_params": 1792,
+        "total_with_scales": 1856
+      },
+      "SU4_cayley": {
+        "exact_det_1": false,
+        "fp32_KiB": "4",
+        "lie_params": 960,
+        "total_with_scales": 1024
+      },
+      "Sp2_cayley": {
+        "exact_det_1": true,
+        "fp32_KiB": "11/4",
+        "lie_params": 640,
+        "total_with_scales": 704
+      },
+      "SwiGLU_baseline_KiB": "2056",
+      "compression_ratio_SwiGLU_over_Sp2": "8224/11",
+      "d_model": 512,
+      "lie_param_reduction_Sp2_vs_SU4": "1/3",
+      "num_8D_blocks": 64,
+      "passed": true
+    },
+    "C05_multiplicative_polar_vs_additive_sylvester_law": {
+      "Q_in_Sp2_det1": true,
+      "passed": true,
+      "polar_cases": {
+        "rank1": {
+          "Mdag_M_eq_P2": true,
+          "det_QP_eq_Sylvester": true,
+          "exact_jacobian_det": "8",
+          "norm2_Mx_eq_Px_ge_x": true,
+          "norm2_ratio_Mx_over_x": "157/4"
+        },
+        "rank2": {
+          "Mdag_M_eq_P2": true,
+          "det_QP_eq_Sylvester": true,
+          "exact_jacobian_det": "28",
+          "norm2_Mx_eq_Px_ge_x": true,
+          "norm2_ratio_Mx_over_x": "331/8"
+        }
+      }
+    },
+    "C06_butterfly_block_permutation_mixing_d512": {
+      "binary_6_hop_full_64_block_mixing": true,
+      "binary_hypercube_6_hop_block_trace": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "d_model": 512,
+      "passed": true,
+      "radix8_exact_2_hop_full_512_mixing": true,
+      "radix8_stride8_butterfly_coord_trace_3_layers": [
+        8,
+        64,
+        512
+      ],
+      "unpermuted_10_layers_coord_reach": [
+        8
+      ]
+    },
+    "C07_three_way_su3_su4_sp2_unification_and_cayley_invertibility": {
+      "hermitian_cayley_invertibility_identity": {
+        "exact_pythagorean_match": true,
+        "norm2_Hv": "56",
+        "norm2_I_pm_iH_over_2_v": "22",
+        "norm2_v": "8"
+      },
+      "passed": true,
+      "sp2_e3_zero_det1_symplectic_unification": true,
+      "su3_gell_mann_d_abc_eq_e3_and_phase_law": true,
+      "su3_probe_e3_values": [
+        "2",
+        "8",
+        "-22",
+        "4"
+      ],
+      "su4_double_angle_phase_law_exact": true
+    },
+    "C08_real_8x8_quaternionic_sp2_in_so8_and_rns_bridge": {
+      "hamilton_Omega_IJK_algebra_exact": true,
+      "mw_check_prime": 263,
+      "passed": true,
+      "quaternion_RNS_mod_263_invariance_5_of_5": true,
+      "sp2_5_of_5_in_SO8_preserving_Omega_I_J_K": true
+    }
+  },
+  "checks_passed": "8/8",
+  "mission": "Exact Cubic-Casimir det(Cayley(iH/2)) Law Unifying SU(3)/SU(4)/Sp(2)~=SO(5) + Multiplicative Polar & Butterfly Mixing",
+  "payload_sha256_12": "736528c7dfb2",
+  "traps": {
+    "T01_n5_quintic_e5_breakdown_trap": {
+      "H5_diag": [
+        8,
+        7,
+        -1,
+        -5,
+        -9
+      ],
+      "det_cayley_plus_H5": "317185/444193 - 310968/444193*i",
+      "e3": "0",
+      "e5": "-2520",
+      "fired": true
+    },
+    "T02_coset_leak_mixed_cubic_det_break_trap": {
+      "H_leak_diag": [
+        "3",
+        "-1",
+        "-1",
+        "-1"
+      ],
+      "det_cayley_plus": "1113/1625 - 1184/1625*i",
+      "e3": "8",
+      "fired": true
+    },
+    "T03_pure_coset_det1_symplectic_break_trap": {
+      "bracket_S1_S2_exits_m_into_sp2": true,
+      "breaks_symplectic_U_T_J_U_eq_J": true,
+      "fired": true,
+      "pure_coset_S1_det_eq_1": true
+    },
+    "T04_additive_polar_singular_collapse_trap": {
+      "det_additive_Q_plus_VVdag": "0",
+      "det_multiplicative_Q_I_plus_VVdag": "2",
+      "fired": true
+    },
+    "T05_unpermuted_block_diagonal_trapping_trap": {
+      "fired": true,
+      "radix8_3_layers_reach": [
+        8,
+        64,
+        512
+      ],
+      "unpermuted_10_layers_reach": [
+        8
+      ]
+    },
+    "T06_non_hermitian_cayley_pole_singularity_trap": {
+      "H_bad_is_hermitian": false,
+      "cayley_minus_undefined": true,
+      "det_I_plus_iHbad_over_2": "0",
+      "fired": true
+    },
+    "T07_su4_sign_convention_conjugation_trap": {
+      "det_cayley_minus_H_leak": "1113/1625 + 1184/1625*i",
+      "det_cayley_plus_H_leak": "1113/1625 - 1184/1625*i",
+      "fired": true
+    },
+    "T08_real_8x8_coset_breaks_quaternionic_Omega_J_K_trap": {
+      "coset_breaks_Omega_J": true,
+      "coset_breaks_Omega_K": true,
+      "coset_preserves_Omega_I": true,
+      "fired": true
+    }
+  },
+  "traps_fired": "8/8",
+  "verdict": "PASS"
+}
