@@ -1,0 +1,244 @@
+{
+  "checks": [
+    {
+      "bp_limit_layer0_grad": [
+        "-70",
+        "-30"
+      ],
+      "cases": [
+        {
+          "beta": "1",
+          "energy": "2586/2447",
+          "energy_schur_exact": true,
+          "gauge": "gauge_1",
+          "grad_woodbury_exact": true,
+          "sylvester_det_exact": true
+        },
+        {
+          "beta": "1/10",
+          "energy": "813/884",
+          "energy_schur_exact": true,
+          "gauge": "gauge_1",
+          "grad_woodbury_exact": true,
+          "sylvester_det_exact": true
+        },
+        {
+          "beta": "1",
+          "energy": "116490/35567",
+          "energy_schur_exact": true,
+          "gauge": "gauge_2",
+          "grad_woodbury_exact": true,
+          "sylvester_det_exact": true
+        },
+        {
+          "beta": "1/10",
+          "energy": "191415/87272",
+          "energy_schur_exact": true,
+          "gauge": "gauge_2",
+          "grad_woodbury_exact": true,
+          "sylvester_det_exact": true
+        }
+      ],
+      "id": "C01",
+      "pass": true,
+      "title": "Exact-Q PC Equilibrium == Woodbury/Gauss-Newton Backprop & Sylvester Determinant"
+    },
+    {
+      "depths": [
+        {
+          "L": 2,
+          "collapse_ratio_floor": 2,
+          "green_min_exact": true,
+          "tr_H_eq_inv": 3,
+          "tr_H_unif_inv": 6
+        },
+        {
+          "L": 4,
+          "collapse_ratio_floor": 11,
+          "green_min_exact": true,
+          "tr_H_eq_inv": 10,
+          "tr_H_unif_inv": 112
+        },
+        {
+          "L": 6,
+          "collapse_ratio_floor": 86,
+          "green_min_exact": true,
+          "tr_H_eq_inv": 21,
+          "tr_H_unif_inv": 1818
+        },
+        {
+          "L": 8,
+          "collapse_ratio_floor": 809,
+          "green_min_exact": true,
+          "tr_H_eq_inv": 36,
+          "tr_H_unif_inv": 29124
+        },
+        {
+          "L": 10,
+          "collapse_ratio_floor": 8473,
+          "green_min_exact": true,
+          "tr_H_eq_inv": 55,
+          "tr_H_unif_inv": 466030
+        }
+      ],
+      "id": "C02",
+      "pass": true,
+      "title": "Exact muPC Equilibration & Brownian Green Inverse (8,473x Collapse at L=10)"
+    },
+    {
+      "L16_serial_vs_skip_ratio_gt_2p5": true,
+      "L8_serial_vs_skip_tr_inv": [
+        "36",
+        "86769/4096"
+      ],
+      "conservation_lower_bound_L6_g2": 1024,
+      "gauges": [
+        {
+          "dyn_sq": "1",
+          "gauge": "uniform_sigma_1",
+          "product_ge_1024": true,
+          "tr_inv": "1818"
+        },
+        {
+          "dyn_sq": "1024",
+          "gauge": "equilibrated_2^i",
+          "product_ge_1024": true,
+          "tr_inv": "21"
+        },
+        {
+          "dyn_sq": "59049/1024",
+          "gauge": "half_power_sqrt_approx",
+          "product_ge_1024": true,
+          "tr_inv": "4849222/59049"
+        },
+        {
+          "dyn_sq": "59049",
+          "gauge": "overshot_3^i",
+          "product_ge_1024": true,
+          "tr_inv": "553354/59049"
+        },
+        {
+          "dyn_sq": "16",
+          "gauge": "alternating",
+          "product_ge_1024": true,
+          "tr_inv": "7227/4"
+        }
+      ],
+      "id": "C03",
+      "pass": true,
+      "title": "Conditioning-Dynamic-Range Conservation Law & Balanced Skip-DAG Preconditioning"
+    },
+    {
+      "id": "C04",
+      "null_cone_exact": true,
+      "pass": true,
+      "so2_relative_phase_exact": true,
+      "title": "Exact-Q(i) Phase-Attention RGBV Stokes Null-Cone, U(1) Gauge & SO(2,Q) Rotation",
+      "u1_comoving_invariant": true
+    },
+    {
+      "destructive_cancel_K_e1_plus_e3_zero": true,
+      "id": "C05",
+      "pass": true,
+      "sp2_trH3_zero_and_det_one": true,
+      "su4_trH3_6_det_drift": [
+        "24/25",
+        "-7/25"
+      ],
+      "title": "Complex Destructive-Interference Rank Separation & Sp(2) Cayley Exact det=+1"
+    },
+    {
+      "even_8chunks_plain_evensub_oddleak": [
+        512,
+        512,
+        384
+      ],
+      "id": "C06",
+      "nope_mean_sub_exact_logit_diff_invariant": true,
+      "pass": true,
+      "title": "Sylvester H_64 subset E_8 Even-Parity Subgroup (512/512) & NoPE Mean-Sub Identity"
+    },
+    {
+      "id": "C07",
+      "pass": true,
+      "sylvester_det_I_minus_R": {
+        "1": "1/212",
+        "3": "3/92",
+        "5": "25/348"
+      },
+      "title": "Exact-Q Dual-Gram Woodbury (6x6 == 2x2) & Sylvester Determinant Identity"
+    },
+    {
+      "H_eq_monotone_and_gt_100x_drop": true,
+      "H_eq_ratio_V0_over_V10_floor": 6715,
+      "H_unif_blowup_gt_1e6": true,
+      "H_unif_ratio_V10_over_V0_floor": 39955982,
+      "id": "C08",
+      "pass": true,
+      "title": "Exact-Q PC Lyapunov Contraction: Monotone >100x Drop on H_eq vs >10^6x Blowup on H_unif"
+    }
+  ],
+  "core_summary": "8/8 PASS",
+  "payload_sha256_12": "36daf59709b3",
+  "study": "Exact Algebraic Dynamics of Predictive Coding x Phase-Attention RGBV/E8 x Woodbury/Lyapunov Bridge",
+  "trap_summary": "8/8 FIRED",
+  "traps": [
+    {
+      "S_10": 349525,
+      "fired": true,
+      "id": "T01",
+      "signal_factor": "1/349526",
+      "title": "Trap: Unit-precision PC at L=10, g=2 explodes S_10 = 349,525 (signal factor 1/349,526)"
+    },
+    {
+      "L6_equilibrated_product": 21504,
+      "L6_uniform_tr_inv": 1818,
+      "fired": true,
+      "id": "T02",
+      "title": "Trap: Conditioning-Dynamic-Range conservation forbids simultaneous O(1) scale & poly(L) kappa"
+    },
+    {
+      "fired": true,
+      "id": "T03",
+      "pc_vs_bp_grad": [
+        "1/3",
+        "2"
+      ],
+      "title": "Trap: At finite beta=1, PC gradient (1/3) != raw BP (2) without Woodbury factor (1+S_L)^-1"
+    },
+    {
+      "fired": true,
+      "id": "T04",
+      "nonneg_sum_entry0": "6/5",
+      "title": "Trap: Nonnegative attention kernel cannot achieve destructive cancellation ((P(e_1+e_3))_1 = 6/5 > 0)"
+    },
+    {
+      "fired": true,
+      "id": "T05",
+      "su4_cayley_det": [
+        "24/25",
+        "-7/25"
+      ],
+      "title": "Trap: Nonzero cubic Casimir e_3=2 in su(4) drifts Cayley det to 24/25 - 7/25 i != 1"
+    },
+    {
+      "broken_chunks_out_of_512": 128,
+      "fired": true,
+      "id": "T06",
+      "title": "Trap: Unconstrained sign flips break 128/512 (25%) of Sylvester H_64 subset E_8 root chunks"
+    },
+    {
+      "blowup_factor_floor": 39955982,
+      "fired": true,
+      "id": "T07",
+      "title": "Trap: Step alpha=2/5 explodes Lyapunov energy >10^6x in 10 steps on un-equilibrated H_unif"
+    },
+    {
+      "fired": true,
+      "id": "T08",
+      "nystrom_frob_err_sq": 4,
+      "title": "Trap: Rank-1 Nystrom omitting orthogonal landmark leaves exact Frobenius^2 residual = 4"
+    }
+  ],
+  "verdict": "ALL_CHECKS_PASSED"
+}
