@@ -1,0 +1,58 @@
+{
+  "T_eval": 192,
+  "candidate": {
+    "kind": "SCAL_Engram_Hybrid",
+    "d_model": 48,
+    "n_layers": 2,
+    "n_heads": 4,
+    "d_ff": 224,
+    "vocab": 26,
+    "tied_embed": true,
+    "window": 6,
+    "loop_steps": 1,
+    "lut_entries": 0,
+    "lut_dim": 0,
+    "codebook_K": 0,
+    "train_wallclock_sec": 31.761,
+    "id_acc": 1.0,
+    "ood_acc": 0.9978
+  },
+  "baselines": [
+    {
+      "kind": "RoPE",
+      "d_model": 48,
+      "n_layers": 4,
+      "n_heads": 4,
+      "d_ff": 128,
+      "vocab": 26,
+      "tied_embed": true,
+      "train_wallclock_sec": 31.772,
+      "id_acc": 1.0,
+      "ood_acc": 0.5858
+    },
+    {
+      "kind": "ALiBi",
+      "d_model": 48,
+      "n_layers": 4,
+      "n_heads": 4,
+      "d_ff": 128,
+      "vocab": 26,
+      "tied_embed": true,
+      "train_wallclock_sec": 31.763,
+      "id_acc": 0.9995,
+      "ood_acc": 0.982
+    },
+    {
+      "kind": "NoPE",
+      "d_model": 48,
+      "n_layers": 4,
+      "n_heads": 4,
+      "d_ff": 128,
+      "vocab": 26,
+      "tied_embed": true,
+      "train_wallclock_sec": 31.768,
+      "id_acc": 0.993,
+      "ood_acc": 0.6545
+    }
+  ]
+}
